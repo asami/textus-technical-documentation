@@ -3720,7 +3720,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-status-p1",
                     "kind": "paragraph",
-                    "text": "The following table maps available mechanisms to required implementation, based on specifications and source code examined on December 24, 2026. For the rule engine, it assumes the change that removes Production, which is awaiting review as goldenport-cncf PR 6.",
+                    "text": "The following table maps available mechanisms to required implementation, based on specifications and source code examined on December 24, 2026.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-status"

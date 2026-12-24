@@ -352,7 +352,7 @@ document=textus-cncf-inference-architecture
 
 ## Existing Mechanisms and Required Implementation｜既存の機構と必要な実装
 
-<span lang="ja">次の表は、2026年12月24日に確認した仕様とソースを基に、使える機構と必要な実装を対応付けたものです。ルールエンジンは、Productionを除く変更（goldenport-cncfのPR 6、レビュー待ち）を前提にしています。</span><span lang="en">The following table maps available mechanisms to required implementation, based on specifications and source code examined on December 24, 2026. For the rule engine, it assumes the change that removes Production, which is awaiting review as goldenport-cncf PR 6.</span>
+<span lang="ja">次の表は、2026年12月24日に確認した仕様とソースを基に、使える機構と必要な実装を対応付けたものです。</span><span lang="en">The following table maps available mechanisms to required implementation, based on specifications and source code examined on December 24, 2026.</span>
 
 #+CAPTION: <span lang="ja">既存の機構と必要な実装の対応</span><span lang="en">Existing mechanisms and required implementation</span>
 | <span lang="ja">領域</span><span lang="en">Area</span> | <span lang="ja">既存の機構</span><span lang="en">Existing mechanism</span> | <span lang="ja">必要な実装</span><span lang="en">Required implementation</span> |

@@ -3720,7 +3720,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-status-p1",
                     "kind": "paragraph",
-                    "text": "次の表は、2026年12月24日に確認した仕様とソースを基に、使える機構と必要な実装を対応付けたものです。ルールエンジンは、Productionを除く変更（goldenport-cncfのPR 6、レビュー待ち）を前提にしています。",
+                    "text": "次の表は、2026年12月24日に確認した仕様とソースを基に、使える機構と必要な実装を対応付けたものです。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-status"
