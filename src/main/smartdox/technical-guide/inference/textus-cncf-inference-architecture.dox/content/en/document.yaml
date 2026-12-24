@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact model in advance, retrieving from it and inferring dynamically through MCP, and checking the AI's answers. CNCF manages execution, permissions and versions throughout.",
+                "text": "The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact model in advance, retrieving from it and inferring dynamically through MCP, and checking the AI's answers. textus-semantic-integration-engine (SIE) operates and provides the fact model, while CNCF provides rule evaluation, Operation execution, authorization and MCP publication.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -636,6 +636,351 @@
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-boundary-flow"
+                      ]
+                    }
+                  }
+                ],
+                "sections": []
+              },
+              {
+                "id": "textus-cncf-inference-architecture-contacts-section",
+                "heading": "Connecting Workbench, SIE and CNCF",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-contacts"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-contacts-claim-1",
+                    "textus-cncf-inference-architecture-contacts-claim-2",
+                    "textus-cncf-inference-architecture-contacts-claim-3",
+                    "textus-cncf-inference-architecture-contacts-claim-4",
+                    "textus-cncf-inference-architecture-contacts-claim-5",
+                    "textus-cncf-inference-architecture-contacts-claim-6",
+                    "textus-cncf-inference-architecture-contacts-claim-7"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-contacts-node-1",
+                    "textus-cncf-inference-architecture-contacts-node-2",
+                    "textus-cncf-inference-architecture-contacts-node-3",
+                    "textus-cncf-inference-architecture-contacts-node-4",
+                    "textus-cncf-inference-architecture-contacts-node-5",
+                    "textus-cncf-inference-architecture-contacts-node-6",
+                    "textus-cncf-inference-architecture-contacts-node-7"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-contacts-relation-1",
+                    "textus-cncf-inference-architecture-contacts-relation-2",
+                    "textus-cncf-inference-architecture-contacts-relation-3",
+                    "textus-cncf-inference-architecture-contacts-relation-4"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-contacts-flow"
+                  ]
+                },
+                "blocks": [
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p1",
+                    "kind": "paragraph",
+                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE provides facts and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-1"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-1"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-f1",
+                    "kind": "figure",
+                    "asset": "images/component-contacts-en.png",
+                    "caption": "Connections among Workbench, SIE and CNCF",
+                    "alt": "Generative AI goes through CNCF's MCP to retrieve facts and infer in SIE and to register opinions in Workbench. A person approves in Workbench, which admits the result to KnowledgeHub. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-2"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-2"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p2",
+                    "kind": "paragraph",
+                    "text": "CNCF calls SIE through an SPI. CNCF defines the contract and SIE implements it, so CNCF does not depend on SIE. The following table shows, for each connection, the existing mechanism and the addition proposed here.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-t1",
+                    "kind": "table",
+                    "caption": "Connections and exchanges between components",
+                    "columns": [
+                      {
+                        "id": "col-1",
+                        "heading": "Caller and callee"
+                      },
+                      {
+                        "id": "col-2",
+                        "heading": "Means and content"
+                      },
+                      {
+                        "id": "col-3",
+                        "heading": "Existing mechanism"
+                      },
+                      {
+                        "id": "col-4",
+                        "heading": "Proposed addition"
+                      },
+                      {
+                        "id": "col-5",
+                        "heading": "Authorization point"
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-1",
+                        "cells": [
+                          "Generative AI to SIE",
+                          "MCP: terms, targets and conditions in; facts out",
+                          "CNCF /mcp; query, explain and status in SIE",
+                          "Operations for fact retrieval and dynamic inference",
+                          "Operation entry and each fact"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-2",
+                        "cells": [
+                          "Generative AI to Workbench",
+                          "MCP: opinions and grounds",
+                          "registerProposal, not published through MCP",
+                          "Publication of registration only; citation of facts as evidence",
+                          "Operation entry"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-3",
+                        "cells": [
+                          "CNCF and its components to SIE",
+                          "SPI: generation requests and retrieval of facts and grounds",
+                          "SPI selection and binding",
+                          "Fact-model contract",
+                          "User execution context passed to SIE; each fact is checked"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
+                        "cells": [
+                          "SIE to CNCF",
+                          "SPI: premises and conditions in; conclusions out",
+                          "InferenceEngine contract and built-in evaluator",
+                          "Evaluation by admitted RuleSet identifier and version; readability interface",
+                          "Admission of RuleSets"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
+                        "cells": [
+                          "Workbench to KnowledgeHub",
+                          "Operation: content approved by a person",
+                          "admitInformation and confirmation of the result",
+                          "Connection for updating existing Information",
+                          "Approver permission and match with approved content"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
+                        "cells": [
+                          "Canonical sources to SIE",
+                          "Event: changed object and version; a Job requests generation through the SPI",
+                          "CNCF Events and Jobs",
+                          "Change Events from KnowledgeHub and textus-bok",
+                          "Service permission; user permission at retrieval"
+                        ]
+                      }
+                    ],
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p3",
+                    "kind": "paragraph",
+                    "text": "MCP publication is gathered at CNCF's /mcp instead of running a server for each component. CNCF exposes only admitted Operations as tools and runs them through ordinary authorization and execution. The following table proposes which operations generative AI can see.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-5"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-5"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-3",
+                        "textus-cncf-inference-architecture-contacts-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-t2",
+                    "kind": "table",
+                    "caption": "Proposed MCP operations visible to generative AI",
+                    "columns": [
+                      {
+                        "id": "col-1",
+                        "heading": "Component"
+                      },
+                      {
+                        "id": "col-2",
+                        "heading": "Operation"
+                      },
+                      {
+                        "id": "col-3",
+                        "heading": "MCP publication today"
+                      },
+                      {
+                        "id": "col-4",
+                        "heading": "Proposal"
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-1",
+                        "cells": [
+                          "textus-bok",
+                          "searchTerms, explainTerm",
+                          "Published",
+                          "Use as is"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-2",
+                        "cells": [
+                          "SIE",
+                          "query, explain, status",
+                          "Published",
+                          "Use as is"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-3",
+                        "cells": [
+                          "SIE",
+                          "getFact, getFactNetwork, explainFact, inferFacts (provisional)",
+                          "Not implemented",
+                          "Add and publish"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-4",
+                        "cells": [
+                          "Workbench",
+                          "registerProposal",
+                          "Not published",
+                          "Admit and publish for each use"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-5",
+                        "cells": [
+                          "Workbench",
+                          "editCandidateWork, decideCandidateWork, admitCandidateWork",
+                          "Not published",
+                          "Keep unpublished; people use them from the UI"
+                        ]
+                      }
+                    ],
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-6"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-6"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-3"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p4",
+                    "kind": "paragraph",
+                    "text": "The only Workbench operation published is registration of an opinion as a Candidate. MCP calls run with the user's own permission, so publishing approval would record an AI call as that person's approval. Limiting editing, approval and KnowledgeHub admission to the human interface preserves human confirmation.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-7"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-7"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
                       ]
                     }
                   }
@@ -1303,7 +1648,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hold-p3",
                     "kind": "paragraph",
-                    "text": "CNCF's KnowledgeWorkingSet provides the form in which it is held. Initially each version is kept in runtime memory and rebuilt from canonical sources after a restart. A DataStore for derivatives is added when several runtimes need to share the same version.",
+                    "text": "SIE holds the fact model, using CNCF's KnowledgeWorkingSet as its form. Initially each version is kept in runtime memory and rebuilt from canonical sources after a restart. A DataStore for derivatives is added when several runtimes need to share the same version.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hold"
@@ -1354,7 +1699,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p1",
                     "kind": "paragraph",
-                    "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units of the fact model. Because each derived fact holds the identifiers and versions of its premises, the affected units can be found from the changed premise.",
+                    "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units of the fact model. The Job requests generation from SIE through a CNCF SPI. Because each derived fact holds the identifiers and versions of its premises, the affected units can be found from the changed premise.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -1493,7 +1838,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-operations-p1",
                     "kind": "paragraph",
-                    "text": "The operations offered through MCP are defined as CNCF Operations. The following table shows the operation and returned content for each purpose. The textus-bok and SIE operation names exist today; the others are provisional names used in this guide.",
+                    "text": "Each operation offered through MCP is defined as an Operation of the responsible component, and CNCF publishes them together. The following table shows the operation and returned content for each purpose. The textus-bok operations and SIE's explain exist today. Operations whose names contain “Fact” are provisional names for additions to SIE.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-operations"
@@ -1678,7 +2023,7 @@
                     "kind": "figure",
                     "asset": "images/dynamic-inference-en.png",
                     "caption": "Sequence of retrieval and dynamic inference through MCP",
-                    "alt": "A CNCF Operation receives the AI's request, checks the user's permission and reads the fact model. For dynamic inference, only readable facts are passed to RDF-based inference and the rule engine, and conclusions are returned with class and grounds.",
+                    "alt": "An SIE Operation receives the AI's request after CNCF authorization and reads the fact model within the user's readable scope. For dynamic inference, only readable facts are passed to RDF-based inference and the rule engine, and conclusions are returned with class and grounds.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2111,16 +2456,19 @@
                   "claims": [
                     "textus-cncf-inference-architecture-checkpoints-claim-1",
                     "textus-cncf-inference-architecture-checkpoints-claim-2",
-                    "textus-cncf-inference-architecture-checkpoints-claim-3"
+                    "textus-cncf-inference-architecture-checkpoints-claim-3",
+                    "textus-cncf-inference-architecture-checkpoints-claim-4"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-checkpoints-node-1",
                     "textus-cncf-inference-architecture-checkpoints-node-2",
-                    "textus-cncf-inference-architecture-checkpoints-node-3"
+                    "textus-cncf-inference-architecture-checkpoints-node-3",
+                    "textus-cncf-inference-architecture-checkpoints-node-4"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-checkpoints-relation-1",
-                    "textus-cncf-inference-architecture-checkpoints-relation-2"
+                    "textus-cncf-inference-architecture-checkpoints-relation-2",
+                    "textus-cncf-inference-architecture-checkpoints-relation-3"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-checkpoints-flow"
@@ -2143,7 +2491,8 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-checkpoints-relation-1",
-                        "textus-cncf-inference-architecture-checkpoints-relation-2"
+                        "textus-cncf-inference-architecture-checkpoints-relation-2",
+                        "textus-cncf-inference-architecture-checkpoints-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-checkpoints-flow"
@@ -2236,6 +2585,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-checkpoints-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-checkpoints-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-checkpoints-p3",
+                    "kind": "paragraph",
+                    "text": "SIE filters individual facts. Because SIE does not depend on business components, it asks an interface defined by CNCF whether the user can read the source object. A fact whose readability cannot be decided is not returned. This interface is still to be added.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-checkpoints"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-checkpoints-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-checkpoints-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-checkpoints-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-checkpoints-flow"
@@ -3770,8 +4141,8 @@
                         "id": "textus-cncf-inference-architecture-status-t1-row-2",
                         "cells": [
                           "Retention and regeneration",
-                          "KnowledgeWorkingSet, Events and Jobs",
-                          "Retention by version, identification of affected units and switching the current version"
+                          "KnowledgeWorkingSet, Events, Jobs and SIE dataset replacement",
+                          "Retention by version in SIE, identification of affected units and switching only to a completed version"
                         ]
                       },
                       {
@@ -3795,11 +4166,27 @@
                         "cells": [
                           "Retrieval and dynamic inference",
                           "MCP publication of Operations and limits such as call count",
-                          "Operations for fact retrieval, explanation and dynamic inference"
+                          "SIE Operations for fact retrieval, explanation and dynamic inference"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-6",
+                        "cells": [
+                          "Connection between CNCF and SIE",
+                          "SPI mechanism and the InferenceEngine contract",
+                          "Fact-model SPI, evaluation by RuleSet version and a readability interface"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
+                        "cells": [
+                          "Confirming AI opinions",
+                          "Proposal registration, review and approval in Workbench",
+                          "A form for citing facts as evidence and MCP publication of registration"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
                         "cells": [
                           "Permissions",
                           "Operation authorization and Entity authorization at UnitOfWork",
@@ -3807,7 +4194,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
                         "cells": [
                           "Answer checking",
                           "JudgmentResult for generative AI judgments",
@@ -4225,19 +4612,33 @@
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-13",
                     "cells": [
+                      "textus-semantic-integration-engine: docs/spec/federation-component-contract.md",
+                      "SIE component boundary"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
+                    "cells": [
+                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md, candidate-information-admission.md",
+                      "Proposal registration, human approval and KnowledgeHub admission"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "cells": [
                       "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
                       "How evidence is passed in Phase 7"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
                     "cells": [
                       "Apache KIE: Drools 10.1 / IBM: Operational Decision Manager 8.9, 8.11",
                       "Session, persistence, distribution and management functions in rule products"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
                       "KnowledgeHub: 05-RuleEngine, 06-Evidence, 07, 12 (DRAFT, 2026-12-23)",
                       "Concepts for extracting Facts, evidence kinds, inference roles and knowledge access through MCP"
@@ -4320,6 +4721,10 @@
       {
         "stepRef": "textus-cncf-inference-architecture-boundary",
         "text": "Boundary with the Knowledge Side"
+      },
+      {
+        "stepRef": "textus-cncf-inference-architecture-contacts",
+        "text": "Connecting Workbench, SIE and CNCF"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-classes",
@@ -4528,6 +4933,34 @@
         "text": "What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation"
       },
       {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-1",
+        "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-2",
+        "text": "Connections among Workbench, SIE and CNCF"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-3",
+        "text": "CNCF calls SIE through an SPI"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-4",
+        "text": "Connections and exchanges between components"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-5",
+        "text": "MCP publication is gathered at CNCF's /mcp instead of running a server for each component"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-6",
+        "text": "Proposed MCP operations visible to generative AI"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-7",
+        "text": "The only Workbench operation published is registration of an opinion as a Candidate"
+      },
+      {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",
         "text": "Facts are divided by origin into three classes: data, derived and AI"
       },
@@ -4589,7 +5022,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-hold-node-3",
-        "text": "CNCF's KnowledgeWorkingSet provides the form in which it is held"
+        "text": "SIE holds the fact model, using CNCF's KnowledgeWorkingSet as its form"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-1",
@@ -4609,7 +5042,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-operations-node-1",
-        "text": "The operations offered through MCP are defined as CNCF Operations"
+        "text": "Each operation offered through MCP is defined as an Operation of the responsible component, and CNCF publishes them together"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-operations-node-2",
@@ -4682,6 +5115,10 @@
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-3",
         "text": "Advance generation reads Knowledge with service permission"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-4",
+        "text": "SIE filters individual facts"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-disclosure-node-1",

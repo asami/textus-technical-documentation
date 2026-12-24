@@ -7,7 +7,7 @@ A new Document Project,
 `src/main/smartdox/technical-guide/inference/textus-cncf-inference-architecture.dox/`,
 describes the inference side of the Textus/CNCF knowledge architecture. It has a
 shared Core, Japanese and English Documents, a bilingual SmartDox manuscript and
-two figures.
+three figures.
 
 ## Direction given by the user
 
@@ -19,6 +19,10 @@ two figures.
   dynamically. Integrate the fact model with the security model.
 - Keep the rule engine separate from the state machine and from middleware
   functions owned by CNCF.
+
+- `textus-semantic-integration-engine` (SIE) operates and provides the fact
+  model. CNCF connects to it through an SPI. Section 2.3 organizes the
+  connections among Workbench, SIE and CNCF around MCP.
 
 ## Choices made while drafting, awaiting review
 
@@ -35,12 +39,17 @@ two figures.
   provisional.
 - Letting generative AI call MCP in new applications requires a revision of the
   Textus AI Phase 7 policy.
+- CNCF's `/mcp` publishes the Operations of SIE, textus-bok and Workbench. Of
+  Workbench, only `registerProposal` is proposed for publication. Editing,
+  approval and admission stay with the human interface. The current Workbench
+  specification publishes no Candidate Operation.
+- SIE asks a CNCF-defined interface whether the user can read a source object.
 
 ## Sources and limits
 
 Specifications and source of goldenport-cncf were read at 30ebaf5 (PR 6 head,
 awaiting review), textus-bok at 4cbe674, textus-semantic-integration-engine at
-984d8a4 and textus-ai-core at c149884. KnowledgeHub drafts 01-12 were read; its
+984d8a4, textus-knowledge-workbench at b3127fb and textus-ai-core at c149884. KnowledgeHub drafts 01-12 were read; its
 source was not. The design was not executed. JSON structure, Core references,
 Core pattern roles, bilingual correspondence and local links were checked with a
 script. Cozy, HTML and PDF generation were not run.

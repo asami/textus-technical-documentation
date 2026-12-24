@@ -8,7 +8,7 @@ skinparam componentStyle rectangle
 skinparam roundcorner 8
 skinparam dpi 150
 participant "生成AI" as ai
-participant "CNCFのOperation" as op
+participant "SIEのOperation\n（CNCFで認可）" as op
 participant "ファクトモデル" as fm
 participant "RDF系の推論・\nルールエンジン" as en
 == ファクトの取得 ==

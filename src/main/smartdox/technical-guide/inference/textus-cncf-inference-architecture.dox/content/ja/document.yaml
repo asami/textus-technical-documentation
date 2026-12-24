@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトモデルの事前生成、MCPを通じた取得と動的な推論、生成AIの回答の検証を受け持ちます。CNCFが、この間の実行、権限、版を管理します。",
+                "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトモデルの事前生成、MCPを通じた取得と動的な推論、生成AIの回答の検証を受け持ちます。ファクトモデルの操作と提供はtextus-semantic-integration-engine（SIE）が担い、CNCFは規則の評価、Operationの実行、認可、MCPの公開を担います。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -636,6 +636,351 @@
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-boundary-flow"
+                      ]
+                    }
+                  }
+                ],
+                "sections": []
+              },
+              {
+                "id": "textus-cncf-inference-architecture-contacts-section",
+                "heading": "Workbench、SIE、CNCFの接点",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-contacts"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-contacts-claim-1",
+                    "textus-cncf-inference-architecture-contacts-claim-2",
+                    "textus-cncf-inference-architecture-contacts-claim-3",
+                    "textus-cncf-inference-architecture-contacts-claim-4",
+                    "textus-cncf-inference-architecture-contacts-claim-5",
+                    "textus-cncf-inference-architecture-contacts-claim-6",
+                    "textus-cncf-inference-architecture-contacts-claim-7"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-contacts-node-1",
+                    "textus-cncf-inference-architecture-contacts-node-2",
+                    "textus-cncf-inference-architecture-contacts-node-3",
+                    "textus-cncf-inference-architecture-contacts-node-4",
+                    "textus-cncf-inference-architecture-contacts-node-5",
+                    "textus-cncf-inference-architecture-contacts-node-6",
+                    "textus-cncf-inference-architecture-contacts-node-7"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-contacts-relation-1",
+                    "textus-cncf-inference-architecture-contacts-relation-2",
+                    "textus-cncf-inference-architecture-contacts-relation-3",
+                    "textus-cncf-inference-architecture-contacts-relation-4"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-contacts-flow"
+                  ]
+                },
+                "blocks": [
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p1",
+                    "kind": "paragraph",
+                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEがファクトを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けを示します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-1"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-1"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-f1",
+                    "kind": "figure",
+                    "asset": "images/component-contacts-ja.png",
+                    "caption": "Workbench、SIE、CNCFの接点",
+                    "alt": "生成AIはCNCFのMCPを通り、SIEでファクトの取得と動的な推論を、Workbenchで見解の登録を行う。人はWorkbenchで承認し、KnowledgeHubに登録する。正本の変更はEventでCNCFに伝わり、CNCFがSPIでSIEに生成を依頼する。SIEは規則の評価をCNCFに求める。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-2"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-2"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p2",
+                    "kind": "paragraph",
+                    "text": "CNCFからSIEへの呼び出しはSPIを通します。CNCFが契約を定め、SIEが実装するので、CNCFはSIEに依存しません。次の表は、接点ごとに、既存の機構と、本書が提案する追加を示します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-t1",
+                    "kind": "table",
+                    "caption": "部品の接点と受け渡し",
+                    "columns": [
+                      {
+                        "id": "col-1",
+                        "heading": "呼ぶ側と呼ばれる側"
+                      },
+                      {
+                        "id": "col-2",
+                        "heading": "手段と渡すもの"
+                      },
+                      {
+                        "id": "col-3",
+                        "heading": "既存の機構"
+                      },
+                      {
+                        "id": "col-4",
+                        "heading": "提案する追加"
+                      },
+                      {
+                        "id": "col-5",
+                        "heading": "認可をかける場所"
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-1",
+                        "cells": [
+                          "生成AIからSIE",
+                          "MCP。用語、対象、条件を渡し、ファクトを受け取る",
+                          "CNCFの/mcp、SIEのquery・explain・status",
+                          "ファクトの取得と動的な推論のOperation",
+                          "Operationの入口と、ファクトごとの判定"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-2",
+                        "cells": [
+                          "生成AIからWorkbench",
+                          "MCP。見解と根拠を渡す",
+                          "registerProposal（MCPには非公開）",
+                          "登録だけの公開、ファクトを根拠として指す形",
+                          "Operationの入口"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-3",
+                        "cells": [
+                          "CNCFとその上の部品からSIE",
+                          "SPI。生成の依頼と、ファクトや根拠の取得",
+                          "SPIの選択と接続の仕組み",
+                          "ファクトモデルの契約",
+                          "利用者の実行文脈をSIEに渡し、ファクトごとに判定"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
+                        "cells": [
+                          "SIEからCNCF",
+                          "SPI。前提と条件を渡し、結論を受け取る",
+                          "InferenceEngineの契約と標準の評価器",
+                          "許可したRuleSetを識別子と版で評価する口、参照の可否を答える口",
+                          "使えるRuleSetの許可"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
+                        "cells": [
+                          "WorkbenchからKnowledgeHub",
+                          "Operation。人が承認した内容を渡す",
+                          "admitInformationと、登録結果の確認",
+                          "既存のInformationを更新する接続",
+                          "承認者の権限と、承認した内容の一致"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
+                        "cells": [
+                          "正本の部品からSIE",
+                          "Event。変わった対象と版を伝え、JobがSPIで生成を依頼する",
+                          "CNCFのEventとJob",
+                          "KnowledgeHubやtextus-bokが出す変更のEvent",
+                          "サービスの権限。取得時は利用者の権限"
+                        ]
+                      }
+                    ],
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p3",
+                    "kind": "paragraph",
+                    "text": "MCPの公開は、部品ごとにサーバーを立てず、CNCFの/mcpに集めます。CNCFは公開を許可したOperationだけをツールとして見せ、通常のOperationと同じ認可と実行の経路を通します。次の表は、生成AIに見せる操作の案です。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-5"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-5"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-3",
+                        "textus-cncf-inference-architecture-contacts-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-t2",
+                    "kind": "table",
+                    "caption": "生成AIに見せるMCPの操作の案",
+                    "columns": [
+                      {
+                        "id": "col-1",
+                        "heading": "部品"
+                      },
+                      {
+                        "id": "col-2",
+                        "heading": "操作"
+                      },
+                      {
+                        "id": "col-3",
+                        "heading": "現在のMCP公開"
+                      },
+                      {
+                        "id": "col-4",
+                        "heading": "本書の案"
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-1",
+                        "cells": [
+                          "textus-bok",
+                          "searchTerms、explainTerm",
+                          "公開",
+                          "そのまま使う"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-2",
+                        "cells": [
+                          "SIE",
+                          "query、explain、status",
+                          "公開",
+                          "そのまま使う"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-3",
+                        "cells": [
+                          "SIE",
+                          "getFact、getFactNetwork、explainFact、inferFacts（仮称）",
+                          "未実装",
+                          "加えて公開する"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-4",
+                        "cells": [
+                          "Workbench",
+                          "registerProposal",
+                          "非公開",
+                          "用途ごとに許可して公開する"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t2-row-5",
+                        "cells": [
+                          "Workbench",
+                          "editCandidateWork、decideCandidateWork、admitCandidateWork",
+                          "非公開",
+                          "公開しない。人の画面から使う"
+                        ]
+                      }
+                    ],
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-6"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-6"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-3"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p4",
+                    "kind": "paragraph",
+                    "text": "Workbenchで公開するのは、見解を候補として登録する操作だけです。MCPの呼び出しは利用者本人の権限で動くので、承認の操作まで公開すると、生成AIの呼び出しが本人の承認として記録されます。編集、承認、KnowledgeHubへの登録を人の画面に限ることで、人の確認を保ちます。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-7"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-7"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
                       ]
                     }
                   }
@@ -1303,7 +1648,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hold-p3",
                     "kind": "paragraph",
-                    "text": "保持の形には、CNCFのKnowledgeWorkingSetを使います。最初は実行環境のメモリーに版ごとに置き、再起動時には正本から作り直します。複数の実行環境で同じ版を共有する段階で、派生物用のDataStoreを加えます。",
+                    "text": "ファクトモデルはSIEが保持し、その形にはCNCFのKnowledgeWorkingSetを使います。最初は実行環境のメモリーに版ごとに置き、再起動時には正本から作り直します。複数の実行環境で同じ版を共有する段階で、派生物用のDataStoreを加えます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hold"
@@ -1354,7 +1699,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p1",
                     "kind": "paragraph",
-                    "text": "用語、Entity、Information、型定義、RuleSetが更新されると、Eventを受けたJobが、影響する単位のファクトモデルを作り直します。各導出が前提の識別子と版を持つため、変更された前提から影響する単位を探せます。",
+                    "text": "用語、Entity、Information、型定義、RuleSetが更新されると、Eventを受けたJobが、影響する単位のファクトモデルを作り直します。JobはCNCFのSPIを通じてSIEに生成を依頼します。各導出が前提の識別子と版を持つため、変更された前提から影響する単位を探せます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -1493,7 +1838,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-operations-p1",
                     "kind": "paragraph",
-                    "text": "MCPで提供する操作は、CNCFのOperationとして定義します。次の表は、生成AIの目的ごとに、対応する操作と返す内容を示します。操作名のうちtextus-bokとSIEのものは既存で、それ以外は本書の仮称です。",
+                    "text": "MCPで提供する操作は、受け持つ部品のOperationとして定義し、CNCFがまとめて公開します。次の表は、生成AIの目的ごとに、対応する操作と返す内容を示します。textus-bokの操作とSIEのexplainは既存です。名前にFactを含む操作は、SIEに加える操作の仮称です。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-operations"
@@ -1678,7 +2023,7 @@
                     "kind": "figure",
                     "asset": "images/dynamic-inference-ja.png",
                     "caption": "MCPによる取得と動的な推論の順序",
-                    "alt": "生成AIの要求をCNCFのOperationが受け、利用者の権限を確かめてファクトモデルを読む。動的な推論では、読めるファクトだけをRDF系の推論とルールエンジンに渡し、結論を区分と根拠を付けて返す。",
+                    "alt": "生成AIの要求を、CNCFの認可を通してSIEのOperationが受け、利用者が参照できる範囲でファクトモデルを読む。動的な推論では、読めるファクトだけをRDF系の推論とルールエンジンに渡し、結論を区分と根拠を付けて返す。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2111,16 +2456,19 @@
                   "claims": [
                     "textus-cncf-inference-architecture-checkpoints-claim-1",
                     "textus-cncf-inference-architecture-checkpoints-claim-2",
-                    "textus-cncf-inference-architecture-checkpoints-claim-3"
+                    "textus-cncf-inference-architecture-checkpoints-claim-3",
+                    "textus-cncf-inference-architecture-checkpoints-claim-4"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-checkpoints-node-1",
                     "textus-cncf-inference-architecture-checkpoints-node-2",
-                    "textus-cncf-inference-architecture-checkpoints-node-3"
+                    "textus-cncf-inference-architecture-checkpoints-node-3",
+                    "textus-cncf-inference-architecture-checkpoints-node-4"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-checkpoints-relation-1",
-                    "textus-cncf-inference-architecture-checkpoints-relation-2"
+                    "textus-cncf-inference-architecture-checkpoints-relation-2",
+                    "textus-cncf-inference-architecture-checkpoints-relation-3"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-checkpoints-flow"
@@ -2143,7 +2491,8 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-checkpoints-relation-1",
-                        "textus-cncf-inference-architecture-checkpoints-relation-2"
+                        "textus-cncf-inference-architecture-checkpoints-relation-2",
+                        "textus-cncf-inference-architecture-checkpoints-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-checkpoints-flow"
@@ -2236,6 +2585,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-checkpoints-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-checkpoints-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-checkpoints-p3",
+                    "kind": "paragraph",
+                    "text": "ファクトごとの絞り込みはSIEが行います。SIEは業務の部品に依存しないので、元の対象を利用者が参照できるかは、CNCFが定める口に問い合わせます。判定できないファクトは返しません。この口は、これから加えるものです。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-checkpoints"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-checkpoints-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-checkpoints-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-checkpoints-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-checkpoints-flow"
@@ -3770,8 +4141,8 @@
                         "id": "textus-cncf-inference-architecture-status-t1-row-2",
                         "cells": [
                           "保持と再生成",
-                          "KnowledgeWorkingSet、Event、Job",
-                          "版ごとの保持、影響する単位の特定、現行の版の切替え"
+                          "KnowledgeWorkingSet、Event、Job、SIEのデータセットの置き換え",
+                          "SIEでの版ごとの保持、影響する単位の特定、完成した版だけへの切替え"
                         ]
                       },
                       {
@@ -3795,11 +4166,27 @@
                         "cells": [
                           "取得と動的な推論",
                           "OperationのMCP公開と、呼び出し回数などの上限",
-                          "ファクトの取得、根拠の説明、動的な推論のOperation"
+                          "SIEに加える、ファクトの取得、根拠の説明、動的な推論のOperation"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-6",
+                        "cells": [
+                          "CNCFとSIEの接続",
+                          "SPIの仕組み、InferenceEngineの契約",
+                          "ファクトモデルのSPI、RuleSetの版を指定した評価、参照の可否を答える口"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
+                        "cells": [
+                          "見解の確認",
+                          "Workbenchの提案の登録、確認、承認",
+                          "ファクトを根拠として指す形と、登録のMCP公開"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
                         "cells": [
                           "権限",
                           "Operationの認可、UnitOfWorkでのEntityの認可",
@@ -3807,7 +4194,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
                         "cells": [
                           "回答の検証",
                           "生成AIの判断を表すJudgmentResult",
@@ -4225,19 +4612,33 @@
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-13",
                     "cells": [
+                      "textus-semantic-integration-engine: docs/spec/federation-component-contract.md",
+                      "SIEの部品としての境界"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
+                    "cells": [
+                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md, candidate-information-admission.md",
+                      "提案の登録、人の承認、KnowledgeHubへの登録"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "cells": [
                       "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
                       "Phase 7での情報の渡し方"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
                     "cells": [
                       "Apache KIE: Drools 10.1 / IBM: Operational Decision Manager 8.9, 8.11",
                       "ルール製品が備えるセッション、保存、配布、管理の機能"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
                       "KnowledgeHub: 05-RuleEngine, 06-Evidence, 07, 12 (DRAFT, 2026-12-23)",
                       "Factの取り出し、根拠の種類、推論の役割、MCPでの知識参照の構想"
@@ -4320,6 +4721,10 @@
       {
         "stepRef": "textus-cncf-inference-architecture-boundary",
         "text": "知識側のアーキテクチャとの境界"
+      },
+      {
+        "stepRef": "textus-cncf-inference-architecture-contacts",
+        "text": "Workbench、SIE、CNCFの接点"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-classes",
@@ -4528,6 +4933,34 @@
         "text": "推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります"
       },
       {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-1",
+        "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-2",
+        "text": "Workbench、SIE、CNCFの接点"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-3",
+        "text": "CNCFからSIEへの呼び出しはSPIを通します"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-4",
+        "text": "部品の接点と受け渡し"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-5",
+        "text": "MCPの公開は、部品ごとにサーバーを立てず、CNCFの/mcpに集めます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-6",
+        "text": "生成AIに見せるMCPの操作の案"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-7",
+        "text": "Workbenchで公開するのは、見解を候補として登録する操作だけです"
+      },
+      {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",
         "text": "ファクトは、成り立ちによってデータ、導出、AIの三つに分けます"
       },
@@ -4589,7 +5022,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-hold-node-3",
-        "text": "保持の形には、CNCFのKnowledgeWorkingSetを使います"
+        "text": "ファクトモデルはSIEが保持し、その形にはCNCFのKnowledgeWorkingSetを使います"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-1",
@@ -4609,7 +5042,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-operations-node-1",
-        "text": "MCPで提供する操作は、CNCFのOperationとして定義します"
+        "text": "MCPで提供する操作は、受け持つ部品のOperationとして定義し、CNCFがまとめて公開します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-operations-node-2",
@@ -4682,6 +5115,10 @@
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-3",
         "text": "事前生成は、サービスの権限でKnowledgeを読みます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-4",
+        "text": "ファクトごとの絞り込みはSIEが行います"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-disclosure-node-1",

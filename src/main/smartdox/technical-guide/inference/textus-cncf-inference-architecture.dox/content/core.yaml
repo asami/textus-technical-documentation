@@ -234,6 +234,12 @@
               "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-path",
               "toStepId": "textus-cncf-inference-architecture-boundary"
+            },
+            {
+              "id": "textus-cncf-inference-architecture-overview-transition-2",
+              "relationType": "next",
+              "fromStepId": "textus-cncf-inference-architecture-boundary",
+              "toStepId": "textus-cncf-inference-architecture-contacts"
             }
           ]
         },
@@ -335,6 +341,83 @@
             },
             "flow": {
               "id": "textus-cncf-inference-architecture-boundary-flow",
+              "transitions": []
+            },
+            "steps": []
+          },
+          {
+            "id": "textus-cncf-inference-architecture-contacts",
+            "semanticRole": "explanation",
+            "claims": [
+              "textus-cncf-inference-architecture-contacts-claim-1",
+              "textus-cncf-inference-architecture-contacts-claim-2",
+              "textus-cncf-inference-architecture-contacts-claim-3",
+              "textus-cncf-inference-architecture-contacts-claim-4",
+              "textus-cncf-inference-architecture-contacts-claim-5",
+              "textus-cncf-inference-architecture-contacts-claim-6",
+              "textus-cncf-inference-architecture-contacts-claim-7"
+            ],
+            "structure": {
+              "pattern": "dependency-map",
+              "nodes": [
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-1",
+                  "role": "dependency"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-2",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-3",
+                  "role": "dependency"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-4",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-5",
+                  "role": "dependency"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-6",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-7",
+                  "role": "dependent"
+                }
+              ],
+              "relations": [
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-relation-1",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-contacts-node-2",
+                  "to": "textus-cncf-inference-architecture-contacts-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-relation-2",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-contacts-node-4",
+                  "to": "textus-cncf-inference-architecture-contacts-node-3"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-relation-3",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-contacts-node-6",
+                  "to": "textus-cncf-inference-architecture-contacts-node-5"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-relation-4",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-contacts-node-7",
+                  "to": "textus-cncf-inference-architecture-contacts-node-5"
+                }
+              ]
+            },
+            "flow": {
+              "id": "textus-cncf-inference-architecture-contacts-flow",
               "transitions": []
             },
             "steps": []
@@ -991,7 +1074,8 @@
             "claims": [
               "textus-cncf-inference-architecture-checkpoints-claim-1",
               "textus-cncf-inference-architecture-checkpoints-claim-2",
-              "textus-cncf-inference-architecture-checkpoints-claim-3"
+              "textus-cncf-inference-architecture-checkpoints-claim-3",
+              "textus-cncf-inference-architecture-checkpoints-claim-4"
             ],
             "structure": {
               "pattern": "dependency-map",
@@ -1007,6 +1091,10 @@
                 {
                   "id": "textus-cncf-inference-architecture-checkpoints-node-3",
                   "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-checkpoints-node-4",
+                  "role": "dependent"
                 }
               ],
               "relations": [
@@ -1020,6 +1108,12 @@
                   "id": "textus-cncf-inference-architecture-checkpoints-relation-2",
                   "relationType": "depends-on",
                   "from": "textus-cncf-inference-architecture-checkpoints-node-3",
+                  "to": "textus-cncf-inference-architecture-checkpoints-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-checkpoints-relation-3",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-checkpoints-node-4",
                   "to": "textus-cncf-inference-architecture-checkpoints-node-1"
                 }
               ]

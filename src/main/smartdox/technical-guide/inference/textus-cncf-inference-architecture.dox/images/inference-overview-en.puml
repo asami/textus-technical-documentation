@@ -20,7 +20,7 @@ rdf -down-> rule : Data and\nderived types
 component "Fact model (versioned)\nData and derived facts" as fm #EEF4ED
 rule -down-> fm : Rule conclusions added
 package "Question stage" as q {
-component "CNCF Operations\nAuthorization, retrieval, records" as cncf #F3EDF7
+component "SIE Operations\nAuthorized and recorded by CNCF" as cncf #F3EDF7
 component "Dynamic inference\nRDF-based and rule engine" as dyn #EEF5FA
 component "Generative AI\nReceives question and terms" as ai #F8F2E7
 cncf <-right-> dyn : Readable facts and conclusions

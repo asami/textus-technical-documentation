@@ -8,7 +8,7 @@ skinparam componentStyle rectangle
 skinparam roundcorner 8
 skinparam dpi 150
 participant "Generative AI" as ai
-participant "CNCF Operation" as op
+participant "SIE Operation\n(authorized by CNCF)" as op
 participant "Fact model" as fm
 participant "RDF-based inference /\nrule engine" as en
 == Fact retrieval ==

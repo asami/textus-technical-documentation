@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Hiragino Sans
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 150
+top to bottom direction
+skinparam nodesep 70
+skinparam ranksep 60
+component "生成AI" as ai #F8F2E7
+component "CNCFの/mcp\n公開の許可と認可" as mcp #F3EDF7
+component "Workbench\n人が確認・承認" as wb #EEF4ED
+component "SIE\nファクトモデル" as sie #EEF5FA
+component "CNCF\nEvent・Job・規則の評価" as cncf #F3EDF7
+component "正本\nKnowledgeHubなど" as hub #F8F2E7
+ai -down-> mcp : MCP
+mcp -down-> wb : 見解の登録
+mcp -down-> sie : 取得・動的な推論
+wb -down-> hub : 承認した内容
+hub -right-> cncf : 変更のEvent
+cncf -up-> sie : SPI：生成・取得
+sie -down-> cncf : SPI：規則の評価
+@enduml

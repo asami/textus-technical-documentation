@@ -20,7 +20,7 @@ rdf -down-> rule : データと\n導出した型
 component "ファクトモデル（版付き）\nデータと導出" as fm #EEF4ED
 rule -down-> fm : 規則の結論を加える
 package "問いの段" as q {
-component "CNCFのOperation\n認可・取得・記録" as cncf #F3EDF7
+component "SIEのOperation\nCNCFで認可・記録" as cncf #F3EDF7
 component "動的な推論\nRDF系・ルールエンジン" as dyn #EEF5FA
 component "生成AI\n問いと用語を受け取る" as ai #F8F2E7
 cncf <-right-> dyn : 参照できるファクトと結論
