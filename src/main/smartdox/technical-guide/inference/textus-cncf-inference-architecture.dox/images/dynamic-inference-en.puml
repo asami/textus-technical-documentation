@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Hiragino Sans
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 150
+participant "Generative AI" as ai
+participant "CNCF Operation" as op
+participant "Fact model" as fm
+participant "RDF-based inference /\nrule engine" as en
+== Fact retrieval ==
+ai -> op : Specify a term or identifier
+op -> op : Check user permission
+op -> fm : Read the permitted scope
+fm --> op : Facts
+op --> ai : Value, class, grounds, version
+== Dynamic inference ==
+ai -> op : Specify targets, RuleSet and conditions
+op -> op : Check permission and admitted rules
+op -> fm : Read permitted premises
+fm --> op : Facts
+op -> en : Pass premises and conditions
+en --> op : Conclusions and grounds
+op --> ai : Conclusion, class, grounds, conditions, version
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Hiragino Sans
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 150
+participant "生成AI" as ai
+participant "CNCFのOperation" as op
+participant "ファクトモデル" as fm
+participant "RDF系の推論・\nルールエンジン" as en
+== ファクトの取得 ==
+ai -> op : 用語または識別子を指定
+op -> op : 利用者の権限を確認
+op -> fm : 参照できる範囲を読む
+fm --> op : ファクト
+op --> ai : 値、区分、根拠、版
+== 動的な推論 ==
+ai -> op : 対象、RuleSet、条件を指定
+op -> op : 権限と、許可された規則を確認
+op -> fm : 参照できる前提を読む
+fm --> op : ファクト
+op -> en : 前提と条件を渡す
+en --> op : 結論と根拠
+op --> ai : 結論、区分、根拠、条件、版
+@enduml
