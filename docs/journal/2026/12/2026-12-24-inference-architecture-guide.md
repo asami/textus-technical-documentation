@@ -62,8 +62,10 @@ three figures.
   applications are external systems that use public Operations.
 - SIE builds and manages Idea, following the user's direction. Idea is not
   edited directly but rebuilt from its canonical sources; this rule is a
-  proposal. A CNCF Job reads changed canonical content and passes it to SIE,
-  so SIE keeps no dependency on business components. The knowledge-side guide
+  proposal. SIE refers to textus-bok for terms, as the user decided. The
+  method is open because the SIE design currently prohibits a dependency on
+  textus-bok and textus-bok already depends on SIE. How SIE receives Entity and
+  Information content is also open. The knowledge-side guide
   still defines Idea and its normalization rules.
 - The standard rule model is the object form of the CML rule descriptions. The
   guide reads this as including expressions and default tables. Components

@@ -708,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-en.png",
                     "caption": "Connections among the Textus components",
-                    "alt": "Generative AI through MCP and systems outside Textus through public Operations pass the CNCF entry points. Behind them, textus-fact-lens builds a fact model from the context, and Workbench handles Candidate work. textus-fact-lens asks SIE for facts and dynamic inference. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF passes the changed content to SIE through an SPI. SIE updates Idea and the fact base. SIE asks CNCF to evaluate rules.",
+                    "alt": "Generative AI through MCP and systems outside Textus through public Operations pass the CNCF entry points. Behind them, textus-fact-lens builds a fact model from the context, and Workbench handles Candidate work. textus-fact-lens asks SIE for facts and dynamic inference. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF requests an update from SIE through an SPI. SIE reads terms from textus-bok and updates Idea and the fact base. SIE asks CNCF to evaluate rules.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -811,7 +811,7 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
                         "cells": [
                           "CNCF to SIE",
-                          "SPI: a Job passes changed canonical content and its version and requests an update",
+                          "SPI: a Job gives the changed object and version and requests an update",
                           "SPI selection and binding",
                           "Contract for Idea and the fact base (update and status)",
                           "Service permission"
@@ -819,6 +819,16 @@
                       },
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
+                        "cells": [
+                          "SIE to textus-bok",
+                          "Term definitions, relationships and versions are read; the method is undecided",
+                          "Term search and explanation; getKnowledgeMap with a bounded number of items",
+                          "A contract for reading all terms at a fixed version",
+                          "Service permission"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
                         "cells": [
                           "SIE to CNCF",
                           "SPI: premises and conditions in; conclusions out",
@@ -828,7 +838,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
                         "cells": [
                           "textus-fact-lens to CNCF",
                           "Source object in; whether the user can read it out",
@@ -838,7 +848,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
                         "cells": [
                           "Workbench to CNCF",
                           "Persistence: content approved by a person is stored as Information",
@@ -848,10 +858,10 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
                         "cells": [
                           "Canonical sources to SIE",
-                          "Event: changed object and version; a Job reads the canonical source and passes it through the SPI",
+                          "Event: changed object and version; a Job requests an update through the SPI",
                           "CNCF Events and Jobs",
                           "Change Events from Workbench and textus-bok",
                           "Service permission; user permission at retrieval"
@@ -1736,7 +1746,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p1",
                     "kind": "paragraph",
-                    "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units. For a term, Entity or Information, the Job reads through the public Operations of the component that manages the canonical source, with service permission, and passes its content and version to SIE through a CNCF SPI. SIE does not depend on business components; it rebuilds the corresponding part of Idea from the content it receives and then updates the fact base. For a type definition or RuleSet, the Job passes the version for re-evaluation. Because each derived fact holds the identifiers and versions of its premises, the affected units can be found from the changed premise.",
+                    "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units. The Job gives SIE the changed object and version through a CNCF SPI. For a term, SIE refers to the term and its version in textus-bok, rebuilds the corresponding part of Idea and updates the fact base. The contract for reading terms and the way SIE receives the content of Entities and Information are still to be defined. For a type definition or RuleSet, SIE re-evaluates with the new version. Because each derived fact holds the identifiers and versions of its premises, the affected units can be found from the changed premise.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -2940,7 +2950,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-checkpoints-p2",
                     "kind": "paragraph",
-                    "text": "Advance generation builds Idea and the fact base from canonical sources read with service permission. Because the generated fact base is shared by several users, results are never returned under the generating permission; each retrieval is decided by the user's own current permission.",
+                    "text": "Advance generation builds Idea and the fact base from canonical content obtained with service permission. Because the generated fact base is shared by several users, results are never returned under the generating permission; each retrieval is decided by the user's own current permission.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-checkpoints"
@@ -4712,7 +4722,7 @@
                         "cells": [
                           "Building and managing Idea",
                           "CNCF Knowledge model types and InformationToKnowledgeProjection, which converts Information into that model",
-                          "Normalization of terms and Entities, integration of the three sources, versioning and receipt of canonical changes in SIE"
+                          "Normalization of terms and Entities, integration of the three sources and versioning in SIE; a decision on how SIE refers to terms in textus-bok (the current design allows only a dependency from textus-bok to SIE)"
                         ]
                       },
                       {
@@ -5759,7 +5769,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-3",
-        "text": "Advance generation builds Idea and the fact base from canonical sources read with service permission"
+        "text": "Advance generation builds Idea and the fact base from canonical content obtained with service permission"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-4",

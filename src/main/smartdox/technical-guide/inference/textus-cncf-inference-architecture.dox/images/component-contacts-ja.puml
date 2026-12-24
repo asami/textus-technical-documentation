@@ -18,7 +18,8 @@ component "Workbench\nInformationの確認・承認" as wb #EEF4ED
 component "textus-fact-lens（仮称、新設予定）\n文脈からファクトモデルを作る" as fml #EEF5FA
 component "SIE\nIdea・意味統合・ファクトベース" as sie #EEF5FA
 component "CNCF\nEvent・Job・規則の評価" as cncf #F3EDF7
-component "正本\nInformation・用語など" as hub #F8F2E7
+component "正本\nInformation・Entity" as hub #F8F2E7
+component "textus-bok\n用語の正本" as bok #F8F2E7
 }
 ai -down-> mcp : MCP
 app -down-> mcp : 公開Operation
@@ -27,6 +28,8 @@ mcp -down-> fml : ファクトモデルの取得
 fml -down-> sie : SPI：取得と推論
 wb -down-> hub : Informationを保存
 hub -down-> cncf : 変更のEvent
-cncf -up-> sie : SPI：正本の変更
+sie -right-> bok : 用語を参照
+bok -down-> cncf : 変更のEvent
+cncf -up-> sie : SPI：更新の依頼
 sie -down-> cncf : SPI：規則の評価
 @enduml

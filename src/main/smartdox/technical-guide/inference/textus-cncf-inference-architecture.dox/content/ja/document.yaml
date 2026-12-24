@@ -708,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-ja.png",
                     "caption": "Textusの部品の接点",
-                    "alt": "生成AIはMCPで、Textusの外にあるシステムは公開Operationで、CNCFの入口を通る。その奥で、textus-fact-lensが文脈からファクトモデルを作り、Workbenchが候補の操作を受け持つ。textus-fact-lensは、ファクトの取得と動的な推論をSIEに求める。人がWorkbenchで承認した内容は、Informationとして保存される。正本の変更はEventでCNCFに伝わり、CNCFがSPIで変更の内容をSIEに渡す。SIEはIdeaとファクトベースを更新する。SIEは規則の評価をCNCFに求める。",
+                    "alt": "生成AIはMCPで、Textusの外にあるシステムは公開Operationで、CNCFの入口を通る。その奥で、textus-fact-lensが文脈からファクトモデルを作り、Workbenchが候補の操作を受け持つ。textus-fact-lensは、ファクトの取得と動的な推論をSIEに求める。人がWorkbenchで承認した内容は、Informationとして保存される。正本の変更はEventでCNCFに伝わり、CNCFがSPIでSIEに更新を依頼する。SIEは用語をtextus-bokから読み、Ideaとファクトベースを更新する。SIEは規則の評価をCNCFに求める。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -811,7 +811,7 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
                         "cells": [
                           "CNCFからSIE",
-                          "SPI。Jobが、変わった正本の内容と版を渡して更新を依頼する",
+                          "SPI。Jobが、変わった対象と版を伝えて更新を依頼する",
                           "SPIの選択と接続の仕組み",
                           "Ideaとファクトベースの契約（更新と状態）",
                           "サービスの権限"
@@ -819,6 +819,16 @@
                       },
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
+                        "cells": [
+                          "SIEからtextus-bok",
+                          "用語の定義、関係、版を参照する。実現方法は未決",
+                          "用語の検索と説明、件数に上限のあるgetKnowledgeMap",
+                          "用語全体を、版を固定して読むための契約",
+                          "サービスの権限"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
                         "cells": [
                           "SIEからCNCF",
                           "SPI。前提と条件を渡し、結論を受け取る",
@@ -828,7 +838,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
                         "cells": [
                           "textus-fact-lensからCNCF",
                           "元の対象を渡し、利用者が参照できるかを受け取る",
@@ -838,7 +848,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
                         "cells": [
                           "WorkbenchからCNCF",
                           "保存の機構。人が承認した内容をInformationとして保存する",
@@ -848,10 +858,10 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
                         "cells": [
                           "正本の部品からSIE",
-                          "Event。変わった対象と版を伝え、Jobが正本を読んでSPIで渡す",
+                          "Event。変わった対象と版を伝え、JobがSPIで更新を依頼する",
                           "CNCFのEventとJob",
                           "Workbenchやtextus-bokが出す変更のEvent",
                           "サービスの権限。取得時は利用者の権限"
@@ -1736,7 +1746,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p1",
                     "kind": "paragraph",
-                    "text": "用語、Entity、Information、型定義、RuleSetが更新されると、Eventを受けたJobが、影響する単位を作り直します。用語、Entity、Informationの更新では、Jobがサービスの権限で、正本を管理する部品の公開Operationから読み、内容と版をCNCFのSPIでSIEに渡します。SIEは業務の部品に依存せず、受け取った内容からIdeaの該当部分を作り直し、続けてファクトベースを更新します。型定義とRuleSetの更新では、その版を渡して評価し直します。各導出が前提の識別子と版を持つため、変更された前提から影響する単位を探せます。",
+                    "text": "用語、Entity、Information、型定義、RuleSetが更新されると、Eventを受けたJobが、影響する単位を作り直します。Jobは、変わった対象と版をCNCFのSPIでSIEに伝えます。用語の更新では、SIEがtextus-bokの用語と版を参照し、Ideaの該当部分を作り直して、ファクトベースを更新します。用語を参照するための契約と、EntityとInformationの内容をSIEが受け取る方法は、今後定めます。型定義とRuleSetの更新では、その版を使って評価し直します。各導出が前提の識別子と版を持つため、変更された前提から影響する単位を探せます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -2940,7 +2950,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-checkpoints-p2",
                     "kind": "paragraph",
-                    "text": "事前生成は、サービスの権限で読んだ正本からIdeaとファクトベースを作ります。生成したファクトベースは複数の利用者で共有するため、生成時の権限で返すことはせず、取得のたびに利用者本人の現在の権限で判定します。",
+                    "text": "事前生成は、サービスの権限で得た正本の内容からIdeaとファクトベースを作ります。生成したファクトベースは複数の利用者で共有するため、生成時の権限で返すことはせず、取得のたびに利用者本人の現在の権限で判定します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-checkpoints"
@@ -4712,7 +4722,7 @@
                         "cells": [
                           "Ideaの作成と管理",
                           "CNCFのKnowledgeモデルの型、InformationをKnowledgeモデルに変換するInformationToKnowledgeProjection",
-                          "SIEでの用語とEntityの正規化、三つの統合、版の管理と、正本の変更の受け取り"
+                          "SIEでの用語とEntityの正規化、三つの統合、版の管理。SIEがtextus-bokの用語を参照する方法の決定（現行の設計はtextus-bokからSIEへの依存だけを認める）"
                         ]
                       },
                       {
@@ -5759,7 +5769,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-3",
-        "text": "事前生成は、サービスの権限で読んだ正本からIdeaとファクトベースを作ります"
+        "text": "事前生成は、サービスの権限で得た正本の内容からIdeaとファクトベースを作ります"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-4",

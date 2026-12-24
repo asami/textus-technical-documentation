@@ -18,7 +18,8 @@ component "Workbench\nReview and approval of Information" as wb #EEF4ED
 component "textus-fact-lens (provisional, to be created)\nBuilds a fact model from context" as fml #EEF5FA
 component "SIE\nIdea, semantic integration, fact base" as sie #EEF5FA
 component "CNCF\nEvents, Jobs, rule evaluation" as cncf #F3EDF7
-component "Canonical sources\nInformation, terms and others" as hub #F8F2E7
+component "Canonical sources\nInformation, Entities" as hub #F8F2E7
+component "textus-bok\nCanonical terms" as bok #F8F2E7
 }
 ai -down-> mcp : MCP
 app -down-> mcp : Public Operations
@@ -27,6 +28,8 @@ mcp -down-> fml : Retrieve fact model
 fml -down-> sie : SPI: retrieve and infer
 wb -down-> hub : Store Information
 hub -down-> cncf : Change Event
-cncf -up-> sie : SPI: canonical changes
+sie -right-> bok : Read terms
+bok -down-> cncf : Change Event
+cncf -up-> sie : SPI: request update
 sie -down-> cncf : SPI: evaluate rules
 @enduml
