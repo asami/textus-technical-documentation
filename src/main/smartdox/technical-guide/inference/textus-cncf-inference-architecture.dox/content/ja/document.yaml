@@ -656,7 +656,8 @@
                     "textus-cncf-inference-architecture-contacts-claim-4",
                     "textus-cncf-inference-architecture-contacts-claim-5",
                     "textus-cncf-inference-architecture-contacts-claim-6",
-                    "textus-cncf-inference-architecture-contacts-claim-7"
+                    "textus-cncf-inference-architecture-contacts-claim-7",
+                    "textus-cncf-inference-architecture-contacts-claim-8"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-contacts-node-1",
@@ -665,13 +666,15 @@
                     "textus-cncf-inference-architecture-contacts-node-4",
                     "textus-cncf-inference-architecture-contacts-node-5",
                     "textus-cncf-inference-architecture-contacts-node-6",
-                    "textus-cncf-inference-architecture-contacts-node-7"
+                    "textus-cncf-inference-architecture-contacts-node-7",
+                    "textus-cncf-inference-architecture-contacts-node-8"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-contacts-relation-1",
                     "textus-cncf-inference-architecture-contacts-relation-2",
                     "textus-cncf-inference-architecture-contacts-relation-3",
-                    "textus-cncf-inference-architecture-contacts-relation-4"
+                    "textus-cncf-inference-architecture-contacts-relation-4",
+                    "textus-cncf-inference-architecture-contacts-relation-5"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-contacts-flow"
@@ -705,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-ja.png",
                     "caption": "Workbench、SIE、CNCFの接点",
-                    "alt": "生成AIはCNCFのMCPを通り、SIEでファクトの取得と動的な推論を、Workbenchで見解の登録を行う。人はWorkbenchで承認し、KnowledgeHubに登録する。正本の変更はEventでCNCFに伝わり、CNCFがSPIでSIEに生成を依頼する。SIEは規則の評価をCNCFに求める。",
+                    "alt": "生成AIはCNCFのMCPを通り、SIEでファクトの取得と動的な推論を、Workbenchで見解の登録を行う。人がWorkbenchで承認した内容は、Informationとして保存される。正本の変更はEventでCNCFに伝わり、CNCFがSPIでSIEに生成を依頼する。SIEは規則の評価をCNCFに求める。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -739,7 +742,8 @@
                         "textus-cncf-inference-architecture-contacts-node-3"
                       ],
                       "relations": [
-                        "textus-cncf-inference-architecture-contacts-relation-2"
+                        "textus-cncf-inference-architecture-contacts-relation-2",
+                        "textus-cncf-inference-architecture-contacts-relation-5"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-contacts-flow"
@@ -816,10 +820,10 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
                         "cells": [
-                          "WorkbenchからKnowledgeHub",
-                          "Operation。人が承認した内容を渡す",
-                          "admitInformationと、登録結果の確認",
-                          "既存のInformationを更新する接続",
+                          "WorkbenchからCNCF",
+                          "保存の機構。人が承認した内容をInformationとして保存する",
+                          "Candidateの保存と、承認の記録",
+                          "承認からInformationの登録と更新までを、Workbenchにまとめる",
                           "承認者の権限と、承認した内容の一致"
                         ]
                       },
@@ -829,7 +833,7 @@
                           "正本の部品からSIE",
                           "Event。変わった対象と版を伝え、JobがSPIで生成を依頼する",
                           "CNCFのEventとJob",
-                          "KnowledgeHubやtextus-bokが出す変更のEvent",
+                          "Workbenchやtextus-bokが出す変更のEvent",
                           "サービスの権限。取得時は利用者の権限"
                         ]
                       }
@@ -965,7 +969,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p4",
                     "kind": "paragraph",
-                    "text": "Workbenchで公開するのは、見解を候補として登録する操作だけです。MCPの呼び出しは利用者本人の権限で動くので、承認の操作まで公開すると、生成AIの呼び出しが本人の承認として記録されます。編集、承認、KnowledgeHubへの登録を人の画面に限ることで、人の確認を保ちます。",
+                    "text": "Workbenchで公開するのは、見解を候補として登録する操作だけです。MCPの呼び出しは利用者本人の権限で動くので、承認の操作まで公開すると、生成AIの呼び出しが本人の承認として記録されます。編集、承認、Informationとしての登録を人の画面に限ることで、人の確認を保ちます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -978,6 +982,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-contacts-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p5",
+                    "kind": "paragraph",
+                    "text": "CandidateとInformationのライフサイクルはWorkbenchが受け持ち、CNCFが保存を受け持ちます。これは計画で定めた分担です。現行のWorkbenchは、承認後の登録を組み込んだ別の部品の操作に渡しているため、この分担に合わせた移行が必要です。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-8"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-8"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-5"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-contacts-flow"
@@ -4619,26 +4645,33 @@
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-14",
                     "cells": [
-                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md, candidate-information-admission.md",
-                      "提案の登録、人の承認、KnowledgeHubへの登録"
+                      "textus-knowledge-workbench: docs/phase/commons-demo-delivery-plan.md",
+                      "CandidateとInformationのライフサイクルと、保存の分担（計画）"
                     ]
                   },
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "cells": [
+                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md, candidate-information-admission.md",
+                      "提案の登録、人の承認、承認後の登録"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
                     "cells": [
                       "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
                       "Phase 7での情報の渡し方"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
                       "Apache KIE: Drools 10.1 / IBM: Operational Decision Manager 8.9, 8.11",
                       "ルール製品が備えるセッション、保存、配布、管理の機能"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-18",
                     "cells": [
                       "KnowledgeHub: 05-RuleEngine, 06-Evidence, 07, 12 (DRAFT, 2026-12-23)",
                       "Factの取り出し、根拠の種類、推論の役割、MCPでの知識参照の構想"
@@ -4959,6 +4992,10 @@
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-7",
         "text": "Workbenchで公開するのは、見解を候補として登録する操作だけです"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-8",
+        "text": "CandidateとInformationのライフサイクルはWorkbenchが受け持ち、CNCFが保存を受け持ちます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",

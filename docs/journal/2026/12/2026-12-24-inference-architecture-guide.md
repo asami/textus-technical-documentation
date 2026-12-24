@@ -43,6 +43,10 @@ three figures.
   Workbench, only `registerProposal` is proposed for publication. Editing,
   approval and admission stay with the human interface. The current Workbench
   specification publishes no Candidate Operation.
+- The user stated that no route from Workbench to KnowledgeHub should exist. The
+  guide follows the 2026-11-15 plan: Workbench owns the Candidate and Information
+  lifecycle and CNCF owns persistence. Workbench at b3127fb still calls
+  KnowledgeHub's `admitInformation`; how to migrate it is open.
 - SIE asks a CNCF-defined interface whether the user can read a source object.
 
 ## Sources and limits

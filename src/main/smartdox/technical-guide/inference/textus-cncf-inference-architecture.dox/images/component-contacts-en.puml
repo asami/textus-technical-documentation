@@ -15,11 +15,11 @@ component "CNCF /mcp\nAdmission and authorization" as mcp #F3EDF7
 component "Workbench\nHuman review and approval" as wb #EEF4ED
 component "SIE\nFact model" as sie #EEF5FA
 component "CNCF\nEvents, Jobs, rule evaluation" as cncf #F3EDF7
-component "Canonical sources\nKnowledgeHub and others" as hub #F8F2E7
+component "Canonical sources\nInformation, terms and others" as hub #F8F2E7
 ai -down-> mcp : MCP
 mcp -down-> wb : Register opinions
 mcp -down-> sie : Retrieve and infer
-wb -down-> hub : Approved content
+wb -down-> hub : Store approved content
 hub -right-> cncf : Change Event
 cncf -up-> sie : SPI: generate, retrieve
 sie -down-> cncf : SPI: evaluate rules

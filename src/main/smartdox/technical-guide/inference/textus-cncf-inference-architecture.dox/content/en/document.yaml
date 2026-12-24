@@ -656,7 +656,8 @@
                     "textus-cncf-inference-architecture-contacts-claim-4",
                     "textus-cncf-inference-architecture-contacts-claim-5",
                     "textus-cncf-inference-architecture-contacts-claim-6",
-                    "textus-cncf-inference-architecture-contacts-claim-7"
+                    "textus-cncf-inference-architecture-contacts-claim-7",
+                    "textus-cncf-inference-architecture-contacts-claim-8"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-contacts-node-1",
@@ -665,13 +666,15 @@
                     "textus-cncf-inference-architecture-contacts-node-4",
                     "textus-cncf-inference-architecture-contacts-node-5",
                     "textus-cncf-inference-architecture-contacts-node-6",
-                    "textus-cncf-inference-architecture-contacts-node-7"
+                    "textus-cncf-inference-architecture-contacts-node-7",
+                    "textus-cncf-inference-architecture-contacts-node-8"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-contacts-relation-1",
                     "textus-cncf-inference-architecture-contacts-relation-2",
                     "textus-cncf-inference-architecture-contacts-relation-3",
-                    "textus-cncf-inference-architecture-contacts-relation-4"
+                    "textus-cncf-inference-architecture-contacts-relation-4",
+                    "textus-cncf-inference-architecture-contacts-relation-5"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-contacts-flow"
@@ -705,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-en.png",
                     "caption": "Connections among Workbench, SIE and CNCF",
-                    "alt": "Generative AI goes through CNCF's MCP to retrieve facts and infer in SIE and to register opinions in Workbench. A person approves in Workbench, which admits the result to KnowledgeHub. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
+                    "alt": "Generative AI goes through CNCF's MCP to retrieve facts and infer in SIE and to register opinions in Workbench. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -739,7 +742,8 @@
                         "textus-cncf-inference-architecture-contacts-node-3"
                       ],
                       "relations": [
-                        "textus-cncf-inference-architecture-contacts-relation-2"
+                        "textus-cncf-inference-architecture-contacts-relation-2",
+                        "textus-cncf-inference-architecture-contacts-relation-5"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-contacts-flow"
@@ -816,10 +820,10 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
                         "cells": [
-                          "Workbench to KnowledgeHub",
-                          "Operation: content approved by a person",
-                          "admitInformation and confirmation of the result",
-                          "Connection for updating existing Information",
+                          "Workbench to CNCF",
+                          "Persistence: content approved by a person is stored as Information",
+                          "Candidate storage and approval records",
+                          "Keep the path from approval to Information registration and update in Workbench",
                           "Approver permission and match with approved content"
                         ]
                       },
@@ -829,7 +833,7 @@
                           "Canonical sources to SIE",
                           "Event: changed object and version; a Job requests generation through the SPI",
                           "CNCF Events and Jobs",
-                          "Change Events from KnowledgeHub and textus-bok",
+                          "Change Events from Workbench and textus-bok",
                           "Service permission; user permission at retrieval"
                         ]
                       }
@@ -965,7 +969,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p4",
                     "kind": "paragraph",
-                    "text": "The only Workbench operation published is registration of an opinion as a Candidate. MCP calls run with the user's own permission, so publishing approval would record an AI call as that person's approval. Limiting editing, approval and KnowledgeHub admission to the human interface preserves human confirmation.",
+                    "text": "The only Workbench operation published is registration of an opinion as a Candidate. MCP calls run with the user's own permission, so publishing approval would record an AI call as that person's approval. Limiting editing, approval and registration as Information to the human interface preserves human confirmation.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -978,6 +982,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-contacts-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-contacts-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-contacts-p5",
+                    "kind": "paragraph",
+                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This division is defined in the plan. The current Workbench passes registration after approval to an operation of another assembled component, so it must be migrated to this division.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-contacts"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-contacts-claim-8"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-contacts-node-8"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-contacts-relation-5"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-contacts-flow"
@@ -4619,26 +4645,33 @@
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-14",
                     "cells": [
-                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md, candidate-information-admission.md",
-                      "Proposal registration, human approval and KnowledgeHub admission"
+                      "textus-knowledge-workbench: docs/phase/commons-demo-delivery-plan.md",
+                      "Division of the Candidate and Information lifecycle and persistence (planned)"
                     ]
                   },
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "cells": [
+                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md, candidate-information-admission.md",
+                      "Proposal registration, human approval and registration after approval"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
                     "cells": [
                       "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
                       "How evidence is passed in Phase 7"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
                       "Apache KIE: Drools 10.1 / IBM: Operational Decision Manager 8.9, 8.11",
                       "Session, persistence, distribution and management functions in rule products"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-18",
                     "cells": [
                       "KnowledgeHub: 05-RuleEngine, 06-Evidence, 07, 12 (DRAFT, 2026-12-23)",
                       "Concepts for extracting Facts, evidence kinds, inference roles and knowledge access through MCP"
@@ -4959,6 +4992,10 @@
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-7",
         "text": "The only Workbench operation published is registration of an opinion as a Candidate"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-contacts-node-8",
+        "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",

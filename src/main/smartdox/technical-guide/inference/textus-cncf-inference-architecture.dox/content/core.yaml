@@ -355,7 +355,8 @@
               "textus-cncf-inference-architecture-contacts-claim-4",
               "textus-cncf-inference-architecture-contacts-claim-5",
               "textus-cncf-inference-architecture-contacts-claim-6",
-              "textus-cncf-inference-architecture-contacts-claim-7"
+              "textus-cncf-inference-architecture-contacts-claim-7",
+              "textus-cncf-inference-architecture-contacts-claim-8"
             ],
             "structure": {
               "pattern": "dependency-map",
@@ -387,6 +388,10 @@
                 {
                   "id": "textus-cncf-inference-architecture-contacts-node-7",
                   "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-node-8",
+                  "role": "dependent"
                 }
               ],
               "relations": [
@@ -413,6 +418,12 @@
                   "relationType": "depends-on",
                   "from": "textus-cncf-inference-architecture-contacts-node-7",
                   "to": "textus-cncf-inference-architecture-contacts-node-5"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-contacts-relation-5",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-contacts-node-8",
+                  "to": "textus-cncf-inference-architecture-contacts-node-3"
                 }
               ]
             },
