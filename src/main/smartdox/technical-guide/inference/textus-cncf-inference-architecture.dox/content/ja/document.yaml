@@ -684,7 +684,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEが意味統合を行い、textus-fact-lensが文脈に合わせてファクトモデルを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。",
+                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEが意味統合を行い、textus-fact-lensが文脈に合わせてファクトモデルを提供し、textus-knowledge-workbench（Workbench）がInformationとその候補の操作を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -1002,7 +1002,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p5",
                     "kind": "paragraph",
-                    "text": "CandidateとInformationのライフサイクルはWorkbenchが、保存はCNCFが受け持ちます。この構成はTextusの中で閉じ、利用する側のシステムに依存しません。上位アプリケーションなど外部のシステムは、公開Operationを通じてTextusの部品を使います。現行のWorkbenchの実装は、この構成に合わせて修正する予定です。",
+                    "text": "CandidateとInformationのライフサイクルはWorkbenchが、保存はCNCFが受け持ちます。Workbenchの範囲はInformationに関わる操作で、ルール、用語、Entityの編集や承認は含みません。この構成はTextusの中で閉じ、利用する側のシステムに依存しません。上位アプリケーションなど外部のシステムは、公開Operationを通じてTextusの部品を使います。現行のWorkbenchの実装は、この構成に合わせて修正する予定です。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"

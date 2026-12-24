@@ -56,7 +56,8 @@ three figures.
 - A fact model is reused only when its context and fact-base version are all the
   same, with readability checked again.
 - Following the 2026-11-15 plan, Workbench owns the Candidate and Information
-  lifecycle and CNCF owns persistence. The user plans to correct the current
+  lifecycle and CNCF owns persistence. Workbench covers operations on
+  Information, not rules, terms or Entities. The user plans to correct the current
   Workbench implementation. The structure is closed within Textus; upper-level
   applications are external systems that use public Operations.
 - SIE runs RDF-based inference before rule evaluation. It repeats the sequence

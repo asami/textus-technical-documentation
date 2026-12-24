@@ -14,7 +14,7 @@ component "Generative AI" as ai #F8F2E7
 component "External systems\nUpper-level applications" as app #FFFFFF
 package "Textus" {
 component "CNCF entry points\nAdmission and authorization" as mcp #F3EDF7
-component "Workbench\nHuman review and approval" as wb #EEF4ED
+component "Workbench\nReview and approval of Information" as wb #EEF4ED
 component "textus-fact-lens (provisional, to be created)\nBuilds a fact model from context" as fml #EEF5FA
 component "SIE\nSemantic integration, fact base" as sie #EEF5FA
 component "CNCF\nEvents, Jobs, rule evaluation" as cncf #F3EDF7

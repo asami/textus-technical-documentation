@@ -684,7 +684,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE performs semantic integration, textus-fact-lens provides a fact model to suit the context, and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.",
+                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE performs semantic integration, textus-fact-lens provides a fact model to suit the context, and textus-knowledge-workbench (Workbench) handles operations on Information and its Candidates. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -1002,7 +1002,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p5",
                     "kind": "paragraph",
-                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This structure is complete within Textus and does not depend on the systems that use it. External systems, such as upper-level applications, use Textus components through public Operations. The current Workbench implementation is scheduled for correction to match this structure.",
+                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. The scope of Workbench is operations on Information; it does not include editing or approving rules, terms or Entities. This structure is complete within Textus and does not depend on the systems that use it. External systems, such as upper-level applications, use Textus components through public Operations. The current Workbench implementation is scheduled for correction to match this structure.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
