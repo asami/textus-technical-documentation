@@ -60,13 +60,13 @@ three figures.
   Information, not rules, terms or Entities. The user plans to correct the current
   Workbench implementation. The structure is closed within Textus; upper-level
   applications are external systems that use public Operations.
-- SIE builds and manages Idea, following the user's direction. Idea is not
+- Each owner of a canonical source builds its part of Idea and passes it to
+  SIE: textus-bok for terms and CNCF for Information. The user approved this
+  Idea-centered architecture. It keeps the existing dependency from textus-bok
+  to SIE. SIE connects the parts, makes correspondences across sources and
+  manages the whole. Who builds the Idea for Entities is open. Idea is not
   edited directly but rebuilt from its canonical sources; this rule is a
-  proposal. SIE refers to textus-bok for terms, as the user decided. The
-  method is open because the SIE design currently prohibits a dependency on
-  textus-bok and textus-bok already depends on SIE. How SIE receives Entity and
-  Information content is also open. The knowledge-side guide
-  still defines Idea and its normalization rules.
+  proposal. The knowledge-side guide defines Idea and its normalization rules.
 - The standard rule model is the object form of the CML rule descriptions. The
   guide reads this as including expressions and default tables. Components
   manage it; the CNCF rule engine loads and executes it and records the version
