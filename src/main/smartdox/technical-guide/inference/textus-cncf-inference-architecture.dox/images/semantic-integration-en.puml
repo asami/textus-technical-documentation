@@ -14,7 +14,7 @@ component "CNCF Operations and Jobs" as job #F3EDF7
 component "SIE\nTranslation, ordering, integration" as sie #EEF4ED
 component "RDF graph engine\nType hierarchy, relationships" as rdf #EEF5FA
 component "CNCF rule engine\nBusiness conditions" as rule #EEF5FA
-component "Fact model\nData and derived" as fm #F8F2E7
+component "Fact base\nData and derived" as fm #F8F2E7
 job -down-> sie : Request generation or inference
 sie <-down-> rdf : 1. Graph and types /\nderived types
 sie <-down-> rule : 2. Typed Facts /\nrule conclusions

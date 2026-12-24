@@ -788,17 +788,23 @@
             {
               "id": "textus-cncf-inference-architecture-mcp-transition-1",
               "relationType": "next",
+              "fromStepId": "textus-cncf-inference-architecture-context",
+              "toStepId": "textus-cncf-inference-architecture-operations"
+            },
+            {
+              "id": "textus-cncf-inference-architecture-mcp-transition-2",
+              "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-operations",
               "toStepId": "textus-cncf-inference-architecture-dynamic"
             },
             {
-              "id": "textus-cncf-inference-architecture-mcp-transition-2",
+              "id": "textus-cncf-inference-architecture-mcp-transition-3",
               "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-dynamic",
               "toStepId": "textus-cncf-inference-architecture-question-scope"
             },
             {
-              "id": "textus-cncf-inference-architecture-mcp-transition-3",
+              "id": "textus-cncf-inference-architecture-mcp-transition-4",
               "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-question-scope",
               "toStepId": "textus-cncf-inference-architecture-same-form"
@@ -806,6 +812,106 @@
           ]
         },
         "steps": [
+          {
+            "id": "textus-cncf-inference-architecture-context",
+            "semanticRole": "explanation",
+            "claims": [
+              "textus-cncf-inference-architecture-context-claim-1",
+              "textus-cncf-inference-architecture-context-claim-2",
+              "textus-cncf-inference-architecture-context-claim-3",
+              "textus-cncf-inference-architecture-context-claim-4",
+              "textus-cncf-inference-architecture-context-claim-5",
+              "textus-cncf-inference-architecture-context-claim-6",
+              "textus-cncf-inference-architecture-context-claim-7",
+              "textus-cncf-inference-architecture-context-claim-8"
+            ],
+            "structure": {
+              "pattern": "dependency-map",
+              "nodes": [
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-1",
+                  "role": "dependency"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-2",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-3",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-4",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-5",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-6",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-7",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-node-8",
+                  "role": "dependent"
+                }
+              ],
+              "relations": [
+                {
+                  "id": "textus-cncf-inference-architecture-context-relation-1",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-context-node-2",
+                  "to": "textus-cncf-inference-architecture-context-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-relation-2",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-context-node-3",
+                  "to": "textus-cncf-inference-architecture-context-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-relation-3",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-context-node-4",
+                  "to": "textus-cncf-inference-architecture-context-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-relation-4",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-context-node-6",
+                  "to": "textus-cncf-inference-architecture-context-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-relation-5",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-context-node-5",
+                  "to": "textus-cncf-inference-architecture-context-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-relation-6",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-context-node-7",
+                  "to": "textus-cncf-inference-architecture-context-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-context-relation-7",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-context-node-8",
+                  "to": "textus-cncf-inference-architecture-context-node-1"
+                }
+              ]
+            },
+            "flow": {
+              "id": "textus-cncf-inference-architecture-context-flow",
+              "transitions": []
+            },
+            "steps": []
+          },
           {
             "id": "textus-cncf-inference-architecture-operations",
             "semanticRole": "explanation",

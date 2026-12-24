@@ -20,17 +20,20 @@ three figures.
 - Keep the rule engine separate from the state machine and from middleware
   functions owned by CNCF.
 
-- `textus-semantic-integration-engine` (SIE) operates and provides the fact
-  model. CNCF connects to it through an SPI. Section 2.3 organizes the
-  connections among Workbench, SIE and CNCF around MCP.
-- SIE performs semantic integration by operating the rule engine and the RDF
-  graph engine. Chapter 7 describes this role.
+- `textus-semantic-integration-engine` (SIE) performs semantic integration by
+  operating the rule engine and the RDF graph engine. CNCF connects to it
+  through an SPI. Chapter 7 describes this role.
+- `textus-fact-lens`, a component yet to be created, builds a fact model for
+  processing from the application context, including authentication and
+  authorization. It has no update operations. Workbench does not publish MCP.
+  Sections 2.3 and 5.1 describe it.
 
 ## Choices made while drafting, awaiting review
 
 - AI opinions are not rule premises. A person confirms them and they return as
   data through knowledge-side registration.
-- The generated fact model is a rebuildable derivative held by version in
+- The context-independent facts held by SIE are called the fact base, a
+  provisional term. The generated fact base is a rebuildable derivative held by version in
   KnowledgeWorkingSet form, outside approved Knowledge storage. A DataStore is
   added when several runtimes share it.
 - Each RuleSet declares advance, dynamic or both. Dynamic inference uses only
@@ -41,18 +44,22 @@ three figures.
   provisional.
 - Letting generative AI call MCP in new applications requires a revision of the
   Textus AI Phase 7 policy.
-- CNCF's `/mcp` publishes the Operations of SIE, textus-bok and Workbench. Of
-  Workbench, only `registerProposal` is proposed for publication. Editing,
-  approval and admission stay with the human interface. The current Workbench
-  specification publishes no Candidate Operation.
+- An application registers an AI opinion as a Candidate through a public
+  Workbench Operation. Registration, editing and approval are not published
+  through MCP.
+- The Operation called fixes the purpose. Client input supplies only targets,
+  terms and conditions and cannot widen the readable scope.
+- A fact model is reused only when its context and fact-base version are all the
+  same, with readability checked again.
 - Following the 2026-11-15 plan, Workbench owns the Candidate and Information
   lifecycle and CNCF owns persistence. The user plans to correct the current
   Workbench implementation. The structure is closed within Textus; upper-level
   applications are external systems that use public Operations.
 - SIE runs RDF-based inference before rule evaluation. It repeats the sequence
   only when a RuleSet declares that its conclusions add types or relationships,
-  and does not publish a fact model that reaches the limit.
-- SIE asks a CNCF-defined interface whether the user can read a source object.
+  and does not publish a fact base that reaches the limit.
+- textus-fact-lens asks a CNCF-defined interface whether the user can read a
+  source object and limits facts accordingly. SIE does not handle permission.
 
 ## Sources and limits
 
