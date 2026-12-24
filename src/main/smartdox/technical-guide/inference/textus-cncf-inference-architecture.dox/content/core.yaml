@@ -655,7 +655,8 @@
         "id": "textus-cncf-inference-architecture-generation",
         "semanticRole": "explanation",
         "claims": [
-          "textus-cncf-inference-architecture-generation-claim-1"
+          "textus-cncf-inference-architecture-generation-claim-1",
+          "textus-cncf-inference-architecture-generation-claim-2"
         ],
         "structure": {
           "pattern": "sequence",
@@ -663,9 +664,20 @@
             {
               "id": "textus-cncf-inference-architecture-generation-node-1",
               "role": "step"
+            },
+            {
+              "id": "textus-cncf-inference-architecture-generation-node-2",
+              "role": "step"
             }
           ],
-          "relations": []
+          "relations": [
+            {
+              "id": "textus-cncf-inference-architecture-generation-relation-1",
+              "relationType": "next",
+              "from": "textus-cncf-inference-architecture-generation-node-1",
+              "to": "textus-cncf-inference-architecture-generation-node-2"
+            }
+          ]
         },
         "flow": {
           "id": "textus-cncf-inference-architecture-generation-flow",
@@ -1446,22 +1458,28 @@
               "id": "textus-cncf-inference-architecture-engines-transition-1",
               "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-integration",
-              "toStepId": "textus-cncf-inference-architecture-translation"
+              "toStepId": "textus-cncf-inference-architecture-rule-uses"
             },
             {
               "id": "textus-cncf-inference-architecture-engines-transition-2",
+              "relationType": "next",
+              "fromStepId": "textus-cncf-inference-architecture-rule-uses",
+              "toStepId": "textus-cncf-inference-architecture-translation"
+            },
+            {
+              "id": "textus-cncf-inference-architecture-engines-transition-3",
               "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-translation",
               "toStepId": "textus-cncf-inference-architecture-rule-engine"
             },
             {
-              "id": "textus-cncf-inference-architecture-engines-transition-3",
+              "id": "textus-cncf-inference-architecture-engines-transition-4",
               "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-rule-engine",
               "toStepId": "textus-cncf-inference-architecture-division"
             },
             {
-              "id": "textus-cncf-inference-architecture-engines-transition-4",
+              "id": "textus-cncf-inference-architecture-engines-transition-5",
               "relationType": "next",
               "fromStepId": "textus-cncf-inference-architecture-division",
               "toStepId": "textus-cncf-inference-architecture-rule-model"
@@ -1543,6 +1561,51 @@
             },
             "flow": {
               "id": "textus-cncf-inference-architecture-integration-flow",
+              "transitions": []
+            },
+            "steps": []
+          },
+          {
+            "id": "textus-cncf-inference-architecture-rule-uses",
+            "semanticRole": "explanation",
+            "claims": [
+              "textus-cncf-inference-architecture-rule-uses-claim-1",
+              "textus-cncf-inference-architecture-rule-uses-claim-2",
+              "textus-cncf-inference-architecture-rule-uses-claim-3"
+            ],
+            "structure": {
+              "pattern": "mapping",
+              "nodes": [
+                {
+                  "id": "textus-cncf-inference-architecture-rule-uses-node-1",
+                  "role": "source"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-uses-node-2",
+                  "role": "target"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-uses-node-3",
+                  "role": "source"
+                }
+              ],
+              "relations": [
+                {
+                  "id": "textus-cncf-inference-architecture-rule-uses-relation-1",
+                  "relationType": "maps-to",
+                  "from": "textus-cncf-inference-architecture-rule-uses-node-1",
+                  "to": "textus-cncf-inference-architecture-rule-uses-node-2"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-uses-relation-2",
+                  "relationType": "maps-to",
+                  "from": "textus-cncf-inference-architecture-rule-uses-node-3",
+                  "to": "textus-cncf-inference-architecture-rule-uses-node-2"
+                }
+              ]
+            },
+            "flow": {
+              "id": "textus-cncf-inference-architecture-rule-uses-flow",
               "transitions": []
             },
             "steps": []

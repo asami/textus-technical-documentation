@@ -56,7 +56,7 @@
           {
             "id": "textus-cncf-inference-architecture-summary-2",
             "kind": "paragraph",
-            "text": "第1章と第2章で目的と全体像、第3章でファクトの区分を説明します。第4章ではファクトベースの事前生成、第5章では利用者の文脈に応じたファクトモデルの作成とMCPでの提供、第6章ではセキュリティモデルとの連携を扱います。第7章と第8章で各エンジンと生成AIへの接続を、第9章で書籍の例を示します。本書の構成は設計案です。既存の機構と新たに必要な実装の対応は、第10章にまとめます。",
+            "text": "第1章と第2章で目的と全体像、第3章でファクトの区分を説明します。第4章ではFactSpaceの事前構築、第5章では利用者の文脈に応じたファクトモデルの作成とMCPでの提供、第6章ではセキュリティモデルとの連携を扱います。第7章と第8章で各エンジンと生成AIへの接続を、第9章で書籍の例を示します。本書の構成は設計案です。既存の機構と新たに必要な実装の対応は、第10章にまとめます。",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture"
@@ -391,7 +391,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります。Ideaは、用語、Entity、Informationを抽象化した共通のモデルです。用語、個体、記述という形の違いを超えて、それが何を指すかを表します。思いつきや着想という一般の意味とは区別して使います。ファクトベースは、その記述に、推論で導いたファクトを加えたものです。ファクトモデルは、アプリケーションの文脈に合わせてファクトベースから作る、処理用のファクトの集まりです。対象のオブジェクトを単位とし、属性や関連の項目ごとに、値、区分、根拠、版を持ちます。",
+                    "text": "この構成は、IdeaSpace、FactSpace、ファクトモデルの三段階からなります。Ideaは、用語、Entity、Informationを抽象化した共通のモデルです。用語、個体、記述という形の違いを超えて、それが何を指すかを表します。思いつきや着想という一般の意味とは区別して使います。用語、Entity、InformationをIdeaとしてつないだ全体がIdeaSpaceです。FactSpaceは、IdeaSpaceに、だれにとっても同じ基準を適用して作るファクトの全体で、推論で導いたファクトを含みます。ファクトモデルは、利用者の文脈や興味に合わせてFactSpaceから切り出す、処理用のファクトの集まりです。対象のオブジェクトを単位とし、属性や関連の項目ごとに、値、区分、根拠、版を持ちます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -461,7 +461,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "推論側は、知識側が定義するIdeaを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、正本の持ち主が作ったIdeaを受け取り、つないで全体のIdeaとして管理します。さらに、RDFグラフエンジンとルールエンジンを操作して意味を統合し、ファクトベースを作ります。これから新設する部品textus-fact-lens（仮称）は、利用者の権限を含むアプリケーションの文脈から、処理用のファクトモデルを作って提供します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。",
+                "text": "推論側は、知識側が定義するIdeaを入力とし、FactSpaceの事前構築、文脈に応じたファクトモデルの切り出しと提供、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、正本の持ち主が作ったIdeaを受け取り、意味を対応付けてIdeaSpaceを作ります。これから新設する部品textus-fact-lens（仮称）は、IdeaSpaceに共通の基準と推論を適用して、FactSpaceを内部に構築しておき、利用者の権限や興味を含む文脈に合わせてファクトモデルを切り出します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -512,7 +512,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p1",
                     "kind": "paragraph",
-                    "text": "流れは、事前に進める処理と、問いを受けてから進める処理の二段に分かれます。次の図は、文脈に依らないファクトベースから、文脈ごとのファクトモデルを作る流れを示します。",
+                    "text": "流れは、事前に進める処理と、問いを受けてから進める処理の二段に分かれます。次の図は、文脈に依らないFactSpaceから、文脈ごとのファクトモデルを切り出す流れを示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -538,7 +538,7 @@
                     "kind": "figure",
                     "asset": "images/inference-overview-ja.png",
                     "caption": "Ideaから生成AIの回答までの流れ",
-                    "alt": "事前の段では、SIEが、正本の持ち主から受け取ったIdeaをつなぎ、そのスナップショットを基に、RDF系の推論とルールエンジンの結論を加えてファクトベースを作る。問いの段では、textus-fact-lensが、CNCFで認証・認可された文脈から、参照できる範囲のファクトモデルを作る。生成AIはMCPでこれを受け取り、必要に応じて動的な推論を求める。",
+                    "alt": "事前の段では、SIEが、正本の持ち主から受け取ったIdeaをつないでIdeaSpaceを作る。textus-fact-lensは、そのスナップショットに共通の基準を適用し、RDF系の推論とルールエンジンの結論を加えてFactSpaceを構築する。問いの段では、textus-fact-lensが、CNCFで認証・認可された文脈に合わせ、参照できる範囲のファクトモデルを切り出す。生成AIはMCPでこれを受け取り、必要に応じて動的な推論を求める。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -560,7 +560,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p2",
                     "kind": "paragraph",
-                    "text": "事前の段では、SIEがIdeaの版を固定したスナップショットを取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトベースとして保持します。問いの段では、textus-fact-lensが文脈に合わせてファクトモデルを作り、事前の結論で足りないときだけSIEに動的な推論を求めます。",
+                    "text": "事前の段では、SIEがIdeaSpaceを作り、版を固定したIdeaスナップショットを渡します。textus-fact-lensは、基準に合うデータを選び、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたFactSpaceとして保持します。問いの段では、文脈に合わせてFactSpaceからファクトモデルを切り出し、事前の結論で足りないときだけ動的な推論を行います。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -582,7 +582,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p3",
                     "kind": "paragraph",
-                    "text": "処理はCNCFのOperationやJobから始まり、二つのエンジンを使う順序はSIEが制御します。推論エンジン同士は直接呼び合わず、どの推論がどの版の定義から結論を出したかを、SIEが記録します。",
+                    "text": "FactSpaceを作るための推論は、textus-fact-lensが進めることを提案します。規則はCNCFのルールエンジンで評価し、RDF系の推論は、RDFグラフエンジンを持つSIEの操作を呼び出して実行します。処理はCNCFのOperationやJobから始まります。推論エンジン同士は直接呼び合わず、どの推論がどの版の定義から結論を出したかを、textus-fact-lensが記録します。結論はFactSpaceに入れ、IdeaSpaceには混ぜません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -633,7 +633,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p1",
                     "kind": "paragraph",
-                    "text": "知識側のアーキテクチャは、ガイド「SimpleModeling & Textusによる知識形成とAI活用」が定めます。正本の持ち主は、同ガイドの規則に従って自分の分のIdeaを作り、SIEがそれをつないで管理します。本書は、そのIdeaスナップショットから推論を始めるところを扱います。次の表は、二つの文書の分担と、受け渡すものを示します。",
+                    "text": "知識側のアーキテクチャは、ガイド「SimpleModeling & Textusによる知識形成とAI活用」が定めます。正本の持ち主は、同ガイドの規則に従って自分の分のIdeaを作り、SIEがそれをIdeaSpaceにつないで管理します。本書は、そのスナップショットから推論を始めるところを扱います。次の表は、二つの文書の分担と、受け渡すものを示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -684,15 +684,15 @@
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-2",
                         "cells": [
                           "グラフの扱い",
-                          "Ideaの定義と、Ideaグラフへの正規化の規則",
-                          "Ideaグラフから各エンジン向けへの翻訳と、結論の統合"
+                          "Ideaの定義と、IdeaSpaceへの正規化の規則",
+                          "IdeaSpaceから各エンジン向けへの翻訳と、結論の統合"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-3",
                         "cells": [
                           "渡すもの",
-                          "SIEが管理するIdeaから、必要な範囲と版を固定した不変のスナップショット",
+                          "SIEが管理するIdeaSpaceから、必要な範囲と版を固定した不変のスナップショット",
                           "残す価値のある結論と、人が確認したAI形式知"
                         ]
                       },
@@ -700,7 +700,7 @@
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-4",
                         "cells": [
                           "参照する節",
-                          "2章「Ideaグラフへ正規化する」、6章「推論へ渡す範囲と、結論を受け取る入口」",
+                          "2章「Ideaを正規化してIdeaSpaceにまとめる」、6章「推論へ渡す範囲と、結論を受け取る入口」",
                           "第4章、第7章、第8章"
                         ]
                       }
@@ -726,7 +726,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p2",
                     "kind": "paragraph",
-                    "text": "Ideaは直接編集せず、正本を直して作り直します。ファクトベースとファクトモデルは、Ideaを基に作る上位の段階で、Ideaには含めません。三つとも作り直せる派生物なので、それ自体の承認は必要としません。推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります。推論の結果が用語、Entity、Informationの正本を直接書き換えることはありません。",
+                    "text": "IdeaSpaceは直接編集せず、正本を直して作り直します。FactSpaceとファクトモデルは、IdeaSpaceを基に作る上位の段階で、IdeaSpaceには含めません。三つとも作り直せる派生物なので、それ自体の承認は必要としません。推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります。推論の結果が用語、Entity、Informationの正本を直接書き換えることはありません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -793,7 +793,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEが意味統合を行い、textus-fact-lensが文脈に合わせてファクトモデルを提供し、textus-knowledge-workbench（Workbench）がInformationとその候補の操作を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。",
+                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEがIdeaSpaceを作り、textus-fact-lensがFactSpaceを持って文脈に合うファクトモデルを提供し、textus-knowledge-workbench（Workbench）がInformationとその候補の操作を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -817,7 +817,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-ja.png",
                     "caption": "Textusの部品の接点",
-                    "alt": "生成AIはMCPで、Textusの外にあるシステムは公開Operationで、CNCFの入口を通る。その奥で、textus-fact-lensが文脈からファクトモデルを作り、Workbenchが候補の操作を受け持つ。textus-fact-lensは、ファクトの取得と動的な推論をSIEに求める。人がWorkbenchで承認した内容は、Informationとして保存される。textus-bokは用語のIdeaを、CNCFはInformationのIdeaを作ってSIEに渡す。SIEはそれらをつなぎ、全体のIdeaとファクトベースを更新する。SIEは規則の評価をCNCFに求める。",
+                    "alt": "生成AIはMCPで、Textusの外にあるシステムは公開Operationで、CNCFの入口を通る。その奥で、textus-fact-lensがFactSpaceからファクトモデルを切り出し、Workbenchが候補の操作を受け持つ。textus-fact-lensは、FactSpaceを構築するため、SIEにIdeaスナップショットとRDF系の推論を、CNCFに規則の評価を求める。人がWorkbenchで承認した内容は、Informationとして保存される。textus-bokは用語のIdeaを、CNCFはInformationのIdeaを作ってSIEに渡す。SIEはそれらをつなぎ、IdeaSpaceを更新する。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -839,7 +839,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p2",
                     "kind": "paragraph",
-                    "text": "CNCFからSIEへの呼び出しはSPIを通します。CNCFが契約を定め、SIEが実装するので、CNCFはSIEに依存しません。次の表は、接点ごとに、既存の機構と、本書が提案する追加を示します。",
+                    "text": "CNCFやtextus-fact-lensからSIEへの呼び出しはSPIを通します。CNCFが契約を定め、SIEが実装するので、CNCFはSIEに依存しません。次の表は、接点ごとに、既存の機構と、本書が提案する追加を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -911,24 +911,34 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-3",
                         "cells": [
                           "textus-fact-lensからSIE",
-                          "SPI。対象と版、動的な推論の前提と条件を渡し、ファクトを受け取る",
+                          "SPI。Ideaスナップショットを受け取る。前提を渡し、RDF系の推論の結論を受け取る",
                           "SPIの選択と接続の仕組み",
-                          "ファクトベースの契約（取得、根拠、動的な推論）",
-                          "textus-fact-lensが、利用者の参照できるファクトに絞る"
+                          "スナップショットの取得と、RDFの推論の操作",
+                          "構築はサービスの権限。動的な推論では、利用者が参照できる前提だけを渡す"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
                         "cells": [
                           "CNCFからSIE",
-                          "SPI。JobがInformationのIdeaを作り、版を付けて渡す。型定義とRuleSetの更新も伝える",
+                          "SPI。JobがInformationのIdeaを作り、版を付けて渡す。型定義の更新も伝える",
                           "SPIの選択と接続の仕組み、InformationをKnowledgeモデルに変換する処理",
-                          "Ideaとファクトベースの契約（更新と状態）",
+                          "IdeaSpaceの契約（更新と状態）",
                           "サービスの権限"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
+                        "cells": [
+                          "CNCFからtextus-fact-lens",
+                          "Job。IdeaSpaceか規則の版が変わったとき、FactSpaceの再構築を求める",
+                          "Event、Job",
+                          "IdeaSpaceの版の変更を知らせるEventと、再構築の内部Operation",
+                          "サービスの権限"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
                         "cells": [
                           "textus-bokからSIE",
                           "SIEのcomponent API。用語と関係から作ったIdeaを、版を付けて渡す",
@@ -938,9 +948,19 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
                         "cells": [
-                          "SIEからCNCF",
+                          "SIEからCNCFのルールエンジン",
+                          "SPI。Ideaを前提として渡し、対応付けの結論を受け取る",
+                          "InferenceEngineの契約と標準の評価器",
+                          "対応付け用のRuleSetと、SIEからの呼び出し",
+                          "使えるRuleSetの許可"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
+                        "cells": [
+                          "textus-fact-lensからCNCFのルールエンジン",
                           "SPI。前提と条件を渡し、結論を受け取る",
                           "InferenceEngineの契約と標準の評価器",
                           "許可したRuleSetを識別子と版で評価する口",
@@ -948,7 +968,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
                         "cells": [
                           "textus-fact-lensからCNCF",
                           "元の対象を渡し、利用者が参照できるかを受け取る",
@@ -958,7 +978,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-10",
                         "cells": [
                           "WorkbenchからCNCF",
                           "保存の機構。人が承認した内容をInformationとして保存する",
@@ -968,7 +988,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-11",
                         "cells": [
                           "Informationの更新からCNCFのJob",
                           "Event。変わった対象と版を伝え、InformationのIdeaを作り直すJobを起こす",
@@ -1122,7 +1142,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p4",
                     "kind": "paragraph",
-                    "text": "外部向けのファクトの提供はtextus-fact-lensが受け持ちます。この部品は読み取り専用で、更新の操作を持ちません。Workbenchも操作をMCPに公開しないので、確認前のAI形式知を候補として残すときは、回答を受け取ったアプリケーションが、Workbenchの公開Operationで登録します。MCPの呼び出しは利用者本人の権限で動くので、承認の操作まで公開すると、生成AIの呼び出しが本人の承認として記録されます。編集、承認、Informationとしての登録を人の画面に限ることで、人の確認を保ちます。",
+                    "text": "外部向けのファクトの提供はtextus-fact-lensが受け持ちます。外から見ると読み取り専用で、更新の操作を公開しません。FactSpaceの再構築は、CNCFのJobが内部の操作で起こします。Workbenchも操作をMCPに公開しないので、確認前のAI形式知を候補として残すときは、回答を受け取ったアプリケーションが、Workbenchの公開Operationで登録します。MCPの呼び出しは利用者本人の権限で動くので、承認の操作まで公開すると、生成AIの呼び出しが本人の承認として記録されます。編集、承認、Informationとしての登録を人の画面に限ることで、人の確認を保ちます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -1356,7 +1376,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p3",
                     "kind": "paragraph",
-                    "text": "ファクトベースに入れるのは、データと導出です。確認前のAI形式知は、参照したファクトの識別子とともに、ファクトベースとは分けて保存します。",
+                    "text": "FactSpaceに入れるのは、データと導出です。確認前のAI形式知は、参照したファクトの識別子とともに、FactSpaceとは分けて保存します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1426,7 +1446,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-conclusion-class-p2",
                     "kind": "paragraph",
-                    "text": "確認前のAI形式知を業務の前提に使うときは、人が確認し、知識側の登録を経てデータのファクトにします。元の出力と確認の記録は、それぞれ残します。将来、確認前のまま規則に渡す用途を加える場合は、規則の結論も確認前として扱い、ファクトベースには入れません。",
+                    "text": "確認前のAI形式知を業務の前提に使うときは、人が確認し、知識側の登録を経てデータのファクトにします。元の出力と確認の記録は、それぞれ残します。将来、確認前のまま規則に渡す用途を加える場合は、規則の結論も確認前として扱い、FactSpaceには入れません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-conclusion-class"
@@ -1570,18 +1590,22 @@
           },
           {
             "id": "textus-cncf-inference-architecture-generation-section",
-            "heading": "ファクトベースを事前に生成する",
+            "heading": "FactSpaceを事前に構築する",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture-generation"
               ],
               "claims": [
-                "textus-cncf-inference-architecture-generation-claim-1"
+                "textus-cncf-inference-architecture-generation-claim-1",
+                "textus-cncf-inference-architecture-generation-claim-2"
               ],
               "nodes": [
-                "textus-cncf-inference-architecture-generation-node-1"
+                "textus-cncf-inference-architecture-generation-node-1",
+                "textus-cncf-inference-architecture-generation-node-2"
               ],
-              "relations": [],
+              "relations": [
+                "textus-cncf-inference-architecture-generation-relation-1"
+              ],
               "flows": [
                 "textus-cncf-inference-architecture-generation-flow"
               ]
@@ -1590,7 +1614,7 @@
               {
                 "id": "textus-cncf-inference-architecture-generation-intro",
                 "kind": "paragraph",
-                "text": "繰り返し使う結論は、問いを受ける前に導いておきます。ファクトベースの事前生成により、問いのたびに同じ推論を繰り返さずに済み、プロンプトを書く時点で、推論が導いた用語も使えるようになります。",
+                "text": "繰り返し使う結論は、問いを受ける前に導いておきます。FactSpaceを事前に構築しておくことで、問いのたびに同じ推論を繰り返さずに済み、プロンプトを書く時点で、推論が導いた用語も使えるようになります。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-generation"
@@ -1601,7 +1625,31 @@
                   "nodes": [
                     "textus-cncf-inference-architecture-generation-node-1"
                   ],
-                  "relations": [],
+                  "relations": [
+                    "textus-cncf-inference-architecture-generation-relation-1"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-generation-flow"
+                  ]
+                }
+              },
+              {
+                "id": "textus-cncf-inference-architecture-generation-criteria",
+                "kind": "paragraph",
+                "text": "FactSpaceに適用するのは、だれにとっても同じ基準だけです。使うIdeaSpaceの版、有効期間、確認の状態、適用する型定義と規則がこれに当たります。利用者の権限や用途、興味は、FactSpaceからファクトモデルを切り出すときに適用します。これにより、一つのFactSpaceを、文脈の異なる利用者が共有できます。過去の日付を基準にする問いには、その日を基準時刻として構築した別の版を使います。",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-generation"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-generation-claim-2"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-generation-node-2"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-generation-relation-1"
+                  ],
                   "flows": [
                     "textus-cncf-inference-architecture-generation-flow"
                   ]
@@ -1782,7 +1830,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hold-p1",
                     "kind": "paragraph",
-                    "text": "生成したファクトベースは不変とし、作り直すたびに新しい版を付けます。版には、Ideaスナップショット、型定義、RuleSet、推論エンジンのそれぞれの版と生成時刻を結び付けます。",
+                    "text": "構築したFactSpaceは不変とし、作り直すたびに新しい版を付けます。版には、共通の基準、Ideaスナップショット、型定義、RuleSet、推論エンジンのそれぞれの版と有効期間を判定した基準時刻を結び付けます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hold"
@@ -1805,7 +1853,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hold-p2",
                     "kind": "paragraph",
-                    "text": "ファクトベースは正本から作り直せる派生物なので、知識の正本や承認済みの知識とは別の領域に置きます。CNCFの知識保存の仕様（Knowledge materialization、候補段階）は、判断者、時刻、理由を必須とし、人の判断を経た知識を対象にします。自動生成したファクトベースは、この保存の対象に含めません。",
+                    "text": "FactSpaceは正本から作り直せる派生物なので、知識の正本や承認済みの知識とは別の領域に置きます。CNCFの知識保存の仕様（Knowledge materialization、候補段階）は、判断者、時刻、理由を必須とし、人の判断を経た知識を対象にします。自動で構築したFactSpaceは、この保存の対象に含めません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hold"
@@ -1827,7 +1875,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hold-p3",
                     "kind": "paragraph",
-                    "text": "ファクトベースはSIEが保持し、その形にはCNCFのKnowledgeWorkingSetを使います。属性や関係の記述を単位に持ち、規則の評価や提供のときに、対象ごとのオブジェクトに組み立てます。版は利用者や用途に依らず、文脈ごとのファクトモデルは次章のとおり別に作ります。最初は実行環境のメモリーに版ごとに置き、再起動時には正本から作り直します。複数の実行環境で同じ版を共有する段階で、派生物用のDataStoreを加えます。",
+                    "text": "FactSpaceはtextus-fact-lensが保持し、その形にはCNCFのKnowledgeWorkingSetを使います。属性や関係の記述を単位に持ち、規則の評価や提供のときに、対象ごとのオブジェクトに組み立てます。版は利用者や用途に依らず、文脈ごとのファクトモデルは次章のとおり別に作ります。最初は実行環境のメモリーに版ごとに置き、再起動時にはIdeaSpaceから作り直します。複数の実行環境で同じ版を共有する段階で、派生物用のDataStoreを加えます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hold"
@@ -1878,7 +1926,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p1",
                     "kind": "paragraph",
-                    "text": "正本が更新されると、その持ち主が自分の分のIdeaを作り直し、新しい版を付けてSIEに渡します。用語はtextus-bokが、Informationは変更のEventを受けたCNCFのJobが受け持ちます。SIEは、受け取った部分を入れ替えて対応付けを確かめ、影響する単位のファクトベースを作り直します。型定義とRuleSetの更新では、JobがSPIで版を伝え、SIEが評価し直します。各導出が前提の識別子と版を持つため、変更された前提から影響する単位を探せます。",
+                    "text": "正本が更新されると、その持ち主が自分の分のIdeaを作り直し、新しい版を付けてSIEに渡します。用語はtextus-bokが、Informationは変更のEventを受けたCNCFのJobが受け持ちます。SIEは、受け取った部分を入れ替えて対応付けを確かめ、IdeaSpaceの新しい版をEventで知らせます。これを受けたJobがtextus-fact-lensに再構築を求め、textus-fact-lensは影響する単位の結論を導き直します。型定義とRuleSetの更新も、同じ経路で再構築を起こします。データの有効期間が始まるときと終わるときにも、Jobが再構築を求めます。切り替えが終わるまでは、前の版のFactSpaceを「再生成待ち」と示して使います。各導出が前提の識別子と版を持つため、変更された前提から影響する単位を探せます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -1969,7 +2017,7 @@
               {
                 "id": "textus-cncf-inference-architecture-mcp-intro",
                 "kind": "paragraph",
-                "text": "textus-fact-lensは、アプリケーションの文脈からファクトモデルを作り、生成AIにはMCPで、アプリケーションには公開Operationで提供します。事前に導いた結論で足りないときは、許可された規則による動的な推論をSIEに求めて補います。",
+                "text": "textus-fact-lensは、アプリケーションの文脈と利用者の興味に合わせ、FactSpaceからファクトモデルを切り出して、生成AIにはMCPで、アプリケーションには公開Operationで提供します。事前に導いた結論で足りないときは、許可された規則による動的な推論で補います。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-mcp"
@@ -2110,6 +2158,15 @@
                       {
                         "id": "textus-cncf-inference-architecture-context-t1-row-4",
                         "cells": [
+                          "興味",
+                          "呼び出し側が指定する用語や条件",
+                          "関連するファクトを選び、範囲を絞る",
+                          "Operationの引数"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-context-t1-row-5",
+                        "cells": [
                           "時点",
                           "実行文脈の時計。用途が認めた場合は指定された基準日",
                           "時点に依存する規則の条件になる",
@@ -2117,12 +2174,12 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-context-t1-row-5",
+                        "id": "textus-cncf-inference-architecture-context-t1-row-6",
                         "cells": [
                           "版",
-                          "問いの開始時に現行だったファクトベース",
+                          "問いの開始時に現行だったFactSpace",
                           "問いの間、同じ内容を保つ",
-                          "ファクトベースとともに実装する"
+                          "FactSpaceとともに実装する"
                         ]
                       }
                     ],
@@ -2147,7 +2204,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-context-p2",
                     "kind": "paragraph",
-                    "text": "認証と認可の判定はCNCFが行います。textus-fact-lensは判定の結果を使ってファクトを選び、独自の権限の規則を持ちません。文脈のうちクライアントから受け取るのは、対象、用語、条件という要求だけです。利用者や権限を引数で名乗っても、用途の名前を渡しても、参照できる範囲は広がりません。",
+                    "text": "認証と認可の判定はCNCFが行います。textus-fact-lensは判定の結果を使ってファクトを選び、独自の権限の規則を持ちません。文脈のうちクライアントから受け取るのは、対象、興味を表す用語、条件という要求だけです。利用者や権限を引数で名乗っても、用途の名前を渡しても、参照できる範囲は広がりません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-context"
@@ -2297,7 +2354,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-context-p6",
                     "kind": "paragraph",
-                    "text": "textus-fact-lensは読み取り専用で、新しい推論も行わず、区分、根拠、版をSIEから受け取ったまま渡します。件数の判定のような新しい結論が必要なときは、規則としてSIEで導きます。作ったファクトモデルを使い回すのは、利用者、権限、用途、対象、条件、時点、ファクトベースの版がすべて同じ場合に限り、返す前に参照の可否を確かめ直します。",
+                    "text": "ファクトモデルを切り出すときは、新しい結論を加えず、区分、根拠、版をFactSpaceのまま渡します。件数の判定のような新しい結論が必要なときは、規則として定義し、事前または動的な推論で導きます。作ったファクトモデルを使い回すのは、利用者、権限、用途、対象、興味、条件、時点、FactSpaceの版がすべて同じ場合に限り、返す前に参照の可否を確かめ直します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-context"
@@ -2506,7 +2563,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p1",
                     "kind": "paragraph",
-                    "text": "生成AIは、inferFactsに、ファクトベースの版、対象の識別子、RuleSetの識別子、規則が受け付ける条件を渡します。次の図は、取得と動的な推論が、どちらもCNCFの認可を通ることを示します。",
+                    "text": "生成AIは、inferFactsに、FactSpaceの版、対象の識別子、RuleSetの識別子、規則が受け付ける条件を渡します。次の図は、取得と動的な推論が、どちらもCNCFの認可を通ることを示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2533,7 +2590,7 @@
                     "kind": "figure",
                     "asset": "images/dynamic-inference-ja.png",
                     "caption": "MCPによる取得と動的な推論の順序",
-                    "alt": "生成AIの要求を、CNCFの認可を通してtextus-fact-lensのOperationが受ける。SIEからファクトを取得し、利用者が参照できるものだけでファクトモデルを作って返す。動的な推論では、参照できる前提だけをSIEに渡し、SIEが二つのエンジンで導いた結論を、区分と根拠を付けて返す。",
+                    "alt": "生成AIの要求を、CNCFの認可を通してtextus-fact-lensのOperationが受ける。FactSpaceから、利用者が参照できるものだけを選び、ファクトモデルを切り出して返す。動的な推論では、参照できる前提だけを二つのエンジンに渡し、導いた結論を区分と根拠を付けて返す。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2599,7 +2656,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p4",
                     "kind": "paragraph",
-                    "text": "textus-fact-lensは、参照できる前提をそろえてSIEに渡し、SIEがRDF系の推論とルールエンジンを順に呼びます。エンジンは評価中に検索や追加の読み込みを行いません。呼び出し回数、対象数、評価時間には上限を設け、超えたときは結論を出さずに理由を返します。",
+                    "text": "textus-fact-lensは、参照できる前提をFactSpaceからそろえ、SIEのRDF系の推論とCNCFのルールエンジンを順に呼びます。エンジンは評価中に検索や追加の読み込みを行いません。呼び出し回数、対象数、評価時間には上限を設け、超えたときは結論を出さずに理由を返します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2647,7 +2704,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-question-scope-p1",
                     "kind": "paragraph",
-                    "text": "動的な推論は、正本もファクトベースも変えないので、読み取りの操作として扱います。導いた結論はその問いの作業領域に置き、ファクトベースには書き戻しません。問いの中では後の取得や推論に使え、問いが終わると作業領域を閉じます。",
+                    "text": "動的な推論は、正本もFactSpaceも変えないので、読み取りの操作として扱います。導いた結論はその問いの作業領域に置き、FactSpaceには書き戻しません。問いの中では後の取得や推論に使え、問いが終わると作業領域を閉じます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-question-scope"
@@ -2791,8 +2848,8 @@
                         "id": "textus-cncf-inference-architecture-same-form-t1-row-5",
                         "cells": [
                           "モデルの版と状態",
-                          "ファクトベースの版、現行・再生成待ち・旧版の状態",
-                          "動的な結論には、前提にしたファクトベースの版を付ける"
+                          "FactSpaceの版、現行・再生成待ち・旧版の状態",
+                          "動的な結論には、前提にしたFactSpaceの版を付ける"
                         ]
                       }
                     ],
@@ -3082,7 +3139,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-checkpoints-p2",
                     "kind": "paragraph",
-                    "text": "事前生成では、サービスの権限で正本からIdeaを作り、ファクトベースを生成します。生成したファクトベースは複数の利用者で共有するため、生成時の権限で返すことはせず、取得のたびに利用者本人の現在の権限で判定します。",
+                    "text": "事前生成では、サービスの権限で正本からIdeaを作り、FactSpaceを構築します。FactSpaceは複数の利用者で共有するため、生成時の権限で返すことはせず、取得のたびに利用者本人の現在の権限で判定します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-checkpoints"
@@ -3104,7 +3161,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-checkpoints-p3",
                     "kind": "paragraph",
-                    "text": "ファクトごとの絞り込みは、利用者の文脈を持つtextus-fact-lensが行います。元の対象を利用者が参照できるかは、CNCFが定める口に問い合わせ、自身では判定しません。SIEは、渡された前提だけで推論し、権限を扱いません。判定できないファクトは返しません。この口は、これから加えるものです。",
+                    "text": "ファクトごとの絞り込みは、利用者の文脈を持つtextus-fact-lensが行います。元の対象を利用者が参照できるかは、CNCFが定める口に問い合わせ、自身では判定しません。FactSpaceには、だれかの権限では見られないファクトも含まれるため、絞り込む前の内容を返す操作は設けません。二つのエンジンは、渡された前提だけで推論し、権限を扱いません。判定できないファクトは返しません。この口は、これから加えるものです。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-checkpoints"
@@ -3440,7 +3497,7 @@
           },
           {
             "id": "textus-cncf-inference-architecture-engines-section",
-            "heading": "二つのエンジンで意味を統合する",
+            "heading": "二つのエンジンでファクトを導く",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture-engines"
@@ -3460,7 +3517,7 @@
               {
                 "id": "textus-cncf-inference-architecture-engines-intro",
                 "kind": "paragraph",
-                "text": "SIEは、同じIdeaグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトベースにまとめます。エンジンは結論の計算を受け持ち、起動、認可、保存の共通機構はCNCFが提供します。",
+                "text": "textus-fact-lensは、Ideaスナップショットから選んだデータをRDF系の推論とルールエンジンに順に渡し、二つの結論を統合してFactSpaceに入れます。SIEの受け持ちは、IdeaSpaceを作ることと、RDFグラフエンジンによる推論の操作を提供することです。エンジンは結論の計算を受け持ち、起動、認可、保存の共通機構はCNCFが提供します。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-engines"
@@ -3481,7 +3538,7 @@
             "sections": [
               {
                 "id": "textus-cncf-inference-architecture-integration-section",
-                "heading": "SIEが二つのエンジンを操作する",
+                "heading": "textus-fact-lensから二つのエンジンを使う",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-integration"
@@ -3517,7 +3574,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-integration-p1",
                     "kind": "paragraph",
-                    "text": "型の階層や関係の性質から導く推論と、業務の条件から導く判断は、得意なエンジンが異なります。SIEは両方を使い分け、結論を同じ対象の識別子でまとめます。次の図は、SIEから見た二つのエンジンの位置を示します。",
+                    "text": "型の階層や関係の性質から導く推論と、業務の条件から導く判断は、得意なエンジンが異なります。textus-fact-lensは両方を使い分け、結論を同じ対象の識別子でまとめます。次の図は、textus-fact-lensから見た二つのエンジンの位置を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-integration"
@@ -3544,8 +3601,8 @@
                     "id": "textus-cncf-inference-architecture-integration-f1",
                     "kind": "figure",
                     "asset": "images/semantic-integration-ja.png",
-                    "caption": "SIEが操作する二つのエンジン",
-                    "alt": "CNCFのJobやOperationがSIEに処理を依頼する。SIEは、Ideaグラフを翻訳してRDFグラフエンジンに渡し、次にCNCFのルールエンジンに渡す。二つの結論をSIEが統合し、ファクトベースに加える。",
+                    "caption": "FactSpaceの構築に使う二つのエンジン",
+                    "alt": "SIEがIdeaスナップショットを渡す。textus-fact-lensは、前提をSIEに渡してRDF系の推論の結論を受け取り、次にCNCFのルールエンジンで規則を評価する。二つの結論を統合してFactSpaceに加える。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-integration"
@@ -3567,7 +3624,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-integration-p2",
                     "kind": "paragraph",
-                    "text": "SIEは、翻訳、RDF系の推論、ルールの評価、統合の順に進めます。RDF系の推論で上位の型や関係を導いておくと、ルールはその結果を前提に使えます。ルールの結論がさらに型や関係を増やす場合は、RuleSetがその宣言を持つときだけ、新しい結論がなくなるか上限に達するまで繰り返します。上限に達したときは、そのファクトベースを公開しません。",
+                    "text": "textus-fact-lensは、RDF系の推論、ルールの評価、統合の順に進めます。RDF系の推論で上位の型や関係を導いておくと、ルールはその結果を前提に使えます。ルールの結論がさらに型や関係を増やす場合は、RuleSetがその宣言を持つときだけ、新しい結論がなくなるか上限に達するまで繰り返します。上限に達したときは、その版のFactSpaceを公開しません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-integration"
@@ -3611,7 +3668,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-integration-p4",
                     "kind": "paragraph",
-                    "text": "ルールエンジンはCNCFの機能で、SIEはInferenceEngineのSPIを通して呼び出します。CNCFがSIEを使うときは、別のSPIであるファクトベースの契約を通します。ルールエンジンは渡されたFactだけを評価し、SIEを呼び返さないので、二つの呼び出しは循環しません。部品の依存も、SIEからCNCFへの一方向です。",
+                    "text": "ルールエンジンはCNCFの機能で、textus-fact-lensはInferenceEngineのSPIを通して呼び出します。SIEは、CNCFが定める別のSPIを通して使います。どちらのエンジンも渡された前提だけを評価し、textus-fact-lensを呼び返さないので、呼び出しは循環しません。部品の依存も、textus-fact-lensとSIEからCNCFへの一方向です。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-integration"
@@ -3656,8 +3713,151 @@
                 "sections": []
               },
               {
+                "id": "textus-cncf-inference-architecture-rule-uses-section",
+                "heading": "一つのルールエンジンを用途ごとに使う",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-rule-uses"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-rule-uses-claim-1",
+                    "textus-cncf-inference-architecture-rule-uses-claim-2",
+                    "textus-cncf-inference-architecture-rule-uses-claim-3"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-rule-uses-node-1",
+                    "textus-cncf-inference-architecture-rule-uses-node-2",
+                    "textus-cncf-inference-architecture-rule-uses-node-3"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-rule-uses-relation-1",
+                    "textus-cncf-inference-architecture-rule-uses-relation-2"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-rule-uses-flow"
+                  ]
+                },
+                "blocks": [
+                  {
+                    "id": "textus-cncf-inference-architecture-rule-uses-p1",
+                    "kind": "paragraph",
+                    "text": "ルールエンジンは、FactSpaceの構築だけでなく、業務の判断やIdeaの対応付けにも使います。エンジンはCNCFの一つを共用し、用途ごとにRuleSetを分けることを提案します。次の表は、使う部品ごとに、目的と結論の行き先を示します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-rule-uses"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-rule-uses-claim-1"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-rule-uses-node-1"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-rule-uses-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-rule-uses-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-rule-uses-t1",
+                    "kind": "table",
+                    "caption": "ルールエンジンの用途と結論の行き先",
+                    "columns": [
+                      {
+                        "id": "col-1",
+                        "heading": "使う部品"
+                      },
+                      {
+                        "id": "col-2",
+                        "heading": "用途"
+                      },
+                      {
+                        "id": "col-3",
+                        "heading": "前提"
+                      },
+                      {
+                        "id": "col-4",
+                        "heading": "結論の行き先"
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "id": "textus-cncf-inference-architecture-rule-uses-t1-row-1",
+                        "cells": [
+                          "CNCF",
+                          "Operationでの業務の判断",
+                          "Operationの入力とEntity",
+                          "Operationの処理"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-rule-uses-t1-row-2",
+                        "cells": [
+                          "SIE",
+                          "用語、Entity、Informationが同じ対象を指すかの対応付け",
+                          "持ち主から受け取ったIdea",
+                          "IdeaSpaceの対応付け。規則の版と根拠を付ける"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-rule-uses-t1-row-3",
+                        "cells": [
+                          "textus-fact-lens（仮称、新設予定）",
+                          "ファクトの導出",
+                          "Ideaスナップショット、またはFactSpaceの前提",
+                          "FactSpace。動的な推論では問いの作業領域"
+                        ]
+                      }
+                    ],
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-rule-uses"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-rule-uses-claim-2"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-rule-uses-node-2"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-rule-uses-relation-1",
+                        "textus-cncf-inference-architecture-rule-uses-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-rule-uses-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-rule-uses-p2",
+                    "kind": "paragraph",
+                    "text": "RuleSetを分けることで、対応付けの規則の改訂が業務の判断に影響せず、許可する範囲も用途ごとに定められます。SIEの規則が前提にするのはIdeaだけで、FactSpaceの結論は使いません。IdeaSpaceからFactSpaceへの流れを一方向に保つためです。規則だけで対応付けが決まらない場合は、人の確認に回します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-rule-uses"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-rule-uses-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-rule-uses-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-rule-uses-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-rule-uses-flow"
+                      ]
+                    }
+                  }
+                ],
+                "sections": []
+              },
+              {
                 "id": "textus-cncf-inference-architecture-translation-section",
-                "heading": "Ideaグラフから翻訳する",
+                "heading": "IdeaSpaceから翻訳する",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-translation"
@@ -3690,7 +3890,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-translation-p1",
                     "kind": "paragraph",
-                    "text": "Ideaグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。SIEは、これを各エンジンが扱える形に翻訳し、元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。",
+                    "text": "IdeaSpaceでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。RDFへの翻訳はSIEが、ルールエンジン向けの翻訳はtextus-fact-lensが行い、どちらも元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -3784,7 +3984,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-translation-p1b",
                     "kind": "paragraph",
-                    "text": "SIEは、オブジェクトを組み立てるときも、項目ごとに元の記述の識別子、区分、根拠を保ちます。値がない項目や食い違う項目は「不明」とし、評価中はオブジェクトの内容を変えません。規則の結論は、対象と項目を単位とする記述に戻してファクトベースに加えます。これにより、一つのオブジェクトにデータと導出が混ざっても、どの項目がどの前提から得られたかをたどれます。",
+                    "text": "textus-fact-lensは、オブジェクトを組み立てるときも、項目ごとに元の記述の識別子、区分、根拠を保ちます。値がない項目や食い違う項目は「不明」とし、評価中はオブジェクトの内容を変えません。規則の結論は、対象と項目を単位とする記述に戻してFactSpaceに加えます。これにより、一つのオブジェクトにデータと導出が混ざっても、どの項目がどの前提から得られたかをたどれます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -4013,7 +4213,7 @@
                         "cells": [
                           "変更への反応",
                           "Event、Job",
-                          "ファクトベースの再生成を起こす"
+                          "FactSpaceの再生成を起こす"
                         ]
                       },
                       {
@@ -4424,7 +4624,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-required-p1",
                     "kind": "paragraph",
-                    "text": "問いのOperationは、回答に欠かせないファクトを指定し、プロンプトにはその識別子とファクトベースの版を入れます。生成AIはこれを起点にMCPで値と根拠を取得し、必要な周辺情報を選びます。",
+                    "text": "問いのOperationは、回答に欠かせないファクトを指定し、プロンプトにはその識別子とFactSpaceの版を入れます。生成AIはこれを起点にMCPで値と根拠を取得し、必要な周辺情報を選びます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-required"
@@ -4598,7 +4798,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-verify-p2",
                     "kind": "paragraph",
-                    "text": "識別子が実在しても、根拠からその主張が言えるかには解釈が残ります。原資料に基づく食い違いは、前提のデータまでたどって人に示し、確認を求めます。人が採用した値は、知識側の登録を経てデータになり、次の生成からファクトベースに反映されます。",
+                    "text": "識別子が実在しても、根拠からその主張が言えるかには解釈が残ります。原資料に基づく食い違いは、前提のデータまでたどって人に示し、確認を求めます。人が採用した値は、知識側の登録を経てデータになり、次の生成からFactSpaceに反映されます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-verify"
@@ -4743,7 +4943,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-example-t1-row-7",
                     "cells": [
-                      "ファクトベースの再生成",
+                      "FactSpaceの再生成",
                       "書籍Bは調査の対象に該当しない",
                       "導出"
                     ]
@@ -4771,7 +4971,7 @@
               {
                 "id": "textus-cncf-inference-architecture-example-p2",
                 "kind": "paragraph",
-                "text": "生成AIの結論は、データの1920年との食い違いとして検出されます。この時点では「調査の対象」という結論は変わらず、確認が必要な前提として刊行年が人に示されます。訂正が登録されるとEventが起こり、新しい版のファクトベースで結論が変わります。",
+                "text": "生成AIの結論は、データの1920年との食い違いとして検出されます。この時点では「調査の対象」という結論は変わらず、確認が必要な前提として刊行年が人に示されます。訂正が登録されるとEventが起こり、新しい版のFactSpaceで結論が変わります。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-example"
@@ -4934,7 +5134,7 @@
                         "cells": [
                           "Ideaの作成と管理",
                           "CNCFのKnowledgeモデルの型とInformationToKnowledgeProjection、textus-bokがSIEに用語を渡すreplaceDataset",
-                          "共通のIdeaの型、textus-bokでの用語と関係の変換、Ideaを渡す操作、SIEでの対応付けと全体の版の管理、EntityのIdeaを作る部品の決定"
+                          "共通のIdeaの型、textus-bokでの用語と関係の変換、Ideaを渡す操作、SIEでの対応付けとIdeaSpaceの版の管理、EntityのIdeaを作る部品の決定"
                         ]
                       },
                       {
@@ -4942,7 +5142,7 @@
                         "cells": [
                           "保持と再生成",
                           "KnowledgeWorkingSet、Event、Job、SIEのデータセットの置き換え",
-                          "SIEでの版ごとの保持、影響する単位の特定、完成した版だけへの切替え"
+                          "textus-fact-lensでのFactSpaceの版ごとの保持、影響する単位の特定、完成した版だけへの切替え"
                         ]
                       },
                       {
@@ -4956,9 +5156,9 @@
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-5",
                         "cells": [
-                          "意味統合",
-                          "SIEのRdfDbProviderとInferenceEngineの契約",
-                          "SIEでのFactとRDFへの翻訳、RDFの推論、実行の順序、結論の統合"
+                          "推論と結論の統合",
+                          "SIEのRdfDbProviderと、CNCFのInferenceEngineの契約",
+                          "SIEでのRDFへの翻訳と推論の操作。textus-fact-lensでのFactへの翻訳、実行の順序、結論の統合"
                         ]
                       },
                       {
@@ -4966,7 +5166,7 @@
                         "cells": [
                           "用語の確認",
                           "textus-bokの用語の検索と説明",
-                          "用語とIdeaグラフの型の対応付け"
+                          "用語とIdeaSpaceの型の対応付け"
                         ]
                       },
                       {
@@ -4974,7 +5174,7 @@
                         "cells": [
                           "取得と動的な推論",
                           "OperationのMCP公開と、呼び出し回数などの上限",
-                          "SIEでの、ファクトの取得、根拠の説明、動的な推論"
+                          "textus-fact-lensでの、ファクトの取得、根拠の説明、動的な推論"
                         ]
                       },
                       {
@@ -4982,7 +5182,7 @@
                         "cells": [
                           "文脈からの作成と提供",
                           "ExecutionContext、SecurityContext、OperationのMCP公開",
-                          "textus-fact-lensの新設、用途ごとの項目の定義、ファクトの選択と状態の付与"
+                          "textus-fact-lensの新設、共通の基準の定義、用途ごとの項目の定義、ファクトの選択と状態の付与"
                         ]
                       },
                       {
@@ -4990,7 +5190,7 @@
                         "cells": [
                           "CNCFとSIEの接続",
                           "SPIの仕組み、InferenceEngineの契約",
-                          "Ideaとファクトベースを更新するSPI、RuleSetの版を指定した評価、参照の可否を答える口"
+                          "IdeaSpaceの更新、スナップショットの取得、RDFの推論のSPI、RuleSetの版を指定した評価、参照の可否を答える口"
                         ]
                       },
                       {
@@ -5091,7 +5291,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-phase7-p2",
                     "kind": "paragraph",
-                    "text": "本書の設計でも、規則はCNCFのルールエンジンで評価し、ファクトはSIEが生成します。変わるのは、生成AIが途中でファクトの取得と動的な推論を求める点です。このため、Phase 7の方針に、業務データを変更しない知識の取得と動的な推論のOperationを、新しいアプリケーションでも使えるとする見直しが必要です。",
+                    "text": "本書の設計でも、規則はCNCFのルールエンジンで評価し、生成AIはファクトを導きません。変わるのは、生成AIが途中でファクトの取得と動的な推論を求める点です。このため、Phase 7の方針に、業務データを変更しない知識の取得と動的な推論のOperationを、新しいアプリケーションでも使えるとする見直しが必要です。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-phase7"
@@ -5161,7 +5361,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-steps-p1",
                     "kind": "paragraph",
-                    "text": "最初の段階では、書籍の例を対象に、正本の持ち主が作ったIdeaをSIEでつなぎ、そのスナップショットからファクトベースを作って、区分、根拠、版を確かめます。次に、文脈からファクトモデルを作るOperationを加え、利用者と用途ごとに参照できるファクトと導出の公開範囲を検証します。",
+                    "text": "最初の段階では、書籍の例を対象に、正本の持ち主が作ったIdeaをSIEでIdeaSpaceにつなぎ、textus-fact-lensでFactSpaceを構築して、区分、根拠、版を確かめます。次に、文脈からファクトモデルを切り出すOperationを加え、利用者と用途ごとに参照できるファクトと導出の公開範囲を検証します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-steps"
@@ -5233,7 +5433,7 @@
               {
                 "id": "textus-cncf-inference-architecture-conclusion-p1",
                 "kind": "paragraph",
-                "text": "Textusの推論アーキテクチャは、SIEが管理するIdeaからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です。データと導出の区分、根拠、版を保ち、確認前のAI形式知をファクトから分けることで、再現できる結論と、人の確認が必要な結論を区別できます。",
+                "text": "Textusの推論アーキテクチャは、SIEが管理するIdeaSpaceに共通の基準を適用してFactSpaceを事前に構築し、利用者の権限、用途、興味に合わせて処理用のファクトモデルを切り出し、生成AIやアプリケーションに提供する構成です。データと導出の区分、根拠、版を保ち、確認前のAI形式知をファクトから分けることで、再現できる結論と、人の確認が必要な結論を区別できます。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-conclusion"
@@ -5581,7 +5781,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-generation",
-        "text": "ファクトベースを事前に生成する"
+        "text": "FactSpaceを事前に構築する"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-scope",
@@ -5645,15 +5845,19 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-engines",
-        "text": "二つのエンジンで意味を統合する"
+        "text": "二つのエンジンでファクトを導く"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-integration",
-        "text": "SIEが二つのエンジンを操作する"
+        "text": "textus-fact-lensから二つのエンジンを使う"
+      },
+      {
+        "stepRef": "textus-cncf-inference-architecture-rule-uses",
+        "text": "一つのルールエンジンを用途ごとに使う"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-translation",
-        "text": "Ideaグラフから翻訳する"
+        "text": "IdeaSpaceから翻訳する"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-rule-engine",
@@ -5755,7 +5959,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-3",
-        "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります"
+        "text": "この構成は、IdeaSpace、FactSpace、ファクトモデルの三段階からなります"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-4",
@@ -5763,7 +5967,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-overview-node-1",
-        "text": "推論側は、知識側が定義するIdeaを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます"
+        "text": "推論側は、知識側が定義するIdeaを入力とし、FactSpaceの事前構築、文脈に応じたファクトモデルの切り出しと提供、生成AIの回答の検証を受け持ちます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-1",
@@ -5775,11 +5979,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-3",
-        "text": "事前の段では、SIEがIdeaの版を固定したスナップショットを取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトベースとして保持します"
+        "text": "事前の段では、SIEがIdeaSpaceを作り、版を固定したIdeaスナップショットを渡します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-4",
-        "text": "処理はCNCFのOperationやJobから始まり、二つのエンジンを使う順序はSIEが制御します"
+        "text": "FactSpaceを作るための推論は、textus-fact-lensが進めることを提案します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-1",
@@ -5791,7 +5995,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-3",
-        "text": "Ideaは直接編集せず、正本を直して作り直します"
+        "text": "IdeaSpaceは直接編集せず、正本を直して作り直します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-1",
@@ -5803,7 +6007,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-3",
-        "text": "CNCFからSIEへの呼び出しはSPIを通します"
+        "text": "CNCFやtextus-fact-lensからSIEへの呼び出しはSPIを通します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-4",
@@ -5847,7 +6051,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-4",
-        "text": "ファクトベースに入れるのは、データと導出です"
+        "text": "FactSpaceに入れるのは、データと導出です"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-class-node-1",
@@ -5870,6 +6074,10 @@
         "text": "繰り返し使う結論は、問いを受ける前に導いておきます"
       },
       {
+        "nodeRef": "textus-cncf-inference-architecture-generation-node-2",
+        "text": "FactSpaceに適用するのは、だれにとっても同じ基準だけです"
+      },
+      {
         "nodeRef": "textus-cncf-inference-architecture-scope-node-1",
         "text": "事前に導くか、問いを受けてから導くかは、結論が問いの条件に依存するかどうかで分けます"
       },
@@ -5883,15 +6091,15 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-hold-node-1",
-        "text": "生成したファクトベースは不変とし、作り直すたびに新しい版を付けます"
+        "text": "構築したFactSpaceは不変とし、作り直すたびに新しい版を付けます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-hold-node-2",
-        "text": "ファクトベースは正本から作り直せる派生物なので、知識の正本や承認済みの知識とは別の領域に置きます"
+        "text": "FactSpaceは正本から作り直せる派生物なので、知識の正本や承認済みの知識とは別の領域に置きます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-hold-node-3",
-        "text": "ファクトベースはSIEが保持し、その形にはCNCFのKnowledgeWorkingSetを使います"
+        "text": "FactSpaceはtextus-fact-lensが保持し、その形にはCNCFのKnowledgeWorkingSetを使います"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-1",
@@ -5907,7 +6115,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-mcp-node-1",
-        "text": "textus-fact-lensは、アプリケーションの文脈からファクトモデルを作り、生成AIにはMCPで、アプリケーションには公開Operationで提供します"
+        "text": "textus-fact-lensは、アプリケーションの文脈と利用者の興味に合わせ、FactSpaceからファクトモデルを切り出して、生成AIにはMCPで、アプリケーションには公開Operationで提供します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-1",
@@ -5939,7 +6147,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-8",
-        "text": "textus-fact-lensは読み取り専用で、新しい推論も行わず、区分、根拠、版をSIEから受け取ったまま渡します"
+        "text": "ファクトモデルを切り出すときは、新しい結論を加えず、区分、根拠、版をFactSpaceのまま渡します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-operations-node-1",
@@ -5955,7 +6163,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-1",
-        "text": "生成AIは、inferFactsに、ファクトベースの版、対象の識別子、RuleSetの識別子、規則が受け付ける条件を渡します"
+        "text": "生成AIは、inferFactsに、FactSpaceの版、対象の識別子、RuleSetの識別子、規則が受け付ける条件を渡します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-2",
@@ -5971,11 +6179,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-5",
-        "text": "textus-fact-lensは、参照できる前提をそろえてSIEに渡し、SIEがRDF系の推論とルールエンジンを順に呼びます"
+        "text": "textus-fact-lensは、参照できる前提をFactSpaceからそろえ、SIEのRDF系の推論とCNCFのルールエンジンを順に呼びます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-question-scope-node-1",
-        "text": "動的な推論は、正本もファクトベースも変えないので、読み取りの操作として扱います"
+        "text": "動的な推論は、正本もFactSpaceも変えないので、読み取りの操作として扱います"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-question-scope-node-2",
@@ -6015,7 +6223,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-3",
-        "text": "事前生成では、サービスの権限で正本からIdeaを作り、ファクトベースを生成します"
+        "text": "事前生成では、サービスの権限で正本からIdeaを作り、FactSpaceを構築します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-4",
@@ -6055,7 +6263,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-engines-node-1",
-        "text": "SIEは、同じIdeaグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトベースにまとめます"
+        "text": "textus-fact-lensは、Ideaスナップショットから選んだデータをRDF系の推論とルールエンジンに順に渡し、二つの結論を統合してFactSpaceに入れます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-integration-node-1",
@@ -6063,11 +6271,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-integration-node-2",
-        "text": "SIEが操作する二つのエンジン"
+        "text": "FactSpaceの構築に使う二つのエンジン"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-integration-node-3",
-        "text": "SIEは、翻訳、RDF系の推論、ルールの評価、統合の順に進めます"
+        "text": "textus-fact-lensは、RDF系の推論、ルールの評価、統合の順に進めます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-integration-node-4",
@@ -6075,15 +6283,27 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-integration-node-5",
-        "text": "ルールエンジンはCNCFの機能で、SIEはInferenceEngineのSPIを通して呼び出します"
+        "text": "ルールエンジンはCNCFの機能で、textus-fact-lensはInferenceEngineのSPIを通して呼び出します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-integration-node-6",
         "text": "RDFグラフエンジンへの接続は、SIEのRdfDbProviderを土台にします"
       },
       {
+        "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-1",
+        "text": "ルールエンジンは、FactSpaceの構築だけでなく、業務の判断やIdeaの対応付けにも使います"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-2",
+        "text": "ルールエンジンの用途と結論の行き先"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-3",
+        "text": "RuleSetを分けることで、対応付けの規則の改訂が業務の判断に影響せず、許可する範囲も用途ごとに定められます"
+      },
+      {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-1",
-        "text": "Ideaグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています"
+        "text": "IdeaSpaceでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-2",
@@ -6091,7 +6311,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-3",
-        "text": "SIEは、オブジェクトを組み立てるときも、項目ごとに元の記述の識別子、区分、根拠を保ちます"
+        "text": "textus-fact-lensは、オブジェクトを組み立てるときも、項目ごとに元の記述の識別子、区分、根拠を保ちます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-4",
@@ -6155,7 +6375,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-required-node-1",
-        "text": "問いのOperationは、回答に欠かせないファクトを指定し、プロンプトにはその識別子とファクトベースの版を入れます"
+        "text": "問いのOperationは、回答に欠かせないファクトを指定し、プロンプトにはその識別子とFactSpaceの版を入れます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-required-node-2",
@@ -6207,7 +6427,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-phase7-node-2",
-        "text": "本書の設計でも、規則はCNCFのルールエンジンで評価し、ファクトはSIEが生成します"
+        "text": "本書の設計でも、規則はCNCFのルールエンジンで評価し、生成AIはファクトを導きません"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-phase7-node-3",
@@ -6215,7 +6435,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-steps-node-1",
-        "text": "最初の段階では、書籍の例を対象に、正本の持ち主が作ったIdeaをSIEでつなぎ、そのスナップショットからファクトベースを作って、区分、根拠、版を確かめます"
+        "text": "最初の段階では、書籍の例を対象に、正本の持ち主が作ったIdeaをSIEでIdeaSpaceにつなぎ、textus-fact-lensでFactSpaceを構築して、区分、根拠、版を確かめます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-steps-node-2",
@@ -6223,7 +6443,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-1",
-        "text": "Textusの推論アーキテクチャは、SIEが管理するIdeaからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です"
+        "text": "Textusの推論アーキテクチャは、SIEが管理するIdeaSpaceに共通の基準を適用してFactSpaceを事前に構築し、利用者の権限、用途、興味に合わせて処理用のファクトモデルを切り出し、生成AIやアプリケーションに提供する構成です"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-2",

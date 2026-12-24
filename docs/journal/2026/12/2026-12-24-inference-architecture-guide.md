@@ -21,13 +21,14 @@ three figures.
 - Keep the rule engine separate from the state machine and from middleware
   functions owned by CNCF.
 
-- `textus-semantic-integration-engine` (SIE) performs semantic integration by
-  operating the rule engine and the RDF graph engine. CNCF connects to it
-  through an SPI. Chapter 7 describes this role.
-- `textus-fact-lens`, a provisional name for a component yet to be created, builds a fact model for
-  processing from the application context, including authentication and
-  authorization. It has no update operations. Workbench does not publish MCP.
-  Sections 2.3 and 5.1 describe it.
+- `textus-semantic-integration-engine` (SIE) builds IdeaSpace, the whole formed
+  by connecting terms, Entities and Information as Ideas. This replaces the
+  earlier role in which SIE also derived and held facts.
+- `textus-fact-lens`, a provisional name for a component yet to be created,
+  builds FactSpace internally by applying criteria common to everyone, and cuts
+  out a fact model by the user's context and interests. The result is available
+  through MCP. It publishes no update operations. Workbench does not publish MCP.
+- The rule engine is used from CNCF and SIE according to purpose.
 - The guide opens with the core flow: Ideas are the input, facts are built from
   them, and the facts are the basis of generative AI's reasoning. Idea covers
   terms, Entities and Information; a fact is an object or a triple.
@@ -44,22 +45,28 @@ three figures.
   subject in the CNCF `Fact`.
 - Conclusions of generative AI are not facts. They are called unconfirmed AI
   explicit knowledge. Facts have two classes, data and derived.
-- The fact base keeps statements, and SIE assembles them into objects by
-  subject. Each item keeps its class and grounds, and conclusions return as
-  statements. The current CNCF `Fact` can carry a Record, but expressions in
-  the built-in evaluator cannot refer to its attributes.
-- The structure has three stages: Idea, the fact base and the fact model.
-  The latter two are above Idea and not part of it. The names fact base and
-  `textus-fact-lens` remain provisional.
+- FactSpace keeps statements, and they are assembled into objects by subject.
+  Each item keeps its class and grounds, and conclusions return as statements.
+  The current CNCF `Fact` can carry a Record, but expressions in the built-in
+  evaluator cannot refer to its attributes.
+- The structure has three stages: IdeaSpace, FactSpace and the fact model. The
+  latter two are above IdeaSpace and not part of it. `textus-fact-lens` remains
+  a provisional name, and the name fact model is awaiting confirmation.
 
 ## Choices made while drafting, awaiting review
 
 - Unconfirmed AI explicit knowledge is not a rule premise. A person confirms
   it and it returns as data through knowledge-side registration.
-- The context-independent facts held by SIE are called the fact base, a
-  provisional term. The generated fact base is a rebuildable derivative held by version in
-  KnowledgeWorkingSet form, outside approved Knowledge storage. A DataStore is
-  added when several runtimes share it.
+- FactSpace is a rebuildable derivative held by version in KnowledgeWorkingSet
+  form, outside approved Knowledge storage. A DataStore is added when several
+  runtimes share it. Its version includes the reference time for validity
+  periods, so questions about a past date use a separate version.
+- textus-fact-lens directs the inference that derives facts. It calls RDF-based
+  inference in SIE and rule evaluation in CNCF. Whether SIE or textus-fact-lens
+  derives facts is awaiting confirmation. SIE has no RDF inference operation yet.
+- One rule engine in CNCF is shared, with separate RuleSets for business
+  decisions, Idea matching in SIE and derivation in textus-fact-lens. Matching
+  rules do not use conclusions in FactSpace.
 - Each RuleSet declares advance, dynamic or both. Dynamic inference uses only
   admitted RuleSets and declared conditions, and is not written back.
 - A derived fact is returned only when its subject and all premises are readable,
@@ -74,7 +81,7 @@ three figures.
   through MCP.
 - The Operation called fixes the purpose. Client input supplies only targets,
   terms and conditions and cannot widen the readable scope.
-- A fact model is reused only when its context and fact-base version are all the
+- A fact model is reused only when its context and FactSpace version are all the
   same, with readability checked again.
 - Following the 2026-11-15 plan, Workbench owns the Candidate and Information
   lifecycle and CNCF owns persistence. Workbench covers operations on
@@ -85,16 +92,16 @@ three figures.
   SIE: textus-bok for terms and CNCF for Information. The user approved this
   Idea-centered architecture. It keeps the existing dependency from textus-bok
   to SIE. SIE connects the parts, makes correspondences across sources and
-  manages the whole. Who builds the Idea for Entities is open. Idea is not
+  manages the whole. Who builds the Idea for Entities is open. IdeaSpace is not
   edited directly but rebuilt from its canonical sources; this rule is a
   proposal. The knowledge-side guide defines Idea and its normalization rules.
 - The standard rule model is the object form of the CML rule descriptions. The
   guide reads this as including expressions and default tables. Components
   manage it; the CNCF rule engine loads and executes it and records the version
   used. Where external expressions and tables are governed is open.
-- SIE runs RDF-based inference before rule evaluation. It repeats the sequence
+- RDF-based inference runs before rule evaluation. textus-fact-lens repeats the sequence
   only when a RuleSet declares that its conclusions add types or relationships,
-  and does not publish a fact base that reaches the limit.
+  and does not publish a FactSpace that reaches the limit.
 - textus-fact-lens asks a CNCF-defined interface whether the user can read a
   source object and limits facts accordingly. SIE does not handle permission.
 

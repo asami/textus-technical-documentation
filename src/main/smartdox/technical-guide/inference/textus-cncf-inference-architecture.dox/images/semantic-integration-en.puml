@@ -10,13 +10,13 @@ skinparam dpi 150
 top to bottom direction
 skinparam nodesep 70
 skinparam ranksep 60
-component "CNCF Operations and Jobs" as job #F3EDF7
-component "SIE\nTranslation, ordering, integration" as sie #EEF4ED
-component "RDF graph engine\nType hierarchy, relationships" as rdf #EEF5FA
+component "SIE\nIdeaSpace" as ideas #F8F2E7
+component "textus-fact-lens (provisional, to be created)\nCriteria, ordering, integration" as lens #EEF4ED
+component "RDF graph engine in SIE\nType hierarchy, relationships" as rdf #EEF5FA
 component "CNCF rule engine\nBusiness conditions" as rule #EEF5FA
-component "Fact base\nData and derived" as fm #F8F2E7
-job -down-> sie : Request generation or inference
-sie <-down-> rdf : 1. Graph and types /\nderived types
-sie <-down-> rule : 2. Object facts /\nrule conclusions
-sie -right-> fm : 3. Integrated conclusions
+component "FactSpace\nData and derived" as fs #F8F2E7
+ideas -down-> lens : Idea snapshot
+lens <-down-> rdf : 1. Premise data /\nderived types
+lens <-down-> rule : 2. Object facts /\nrule conclusions
+lens -right-> fs : 3. Integrated conclusions
 @enduml

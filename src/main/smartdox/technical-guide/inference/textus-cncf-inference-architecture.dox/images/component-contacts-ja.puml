@@ -15,8 +15,8 @@ component "外部のシステム\n上位アプリケーションなど" as app #
 package "Textus" {
 component "CNCFの入口\n公開の許可と認可" as mcp #F3EDF7
 component "Workbench\nInformationの確認・承認" as wb #EEF4ED
-component "textus-fact-lens（仮称、新設予定）\n文脈からファクトモデルを作る" as fml #EEF5FA
-component "SIE\nIdea・意味統合・ファクトベース" as sie #EEF5FA
+component "textus-fact-lens（仮称、新設予定）\nFactSpaceを構築し、ファクトモデルを切り出す" as fml #EEF5FA
+component "SIE\nIdeaSpaceを作る" as sie #EEF5FA
 component "CNCF\nEvent・Job・保存・規則の評価" as cncf #F3EDF7
 component "正本\nInformation" as hub #F8F2E7
 component "textus-bok\n用語の正本" as bok #F8F2E7
@@ -25,10 +25,11 @@ ai -down-> mcp : MCP
 app -down-> mcp : 公開Operation
 mcp -down-> wb : 候補の操作
 mcp -down-> fml : ファクトモデルの取得
-fml -down-> sie : SPI：取得と推論
+fml -down-> sie : SPI：Ideaスナップショット\nRDF系の推論
 wb -down-> hub : Informationを保存
 hub -down-> cncf : 変更のEvent
 bok -left-> sie : 用語のIdea
 cncf -up-> sie : SPI：InformationのIdea
-sie -down-> cncf : SPI：規則の評価
+sie -down-> cncf : SPI：対応付けの規則
+fml -down-> cncf : SPI：規則の評価
 @enduml

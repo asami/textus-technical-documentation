@@ -9,19 +9,17 @@ skinparam roundcorner 8
 skinparam dpi 150
 participant "生成AI" as ai
 participant "textus-fact-lens（仮称、新設予定）\n（CNCFで認証・認可）" as op
-participant "SIE\nファクトベース・二つのエンジン" as sie
+participant "二つのエンジン\nSIEのRDF系・CNCFのルール" as sie
 == ファクトモデルの取得 ==
 ai -> op : 用語または識別子を指定
 op -> op : 文脈を組み立てる
-op -> sie : 対象のファクトを求める
-sie --> op : ファクト
-op -> op : 参照の可否で選び、\nファクトモデルを作る
+op -> op : FactSpaceから参照できるものを選び、\nファクトモデルを切り出す
 op --> ai : 値、状態、区分、根拠、版
 == 動的な推論 ==
 ai -> op : 対象、RuleSet、条件を指定
 op -> op : 文脈と、許可された規則を確認
 op -> sie : 参照できる前提と条件を渡す
-sie -> sie : 二つのエンジンで導く
+sie -> sie : RDF系、ルールの順に導く
 sie --> op : 結論と根拠
 op --> ai : 結論、区分、根拠、条件、版
 @enduml
