@@ -28,7 +28,6 @@ three figures.
   builds FactSpace internally by applying criteria common to everyone, and cuts
   out a fact model by the user's context and interests. The result is available
   through MCP. It publishes no update operations. Workbench does not publish MCP.
-- The rule engine is used from CNCF and SIE according to purpose.
 - The guide opens with the core flow: Ideas are the input, facts are built from
   them, and the facts are the basis of generative AI's reasoning. Idea covers
   terms, Entities and Information; a fact is an object or a triple.
@@ -65,8 +64,9 @@ three figures.
   inference in SIE and rule evaluation in CNCF. Whether SIE or textus-fact-lens
   derives facts is awaiting confirmation. SIE has no RDF inference operation yet.
 - One rule engine in CNCF is shared, with separate RuleSets for business
-  decisions, Idea matching in SIE and derivation in textus-fact-lens. Matching
-  rules do not use conclusions in FactSpace.
+  decisions in Operations and derivation in textus-fact-lens. It handles facts,
+  a stage above IdeaSpace, so SIE does not use it. SIE matches Ideas by
+  identifiers and the RDF graph engine. This division is awaiting confirmation.
 - Each RuleSet declares advance, dynamic or both. Dynamic inference uses only
   admitted RuleSets and declared conditions, and is not written back.
 - A derived fact is returned only when its subject and all premises are readable,

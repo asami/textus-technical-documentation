@@ -30,6 +30,5 @@ wb -down-> hub : Store Information
 hub -down-> cncf : Change Event
 bok -left-> sie : Idea for terms
 cncf -up-> sie : SPI: Idea for Information
-sie -down-> cncf : SPI: matching rules
 fml -down-> cncf : SPI: evaluate rules
 @enduml

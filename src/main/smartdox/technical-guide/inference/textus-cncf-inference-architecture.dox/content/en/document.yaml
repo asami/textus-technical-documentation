@@ -950,16 +950,6 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
                         "cells": [
-                          "SIE to CNCF's rule engine",
-                          "SPI: Ideas as premises in; matching conclusions out",
-                          "InferenceEngine contract and built-in evaluator",
-                          "A RuleSet for matching and the call from SIE",
-                          "Admission of RuleSets"
-                        ]
-                      },
-                      {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
-                        "cells": [
                           "textus-fact-lens to CNCF's rule engine",
                           "SPI: premises and conditions in; conclusions out",
                           "InferenceEngine contract and built-in evaluator",
@@ -968,7 +958,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
                         "cells": [
                           "textus-fact-lens to CNCF",
                           "Source object in; whether the user can read it out",
@@ -978,7 +968,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-10",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
                         "cells": [
                           "Workbench to CNCF",
                           "Persistence: content approved by a person is stored as Information",
@@ -988,7 +978,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-11",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-10",
                         "cells": [
                           "Information updates to a CNCF Job",
                           "Event: changed object and version; it starts the Job that rebuilds the Idea for Information",
@@ -3741,7 +3731,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-uses-p1",
                     "kind": "paragraph",
-                    "text": "The rule engine is used not only to build FactSpace but also for business decisions and for matching Ideas. This guide proposes sharing the one engine in CNCF and separating RuleSets by use. The following table shows the purpose and the destination of conclusions for each component that uses it.",
+                    "text": "The rule engine is used not only to build FactSpace but also for business decisions in Operations. In both cases the engine handles facts, and a fact model is one of their sources. This guide proposes sharing the one engine in CNCF and separating RuleSets by use. The following table shows the purpose and the destination of conclusions for each component that uses it.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-uses"
@@ -3788,21 +3778,12 @@
                         "cells": [
                           "CNCF",
                           "Business decisions in Operations",
-                          "Operation input and Entities",
+                          "Facts built from Operation input and Entities",
                           "The Operation's processing"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-rule-uses-t1-row-2",
-                        "cells": [
-                          "SIE",
-                          "Matching terms, Entities and Information that refer to the same object",
-                          "Ideas received from their owners",
-                          "Correspondences in IdeaSpace, with rule version and grounds"
-                        ]
-                      },
-                      {
-                        "id": "textus-cncf-inference-architecture-rule-uses-t1-row-3",
                         "cells": [
                           "textus-fact-lens (provisional, to be created)",
                           "Derivation of facts",
@@ -3833,7 +3814,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-uses-p2",
                     "kind": "paragraph",
-                    "text": "Separating RuleSets keeps a revision of matching rules from affecting business decisions and allows admission to be defined for each use. SIE's rules take only Ideas as premises and do not use conclusions in FactSpace, which keeps the flow from IdeaSpace to FactSpace one-way. When rules alone cannot decide a match, it is referred to a person.",
+                    "text": "Separating RuleSets keeps a revision for one use from affecting the other and allows admission to be defined for each use. SIE does not use the rule engine. Facts are a stage above IdeaSpace, so building IdeaSpace from facts would make the flow circular. This guide proposes that matching, such as whether a term and an Entity refer to the same object, use identifiers and the RDF graph engine, with undecided cases referred to a person.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-uses"
@@ -6291,7 +6272,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-1",
-        "text": "The rule engine is used not only to build FactSpace but also for business decisions and for matching Ideas"
+        "text": "The rule engine is used not only to build FactSpace but also for business decisions in Operations"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-2",
@@ -6299,7 +6280,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-3",
-        "text": "Separating RuleSets keeps a revision of matching rules from affecting business decisions and allows admission to be defined for each use"
+        "text": "Separating RuleSets keeps a revision for one use from affecting the other and allows admission to be defined for each use"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-1",

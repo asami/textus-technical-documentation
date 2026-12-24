@@ -950,16 +950,6 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
                         "cells": [
-                          "SIEからCNCFのルールエンジン",
-                          "SPI。Ideaを前提として渡し、対応付けの結論を受け取る",
-                          "InferenceEngineの契約と標準の評価器",
-                          "対応付け用のRuleSetと、SIEからの呼び出し",
-                          "使えるRuleSetの許可"
-                        ]
-                      },
-                      {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
-                        "cells": [
                           "textus-fact-lensからCNCFのルールエンジン",
                           "SPI。前提と条件を渡し、結論を受け取る",
                           "InferenceEngineの契約と標準の評価器",
@@ -968,7 +958,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
                         "cells": [
                           "textus-fact-lensからCNCF",
                           "元の対象を渡し、利用者が参照できるかを受け取る",
@@ -978,7 +968,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-10",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-9",
                         "cells": [
                           "WorkbenchからCNCF",
                           "保存の機構。人が承認した内容をInformationとして保存する",
@@ -988,7 +978,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-11",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-10",
                         "cells": [
                           "Informationの更新からCNCFのJob",
                           "Event。変わった対象と版を伝え、InformationのIdeaを作り直すJobを起こす",
@@ -3741,7 +3731,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-uses-p1",
                     "kind": "paragraph",
-                    "text": "ルールエンジンは、FactSpaceの構築だけでなく、業務の判断やIdeaの対応付けにも使います。エンジンはCNCFの一つを共用し、用途ごとにRuleSetを分けることを提案します。次の表は、使う部品ごとに、目的と結論の行き先を示します。",
+                    "text": "ルールエンジンは、FactSpaceの構築だけでなく、Operationでの業務の判断にも使います。どちらの場合も、エンジンが扱うのはファクトで、ファクトモデルはその供給元の一つです。エンジンはCNCFの一つを共用し、用途ごとにRuleSetを分けることを提案します。次の表は、使う部品ごとに、目的と結論の行き先を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-uses"
@@ -3788,21 +3778,12 @@
                         "cells": [
                           "CNCF",
                           "Operationでの業務の判断",
-                          "Operationの入力とEntity",
+                          "Operationの入力とEntityから作るファクト",
                           "Operationの処理"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-rule-uses-t1-row-2",
-                        "cells": [
-                          "SIE",
-                          "用語、Entity、Informationが同じ対象を指すかの対応付け",
-                          "持ち主から受け取ったIdea",
-                          "IdeaSpaceの対応付け。規則の版と根拠を付ける"
-                        ]
-                      },
-                      {
-                        "id": "textus-cncf-inference-architecture-rule-uses-t1-row-3",
                         "cells": [
                           "textus-fact-lens（仮称、新設予定）",
                           "ファクトの導出",
@@ -3833,7 +3814,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-uses-p2",
                     "kind": "paragraph",
-                    "text": "RuleSetを分けることで、対応付けの規則の改訂が業務の判断に影響せず、許可する範囲も用途ごとに定められます。SIEの規則が前提にするのはIdeaだけで、FactSpaceの結論は使いません。IdeaSpaceからFactSpaceへの流れを一方向に保つためです。規則だけで対応付けが決まらない場合は、人の確認に回します。",
+                    "text": "RuleSetを分けることで、一方の規則の改訂が他方の判断に影響せず、許可する範囲も用途ごとに定められます。SIEはルールエンジンを使いません。ファクトはIdeaSpaceの上の段階なので、IdeaSpaceを作る処理がファクトを前提にすると、流れが循環するためです。用語とEntityが同じ対象を指すかといった対応付けは、識別子とRDFグラフエンジンで行い、決まらないものは人の確認に回すことを提案します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-uses"
@@ -6291,7 +6272,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-1",
-        "text": "ルールエンジンは、FactSpaceの構築だけでなく、業務の判断やIdeaの対応付けにも使います"
+        "text": "ルールエンジンは、FactSpaceの構築だけでなく、Operationでの業務の判断にも使います"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-2",
@@ -6299,7 +6280,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-uses-node-3",
-        "text": "RuleSetを分けることで、対応付けの規則の改訂が業務の判断に影響せず、許可する範囲も用途ごとに定められます"
+        "text": "RuleSetを分けることで、一方の規則の改訂が他方の判断に影響せず、許可する範囲も用途ごとに定められます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-1",

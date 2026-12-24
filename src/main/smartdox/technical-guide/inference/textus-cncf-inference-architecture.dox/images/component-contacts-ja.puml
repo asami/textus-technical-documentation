@@ -30,6 +30,5 @@ wb -down-> hub : Informationを保存
 hub -down-> cncf : 変更のEvent
 bok -left-> sie : 用語のIdea
 cncf -up-> sie : SPI：InformationのIdea
-sie -down-> cncf : SPI：対応付けの規則
 fml -down-> cncf : SPI：規則の評価
 @enduml
