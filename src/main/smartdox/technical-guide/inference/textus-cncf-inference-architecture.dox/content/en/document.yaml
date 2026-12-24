@@ -2767,7 +2767,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-engine-p1",
                     "kind": "paragraph",
-                    "text": "The rule engine returns conclusions for constraints, calculations, derivations and decision tables from the Facts it receives. Because it neither starts processing nor stores state, it reproduces the same conclusion from the same input and RuleSet, and results can be compared after replacing the engine.",
+                    "text": "The rule engine returns conclusions for constraints, calculations, derivations and decision tables from the Facts it receives. Because it neither starts processing nor stores state, it reproduces the same conclusion from the same input and RuleSet, and results can be compared after replacing the engine. Guideline, which returns warnings for recommended conditions, is at the design stage and is still to be added to the CNCF specification and implementation. The “Domain Rules” guide defines each kind and explains how to choose among them.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-engine"
@@ -4265,7 +4265,7 @@
               {
                 "id": "textus-cncf-inference-architecture-sources-p2",
                 "kind": "paragraph",
-                "text": "The guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus” covers the knowledge-side architecture. [[../../entity-knowledge/textus-cncf-entity-knowledge.dox/index.dox][Using Entities as Knowledge]] covers Entities used as knowledge, and the [[../../security/textus-cncf-security-architecture.dox/index.dox][Security guide]] covers authentication and authorization as a whole.",
+                "text": "The guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus” covers the knowledge-side architecture, and “Domain Rules” covers rule kinds, models and means of implementation. [[../../entity-knowledge/textus-cncf-entity-knowledge.dox/index.dox][Using Entities as Knowledge]] covers Entities used as knowledge, and the [[../../security/textus-cncf-security-architecture.dox/index.dox][Security guide]] covers authentication and authorization as a whole.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-sources"
@@ -4861,7 +4861,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-sources-node-3",
-        "text": "The guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus” covers the knowledge-side architecture"
+        "text": "The guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus” covers the knowledge-side architecture, and “Domain Rules” covers rule kinds, models and means of implementation"
       }
     ]
   }

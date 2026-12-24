@@ -2767,7 +2767,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-engine-p1",
                     "kind": "paragraph",
-                    "text": "ルールエンジンは、渡されたFactから、制約、計算、導出、決定表の結論を返します。処理の起動や状態の保存を行わないので、同じ入力とRuleSetから同じ結論を再現でき、エンジンを差し替えて結果を比べることもできます。",
+                    "text": "ルールエンジンは、渡されたFactから、制約、計算、導出、決定表の結論を返します。処理の起動や状態の保存を行わないので、同じ入力とRuleSetから同じ結論を再現でき、エンジンを差し替えて結果を比べることもできます。守ることが望ましい条件に警告を返すGuidelineは設計段階で、CNCFの仕様と実装への追加はこれからです。種類ごとの定義と使い分けは、ガイド「ドメイン・ルール」で扱います。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-engine"
@@ -4265,7 +4265,7 @@
               {
                 "id": "textus-cncf-inference-architecture-sources-p2",
                 "kind": "paragraph",
-                "text": "知識側のアーキテクチャはガイド「SimpleModeling & Textusによる知識形成とAI活用」、Entityの知識としての利用は[[../../entity-knowledge/textus-cncf-entity-knowledge.dox/index.dox][Entityを知識として扱う]]、認証・認可の全体は[[../../security/textus-cncf-security-architecture.dox/index.dox][Securityガイド]]で扱います。",
+                "text": "知識側のアーキテクチャはガイド「SimpleModeling & Textusによる知識形成とAI活用」、ルールの種類、モデル、実装手段はガイド「ドメイン・ルール」、Entityの知識としての利用は[[../../entity-knowledge/textus-cncf-entity-knowledge.dox/index.dox][Entityを知識として扱う]]、認証・認可の全体は[[../../security/textus-cncf-security-architecture.dox/index.dox][Securityガイド]]で扱います。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-sources"
@@ -4861,7 +4861,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-sources-node-3",
-        "text": "知識側のアーキテクチャはガイド「SimpleModeling & Textusによる知識形成とAI活用」、Entityの知識としての利用は[[../../entity-knowledge/textus-cncf-entity-knowledge.dox/index.dox][Entityを知識として扱う]]、認証・認可の全体は[[../../security/textus-cncf-security-architecture.dox/index.dox][Securityガイド]]で扱います"
+        "text": "知識側のアーキテクチャはガイド「SimpleModeling & Textusによる知識形成とAI活用」、ルールの種類、モデル、実装手段はガイド「ドメイン・ルール」、Entityの知識としての利用は[[../../entity-knowledge/textus-cncf-entity-knowledge.dox/index.dox][Entityを知識として扱う]]、認証・認可の全体は[[../../security/textus-cncf-security-architecture.dox/index.dox][Securityガイド]]で扱います"
       }
     ]
   }
