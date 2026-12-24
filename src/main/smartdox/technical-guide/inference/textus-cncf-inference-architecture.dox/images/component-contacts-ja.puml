@@ -11,16 +11,17 @@ top to bottom direction
 skinparam nodesep 70
 skinparam ranksep 60
 component "生成AI" as ai #F8F2E7
-component "CNCFの/mcp\n公開の許可と認可" as mcp #F3EDF7
+component "外部のシステム\n（例：KnowledgeHub）" as app #FFFFFF
+package "Textus" {
+component "CNCFの入口\n公開の許可と認可" as mcp #F3EDF7
 component "Workbench\n人が確認・承認" as wb #EEF4ED
 component "SIE\nファクトモデル" as sie #EEF5FA
 component "CNCF\nEvent・Job・規則の評価" as cncf #F3EDF7
 component "正本\nInformation・用語など" as hub #F8F2E7
-component "上位アプリケーション\nKnowledgeHubが共通の基盤" as app #F8F2E7
+}
 ai -down-> mcp : MCP
-app -down-> wb : 編集・承認
-app -down-> sie : SPI：取得
-mcp -down-> wb : 見解の登録
+app -down-> mcp : 公開Operation
+mcp -down-> wb : 候補の操作
 mcp -down-> sie : 取得・動的な推論
 wb -down-> hub : 承認した内容を保存
 hub -right-> cncf : 変更のEvent

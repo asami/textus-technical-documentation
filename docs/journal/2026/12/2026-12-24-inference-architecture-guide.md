@@ -46,10 +46,12 @@ three figures.
 - The user stated that no route from Workbench to KnowledgeHub should exist. The
   guide follows the 2026-11-15 plan: Workbench owns the Candidate and Information
   lifecycle and CNCF owns persistence. Workbench at b3127fb still calls
-  KnowledgeHub's `admitInformation`; how to migrate it is open.
-- The user defined KnowledgeHub as foundation functions for upper-level
-  applications. Workbench also calls its semantic formation Operations. Whether
-  KnowledgeHub calls Workbench or applications use both side by side is open.
+  KnowledgeHub's `admitInformation` and semantic formation Operations. The user
+  plans to correct that implementation.
+- The user stated that KnowledgeHub is a framework separate from Textus and not a
+  Textus basic function. It absorbs the requests of upper-level applications and
+  selects Textus components. The guide closes the structure within Textus and
+  shows KnowledgeHub only as an example of an external system.
 - SIE asks a CNCF-defined interface whether the user can read a source object.
 
 ## Sources and limits

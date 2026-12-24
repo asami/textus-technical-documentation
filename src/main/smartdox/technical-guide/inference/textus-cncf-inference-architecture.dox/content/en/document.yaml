@@ -684,7 +684,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE provides facts and textus-knowledge-workbench (Workbench) handles human confirmation. Upper-level applications are built on the common foundation provided by KnowledgeHub and use Workbench and SIE. The following figure shows where MCP, SPIs and Events connect the components.",
+                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE provides facts and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -708,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-en.png",
                     "caption": "Connections among Workbench, SIE and CNCF",
-                    "alt": "Generative AI goes through CNCF's MCP to retrieve facts and infer in SIE and to register opinions in Workbench. Upper-level applications founded on KnowledgeHub edit and approve in Workbench and use facts from SIE through an SPI. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
+                    "alt": "Generative AI through MCP and systems outside Textus through public Operations pass the CNCF entry points. Behind them, SIE handles fact retrieval and dynamic inference, and Workbench handles Candidate work. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -800,17 +800,17 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-3",
                         "cells": [
-                          "Upper-level applications to Workbench",
-                          "Operations: Candidate creation, editing and human approval",
-                          "Candidate operations and display data",
-                          "Facts and grounds shown on the review screen",
-                          "Operation entry and approver permission"
+                          "External systems to Workbench and SIE",
+                          "Public Operations: Candidate editing, human approval and use of facts",
+                          "Candidate operations in Workbench; query and explain in SIE",
+                          "Operations for fact retrieval and dynamic inference",
+                          "Operation entry, approver permission and each fact"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
                         "cells": [
-                          "CNCF and its components to SIE",
+                          "CNCF and Textus components to SIE",
                           "SPI: generation requests and retrieval of facts and grounds",
                           "SPI selection and binding",
                           "Fact-model contract",
@@ -1001,7 +1001,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p5",
                     "kind": "paragraph",
-                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This division is defined in the plan. KnowledgeHub is a foundation for upper-level applications, so Workbench has no route that calls KnowledgeHub. The current Workbench calls KnowledgeHub operations for registration after approval and for proposing and forming semantics, so it must be migrated to this division.",
+                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This structure is complete within Textus and does not depend on the systems that use it. KnowledgeHub is an example of such a system: it belongs to a separate framework, receives requests from upper-level applications and selects Textus components from outside. Calls to KnowledgeHub remaining in the current Workbench are scheduled for correction to match this structure.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
