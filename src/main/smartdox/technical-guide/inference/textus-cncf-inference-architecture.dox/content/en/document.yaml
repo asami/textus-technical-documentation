@@ -269,7 +269,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-roles-knowledge",
                     "kind": "paragraph",
-                    "text": "This division rests on the different roles of explicit and tacit knowledge. Explicit knowledge is expressed as text, models and rules. Terms, data, confirmed information, rules and the facts derived from them belong here and are prepared on the Textus side. Tacit knowledge here means what generative AI has acquired through training and that has not been extracted as text or rules. It is distinct from the tacit knowledge in the knowledge-side guide, which experts gain from experience. Working from the explicit knowledge it is given, generative AI uses this tacit knowledge to compute interpretations and hypotheses.",
+                    "text": "This division is based on SimpleModeling's AI Knowledge Creation Architecture, which sees a dual structure in which people and organizations on one side, and AI on the other, each hold tacit and explicit knowledge. AI tacit knowledge is held inside the AI, for example in trained weights. AI explicit knowledge appears in the explanations, code and structured data that the AI generates. Textus prepares explicit knowledge shared by people and AI as Ideas and facts. Generative AI interprets it with its tacit knowledge and outputs the result as AI explicit knowledge. The knowledge-side guide covers how knowledge grows through the two cycles.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-roles"
@@ -4186,7 +4186,7 @@
               {
                 "id": "textus-cncf-inference-architecture-ai-division",
                 "kind": "paragraph",
-                "text": "Textus prepares explicit knowledge as facts together with their grounds. Generative AI uses the tacit knowledge acquired through training to read source material, relate facts to one another and form hypotheses. Because computation from tacit knowledge cannot be traced step by step as a rule can, the AI is required to show the facts on which each conclusion is based.",
+                "text": "Textus prepares explicit knowledge as facts together with their grounds. Generative AI computes with AI tacit knowledge to read source material, relate facts to one another and form hypotheses, and outputs the result as AI explicit knowledge. Because AI tacit knowledge cannot be examined directly from outside, the AI is required to show the facts on which each conclusion is based.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-ai"
@@ -5344,124 +5344,138 @@
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-1",
                     "cells": [
+                      "SimpleModeling.org: AI Knowledge Creation Architecture II: Knowledge Creation in the Age of AI (https://www.simplemodeling.org/en/blog/ai-knowledge-creation-human-will.html)",
+                      "Tacit and explicit knowledge of people, organizations and AI"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-2",
+                    "cells": [
+                      "SimpleModeling.org: AI tacit knowledge (https://www.simplemodeling.org/en/glossary/knowledge-development/ai-tacit-knowledge.html)",
+                      "Definition of AI tacit knowledge"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-3",
+                    "cells": [
                       "goldenport-cncf: docs/spec/rule-engine-inference-runtime.md",
                       "Rule engine role and Facts"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-2",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-4",
                     "cells": [
                       "goldenport-cncf: docs/notes/hybrid-rule-evidence-architecture.md",
                       "Kinds of inference and evidence"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-3",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-5",
                     "cells": [
                       "goldenport-cncf: docs/spec/knowledge-materialization-result.md",
                       "Storage of approved knowledge (candidate stage)"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-4",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-6",
                     "cells": [
                       "goldenport-cncf: src/main/scala/org/goldenport/cncf/knowledge/",
                       "Knowledge model and KnowledgeWorkingSet"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-5",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-7",
                     "cells": [
                       "goldenport-cncf: docs/notes/knowledge-structure/rdf-1-5-hop-neighborhood.md",
                       "Scope of the semantic network"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-6",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-8",
                     "cells": [
                       "goldenport-cncf: docs/spec/mcp-server-boundary.md",
                       "MCP publication of Operations"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-7",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-9",
                     "cells": [
                       "goldenport-cncf: docs/spec/internal-operation-tool-boundary.md",
                       "Tool admission and limits"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-8",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-10",
                     "cells": [
                       "goldenport-cncf: docs/design/execution-context.md, docs/spec/ingress-context-correspondence.md",
                       "Execution context and limits on client-supplied information"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-9",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-11",
                     "cells": [
                       "goldenport-cncf: docs/design/operation-authorization-model.md",
                       "Operation authorization"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-10",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-12",
                     "cells": [
                       "goldenport-cncf: docs/design/entity-authorization-model.md",
                       "Entity authorization at UnitOfWork"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-11",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-13",
                     "cells": [
                       "goldenport-cncf: docs/design/cml-confidentiality.md",
                       "Attribute confidentiality"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-12",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
                     "cells": [
                       "textus-bok: src/main/cozy/textus-bok.cml",
                       "Term search and explanation"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-13",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
                     "cells": [
                       "textus-semantic-integration-engine: docs/notes/rdf-1-5-hop-information-view.md",
                       "Retrieval of neighboring information in RDF"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
                     "cells": [
                       "textus-semantic-integration-engine: docs/spec/federation-component-contract.md",
                       "SIE component boundary"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
                       "textus-knowledge-workbench: docs/phase/commons-demo-delivery-plan.md",
                       "Division of the Candidate and Information lifecycle and persistence (planned)"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-18",
                     "cells": [
                       "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md",
                       "Proposal registration and human approval"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-19",
                     "cells": [
                       "Apache KIE: Drools 10.1 / IBM: Operational Decision Manager 8.9, 8.11",
                       "Session, persistence, distribution and management functions in rule products"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-18",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-20",
                     "cells": [
                       "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
                       "How evidence is passed in Phase 7"
@@ -5725,7 +5739,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-3",
-        "text": "This division rests on the different roles of explicit and tacit knowledge"
+        "text": "This division is based on SimpleModeling's AI Knowledge Creation Architecture, which sees a dual structure in which people and organizations on one side, and AI on the other, each hold tacit and explicit knowledge"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-4",

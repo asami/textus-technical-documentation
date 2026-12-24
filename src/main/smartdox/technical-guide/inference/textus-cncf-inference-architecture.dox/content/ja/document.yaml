@@ -269,7 +269,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-roles-knowledge",
                     "kind": "paragraph",
-                    "text": "この分担は、形式知と暗黙知の役割の違いに基づきます。形式知は、文、モデル、規則として書き表した知識です。用語、データ、確認済みの情報、規則と、そこから導いたファクトがこれに当たり、Textusの側で用意します。暗黙知は、ここでは生成AIが学習で得た知識のうち、文や規則として取り出されていないものを指します。知識側のガイドでいう、熟練者が経験から得た暗黙知とは区別します。生成AIは、与えられた形式知を基に、この暗黙知を働かせて解釈や仮説を計算します。",
+                    "text": "この分担は、SimpleModelingのAI知識創造アーキテクチャに基づきます。このアーキテクチャは、暗黙知と形式知を、人・組織とAIのそれぞれが持つ二重の構造で捉えます。AI暗黙知は、学習済みの重みなど、AIの内部に保持される知識です。AI形式知は、AIが生成した説明、コード、構造化データに表れた知識です。Textusは、人とAIが共有する形式知を、Ideaとファクトとして用意します。生成AIは、これをAI暗黙知で解釈し、結果をAI形式知として出力します。二つの循環で知識が育つ過程は、知識側のガイドで扱います。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-roles"
@@ -4186,7 +4186,7 @@
               {
                 "id": "textus-cncf-inference-architecture-ai-division",
                 "kind": "paragraph",
-                "text": "Textusは、形式知であるファクトを根拠とともに用意します。生成AIは、学習で得た暗黙知を使い、資料の読み取り、ファクトどうしの関連付け、仮説の組み立てを行います。暗黙知による計算は過程を規則のようにたどれないため、生成AIの結論には、基にしたファクトを示させます。",
+                "text": "Textusは、形式知であるファクトを根拠とともに用意します。生成AIは、AI暗黙知による計算で、資料の読み取り、ファクトどうしの関連付け、仮説の組み立てを行い、その結果をAI形式知として出力します。AI暗黙知は外から直接確かめられないため、出力する結論ごとに、基にしたファクトを示させます。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-ai"
@@ -5344,124 +5344,138 @@
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-1",
                     "cells": [
+                      "SimpleModeling.org: AI知識創造アーキテクチャ II：AI時代の知識創造（https://www.simplemodeling.org/ja/blog/ai-knowledge-creation-human-will.html）",
+                      "人・組織とAIの暗黙知と形式知"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-2",
+                    "cells": [
+                      "SimpleModeling.org: AI暗黙知（https://www.simplemodeling.org/ja/glossary/knowledge-development/ai-tacit-knowledge.html）",
+                      "AI暗黙知の定義"
+                    ]
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-3",
+                    "cells": [
                       "goldenport-cncf: docs/spec/rule-engine-inference-runtime.md",
                       "ルールエンジンの役割とFact"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-2",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-4",
                     "cells": [
                       "goldenport-cncf: docs/notes/hybrid-rule-evidence-architecture.md",
                       "推論方式と根拠の種類"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-3",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-5",
                     "cells": [
                       "goldenport-cncf: docs/spec/knowledge-materialization-result.md",
                       "承認済みの知識の保存（候補段階）"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-4",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-6",
                     "cells": [
                       "goldenport-cncf: src/main/scala/org/goldenport/cncf/knowledge/",
                       "KnowledgeモデルとKnowledgeWorkingSet"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-5",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-7",
                     "cells": [
                       "goldenport-cncf: docs/notes/knowledge-structure/rdf-1-5-hop-neighborhood.md",
                       "意味ネットワークの範囲"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-6",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-8",
                     "cells": [
                       "goldenport-cncf: docs/spec/mcp-server-boundary.md",
                       "OperationのMCP公開"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-7",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-9",
                     "cells": [
                       "goldenport-cncf: docs/spec/internal-operation-tool-boundary.md",
                       "ツールの許可と上限"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-8",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-10",
                     "cells": [
                       "goldenport-cncf: docs/design/execution-context.md, docs/spec/ingress-context-correspondence.md",
                       "実行文脈と、クライアントが渡せる情報の制限"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-9",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-11",
                     "cells": [
                       "goldenport-cncf: docs/design/operation-authorization-model.md",
                       "Operationの認可"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-10",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-12",
                     "cells": [
                       "goldenport-cncf: docs/design/entity-authorization-model.md",
                       "UnitOfWorkでのEntityの認可"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-11",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-13",
                     "cells": [
                       "goldenport-cncf: docs/design/cml-confidentiality.md",
                       "属性の機密区分"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-12",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
                     "cells": [
                       "textus-bok: src/main/cozy/textus-bok.cml",
                       "用語の検索と説明"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-13",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
                     "cells": [
                       "textus-semantic-integration-engine: docs/notes/rdf-1-5-hop-information-view.md",
                       "RDFでの周辺情報の取得"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-14",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
                     "cells": [
                       "textus-semantic-integration-engine: docs/spec/federation-component-contract.md",
                       "SIEの部品としての境界"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-15",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
                       "textus-knowledge-workbench: docs/phase/commons-demo-delivery-plan.md",
                       "CandidateとInformationのライフサイクルと、保存の分担（計画）"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-16",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-18",
                     "cells": [
                       "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md",
                       "提案の登録と人の承認"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-19",
                     "cells": [
                       "Apache KIE: Drools 10.1 / IBM: Operational Decision Manager 8.9, 8.11",
                       "ルール製品が備えるセッション、保存、配布、管理の機能"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-18",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-20",
                     "cells": [
                       "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
                       "Phase 7での情報の渡し方"
@@ -5725,7 +5739,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-3",
-        "text": "この分担は、形式知と暗黙知の役割の違いに基づきます"
+        "text": "この分担は、SimpleModelingのAI知識創造アーキテクチャに基づきます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-4",
