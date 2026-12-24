@@ -25,7 +25,7 @@ app -down-> mcp : Public Operations
 mcp -down-> wb : Candidate work
 mcp -down-> fml : Retrieve fact model
 fml -down-> sie : SPI: retrieve and infer
-wb -down-> hub : Store approved content
+wb -down-> hub : Store Information
 hub -down-> cncf : Change Event
 cncf -up-> sie : SPI: generate
 sie -down-> cncf : SPI: evaluate rules

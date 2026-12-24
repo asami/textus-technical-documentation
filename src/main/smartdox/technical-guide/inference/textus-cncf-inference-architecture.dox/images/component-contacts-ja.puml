@@ -24,8 +24,8 @@ ai -down-> mcp : MCP
 app -down-> mcp : 公開Operation
 mcp -down-> wb : 候補の操作
 mcp -down-> fml : ファクトモデルの取得
-fml -down-> sie : SPI：取得・動的な推論
-wb -down-> hub : 承認した内容を保存
+fml -down-> sie : SPI：取得と推論
+wb -down-> hub : Informationを保存
 hub -down-> cncf : 変更のEvent
 cncf -up-> sie : SPI：生成
 sie -down-> cncf : SPI：規則の評価
