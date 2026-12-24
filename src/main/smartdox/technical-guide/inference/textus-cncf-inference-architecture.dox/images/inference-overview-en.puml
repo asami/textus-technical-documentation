@@ -12,16 +12,16 @@ skinparam nodesep 60
 skinparam ranksep 55
 package "Advance stage (textus-fact-lens builds FactSpace)" as adv {
 component "Snapshot of IdeaSpace (from SIE)\nTerms, Entities, Information" as snap #F8F2E7
-component "RDF-based inference (SIE operation)" as rdf #EEF5FA
+component "SIE search\nAdds content derived from types and relationships" as rdf #EEF5FA
 component "Rule engine (CNCF)" as rule #EEF5FA
-snap -down-> rdf : Data selected by common criteria
-rdf -down-> rule : Data and\nderived types
+snap -down-> rdf : Search by common criteria
+rdf -down-> rule : Recorded and\nderived
 }
 component "FactSpace (versioned, context-independent)\nFacts: objects and triples" as fm #EEF4ED
-rule -down-> fm : Rule conclusions added
+rule -down-> fm : Facts extended by rules
 package "Question stage" as q {
-component "textus-fact-lens (provisional, to be created)\nCuts out a fact model by context and interests" as cncf #F3EDF7
-component "Dynamic inference\nRDF-based and rule engine" as dyn #EEF5FA
+component "textus-fact-lens (to be created)\nCuts out a fact model by context and interests" as cncf #F3EDF7
+component "Dynamic inference\nRule engine" as dyn #EEF5FA
 component "Generative AI\nReceives question and terms" as ai #F8F2E7
 cncf <-right-> dyn : Readable premises and conclusions
 cncf <-down-> ai : MCP\nFact model

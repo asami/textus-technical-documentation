@@ -296,7 +296,8 @@
               "textus-cncf-inference-architecture-path-claim-1",
               "textus-cncf-inference-architecture-path-claim-2",
               "textus-cncf-inference-architecture-path-claim-3",
-              "textus-cncf-inference-architecture-path-claim-4"
+              "textus-cncf-inference-architecture-path-claim-4",
+              "textus-cncf-inference-architecture-path-claim-5"
             ],
             "structure": {
               "pattern": "dependency-map",
@@ -315,6 +316,10 @@
                 },
                 {
                   "id": "textus-cncf-inference-architecture-path-node-4",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-path-node-5",
                   "role": "dependent"
                 }
               ],
@@ -335,6 +340,12 @@
                   "id": "textus-cncf-inference-architecture-path-relation-3",
                   "relationType": "depends-on",
                   "from": "textus-cncf-inference-architecture-path-node-4",
+                  "to": "textus-cncf-inference-architecture-path-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-path-relation-4",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-path-node-5",
                   "to": "textus-cncf-inference-architecture-path-node-1"
                 }
               ]
@@ -1496,7 +1507,8 @@
               "textus-cncf-inference-architecture-integration-claim-3",
               "textus-cncf-inference-architecture-integration-claim-4",
               "textus-cncf-inference-architecture-integration-claim-5",
-              "textus-cncf-inference-architecture-integration-claim-6"
+              "textus-cncf-inference-architecture-integration-claim-6",
+              "textus-cncf-inference-architecture-integration-claim-7"
             ],
             "structure": {
               "pattern": "dependency-map",
@@ -1523,6 +1535,10 @@
                 },
                 {
                   "id": "textus-cncf-inference-architecture-integration-node-6",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-integration-node-7",
                   "role": "dependent"
                 }
               ],
@@ -1555,6 +1571,12 @@
                   "id": "textus-cncf-inference-architecture-integration-relation-5",
                   "relationType": "depends-on",
                   "from": "textus-cncf-inference-architecture-integration-node-6",
+                  "to": "textus-cncf-inference-architecture-integration-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-integration-relation-6",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-integration-node-7",
                   "to": "textus-cncf-inference-architecture-integration-node-1"
                 }
               ]

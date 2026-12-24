@@ -22,9 +22,13 @@ three figures.
   functions owned by CNCF.
 
 - `textus-semantic-integration-engine` (SIE) builds IdeaSpace, the whole formed
-  by connecting terms, Entities and Information as Ideas. This replaces the
-  earlier role in which SIE also derived and held facts.
-- `textus-fact-lens`, a provisional name for a component yet to be created,
+  by connecting terms, Entities and Information as Ideas. It specializes in
+  building and searching knowledge and does not use the rule engine. This
+  replaces the earlier role in which SIE also derived and held facts.
+- Rules extend the facts. The guide presents this as the central point:
+  IdeaSpace holds only what comes from canonical sources, and FactSpace grows
+  as rules derive new facts from existing ones.
+- `textus-fact-lens`, a component yet to be created (the name is decided),
   builds FactSpace internally by applying criteria common to everyone, and cuts
   out a fact model by the user's context and interests. The result is available
   through MCP. It publishes no update operations. Workbench does not publish MCP.
@@ -49,8 +53,8 @@ three figures.
   The current CNCF `Fact` can carry a Record, but expressions in the built-in
   evaluator cannot refer to its attributes.
 - The structure has three stages: IdeaSpace, FactSpace and the fact model. The
-  latter two are above IdeaSpace and not part of it. `textus-fact-lens` remains
-  a provisional name, and the name fact model is awaiting confirmation.
+  latter two are above IdeaSpace and not part of it. The name
+  fact model is awaiting confirmation.
 
 ## Choices made while drafting, awaiting review
 
@@ -60,13 +64,17 @@ three figures.
   form, outside approved Knowledge storage. A DataStore is added when several
   runtimes share it. Its version includes the reference time for validity
   periods, so questions about a past date use a separate version.
-- textus-fact-lens directs the inference that derives facts. It calls RDF-based
-  inference in SIE and rule evaluation in CNCF. Whether SIE or textus-fact-lens
-  derives facts is awaiting confirmation. SIE has no RDF inference operation yet.
+- RDF-based inference is not a separate operation. SIE search returns results
+  that take the meaning of types and relationships into account, distinguishes
+  recorded items from derived ones and returns the premises of the latter.
+  Common criteria are passed as search conditions, so nothing is derived from
+  Ideas that fail them. SIE search does not do this yet.
+- Dynamic inference calls only the rule engine, because content derived by
+  search is already in FactSpace.
 - One rule engine in CNCF is shared, with separate RuleSets for business
-  decisions in Operations and derivation in textus-fact-lens. It handles facts,
-  a stage above IdeaSpace, so SIE does not use it. SIE matches Ideas by
-  identifiers and the RDF graph engine. This division is awaiting confirmation.
+  decisions in Operations and derivation in textus-fact-lens. SIE matches Ideas
+  by identifiers and the RDF graph engine, with undecided cases referred to a
+  person.
 - Each RuleSet declares advance, dynamic or both. Dynamic inference uses only
   admitted RuleSets and declared conditions, and is not written back.
 - A derived fact is returned only when its subject and all premises are readable,
@@ -99,9 +107,10 @@ three figures.
   guide reads this as including expressions and default tables. Components
   manage it; the CNCF rule engine loads and executes it and records the version
   used. Where external expressions and tables are governed is open.
-- RDF-based inference runs before rule evaluation. textus-fact-lens repeats the sequence
-  only when a RuleSet declares that its conclusions add types or relationships,
-  and does not publish a FactSpace that reaches the limit.
+- Search runs before rule evaluation. Rule evaluation repeats only when a
+  RuleSet declares it, and a FactSpace that reaches the limit is not published.
+  Rule conclusions do not return to IdeaSpace; textus-fact-lens looks up
+  supertypes of a newly concluded type through SIE search.
 - textus-fact-lens asks a CNCF-defined interface whether the user can read a
   source object and limits facts accordingly. SIE does not handle permission.
 

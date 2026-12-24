@@ -8,8 +8,8 @@ skinparam componentStyle rectangle
 skinparam roundcorner 8
 skinparam dpi 150
 participant "Generative AI" as ai
-participant "textus-fact-lens (provisional, to be created)\n(authenticated and authorized by CNCF)" as op
-participant "Two engines\nRDF in SIE, rules in CNCF" as sie
+participant "textus-fact-lens (to be created)\n(authenticated and authorized by CNCF)" as op
+participant "Rule engine\n(CNCF)" as rule
 == Fact model retrieval ==
 ai -> op : Specify a term or identifier
 op -> op : Assemble the context
@@ -18,8 +18,8 @@ op --> ai : Value, state, class, grounds, version
 == Dynamic inference ==
 ai -> op : Specify targets, RuleSet and conditions
 op -> op : Check context and admitted rules
-op -> sie : Pass readable premises and conditions
-sie -> sie : Derive by RDF, then by rules
-sie --> op : Conclusions and grounds
+op -> rule : Pass readable premises and conditions
+rule -> rule : Evaluate rules
+rule --> op : Conclusions and grounds
 op --> ai : Conclusion, class, grounds, conditions, version
 @enduml
