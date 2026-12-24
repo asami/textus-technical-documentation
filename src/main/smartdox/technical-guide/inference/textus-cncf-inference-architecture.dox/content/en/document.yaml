@@ -3897,7 +3897,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p1",
                     "kind": "paragraph",
-                    "text": "An abstract rule model (rule model) defines purpose, scope, premises, the decision, result types and the handling of missing values independently of an engine. For inference, it also states the evaluation time, the conditions accepted and whether a conclusion may be disclosed alone. The expressions and tables that carry out the decision are combined with the rule model.",
+                    "text": "The standard rule model (rule model) is the object form of the rule descriptions written in CML. It holds purpose, scope, premises, the decision, result types and the handling of missing values, together with the expressions and default tables that carry out the decision, and does not depend on a particular engine. For inference, it also states the evaluation time, the conditions accepted and whether a conclusion may be disclosed alone.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -3920,7 +3920,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p2",
                     "kind": "paragraph",
-                    "text": "The component responsible for the business domain defines and manages the rule model in CML, and its version follows the component version. CNCF executes the RuleSet built from the rule model with its expressions and tables, and records the versions used. It does not hold the canonical rule model.",
+                    "text": "The component responsible for the business domain manages the rule model, and its version follows the component version. CNCF's rule engine loads the rule model as an executable RuleSet and records the version used for evaluation. It does not hold the canonical rule model.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -5847,11 +5847,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-1",
-        "text": "An abstract rule model (rule model) defines purpose, scope, premises, the decision, result types and the handling of missing values independently of an engine"
+        "text": "The standard rule model (rule model) is the object form of the rule descriptions written in CML"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-2",
-        "text": "The component responsible for the business domain defines and manages the rule model in CML, and its version follows the component version"
+        "text": "The component responsible for the business domain manages the rule model, and its version follows the component version"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-3",

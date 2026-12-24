@@ -3897,7 +3897,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p1",
                     "kind": "paragraph",
-                    "text": "抽象ルールモデル（ルールモデル）は、目的、適用範囲、前提、判断、結果の型、値がない場合の扱いを、エンジンに依存しない形で定義します。推論で使うために、評価の時期、受け付ける条件、結論だけを公開できるかも加えます。判断の中身となる式や表は、ルールモデルと組み合わせて使います。",
+                    "text": "標準ルールモデル（ルールモデル）は、CMLに書いたルールの記述をオブジェクトにしたものです。目的、適用範囲、前提、判断、結果の型、値がない場合の扱いに加え、判断の中身となる式と既定の表を含み、特定のエンジンに依存しません。推論で使うために、評価の時期、受け付ける条件、結論だけを公開できるかも加えます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -3920,7 +3920,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p2",
                     "kind": "paragraph",
-                    "text": "ルールモデルは、業務の領域を受け持つコンポーネントがCMLで定義して管理し、版はコンポーネントの版に合わせます。CNCFは、ルールモデルと式や表から作ったRuleSetを実行し、使った版を記録します。ルールモデルの正本は持ちません。",
+                    "text": "ルールモデルは、業務の領域を受け持つコンポーネントが管理し、版はコンポーネントの版に合わせます。CNCFのルールエンジンは、ルールモデルを読み込んで実行用のRuleSetにし、評価に使った版を記録します。ルールモデルの正本は持ちません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -5847,11 +5847,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-1",
-        "text": "抽象ルールモデル（ルールモデル）は、目的、適用範囲、前提、判断、結果の型、値がない場合の扱いを、エンジンに依存しない形で定義します"
+        "text": "標準ルールモデル（ルールモデル）は、CMLに書いたルールの記述をオブジェクトにしたものです"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-2",
-        "text": "ルールモデルは、業務の領域を受け持つコンポーネントがCMLで定義して管理し、版はコンポーネントの版に合わせます"
+        "text": "ルールモデルは、業務の領域を受け持つコンポーネントが管理し、版はコンポーネントの版に合わせます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-3",
