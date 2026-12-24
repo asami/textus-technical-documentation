@@ -287,7 +287,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "The architecture has three stages: Idea, the fact base (a provisional name) and the fact model. Idea is the common model that abstracts terms, Entities and Information. The fact base adds facts derived by inference to those statements. A fact model is built from the fact base for processing, to suit the context of an application. In the fact base and the fact model, each fact has a subject, a value or relationship, a class, its grounds and its version.",
+                    "text": "The architecture has three stages: Idea, the fact base (a provisional name) and the fact model. Idea is the common model that abstracts terms, Entities and Information. It represents what each of them refers to, regardless of whether its form is a term, an individual or a description. The name is used separately from its everyday sense of a thought or inspiration. The fact base adds facts derived by inference to those statements. A fact model is built from the fact base for processing, to suit the context of an application. In the fact base and the fact model, each fact has a subject, a value or relationship, a class, its grounds and its version.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
