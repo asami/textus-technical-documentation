@@ -156,16 +156,19 @@
                   "claims": [
                     "textus-cncf-inference-architecture-roles-claim-1",
                     "textus-cncf-inference-architecture-roles-claim-2",
-                    "textus-cncf-inference-architecture-roles-claim-3"
+                    "textus-cncf-inference-architecture-roles-claim-3",
+                    "textus-cncf-inference-architecture-roles-claim-4"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-roles-node-1",
                     "textus-cncf-inference-architecture-roles-node-2",
-                    "textus-cncf-inference-architecture-roles-node-3"
+                    "textus-cncf-inference-architecture-roles-node-3",
+                    "textus-cncf-inference-architecture-roles-node-4"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-roles-relation-1",
-                    "textus-cncf-inference-architecture-roles-relation-2"
+                    "textus-cncf-inference-architecture-roles-relation-2",
+                    "textus-cncf-inference-architecture-roles-relation-3"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-roles-flow"
@@ -264,9 +267,9 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-roles-p2",
+                    "id": "textus-cncf-inference-architecture-roles-knowledge",
                     "kind": "paragraph",
-                    "text": "The first two reproduce the same conclusion from the same premises and definitions. Generative AI handles interpretation of material that no rule covers. Reproducible inference first extends the well-founded part, and its result is passed to generative AI, which narrows what the AI has to fill in by guessing.",
+                    "text": "This division rests on the different roles of explicit and tacit knowledge. Explicit knowledge is expressed as text, models and rules. Terms, data, confirmed information, rules and the facts derived from them belong here and are prepared on the Textus side. Tacit knowledge here means what generative AI has acquired through training and that has not been extracted as text or rules. It is distinct from the tacit knowledge in the knowledge-side guide, which experts gain from experience. Working from the explicit knowledge it is given, generative AI uses this tacit knowledge to compute interpretations and hypotheses.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-roles"
@@ -278,8 +281,31 @@
                         "textus-cncf-inference-architecture-roles-node-3"
                       ],
                       "relations": [
+                        "textus-cncf-inference-architecture-roles-relation-3"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-roles-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-roles-p2",
+                    "kind": "paragraph",
+                    "text": "RDF-based inference and the rule engine reproduce the same conclusion from the same premises and definitions. Generative AI handles interpretation of material that no rule covers. Reproducible inference first extends the well-founded part, and its result is passed to generative AI, which narrows what the AI has to fill in by guessing.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-roles"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-roles-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-roles-node-4"
+                      ],
+                      "relations": [
                         "textus-cncf-inference-architecture-roles-relation-1",
-                        "textus-cncf-inference-architecture-roles-relation-2"
+                        "textus-cncf-inference-architecture-roles-relation-2",
+                        "textus-cncf-inference-architecture-roles-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-roles-flow"
@@ -4142,21 +4168,25 @@
                 "textus-cncf-inference-architecture-ai"
               ],
               "claims": [
-                "textus-cncf-inference-architecture-ai-claim-1"
+                "textus-cncf-inference-architecture-ai-claim-1",
+                "textus-cncf-inference-architecture-ai-claim-2"
               ],
               "nodes": [
-                "textus-cncf-inference-architecture-ai-node-1"
+                "textus-cncf-inference-architecture-ai-node-1",
+                "textus-cncf-inference-architecture-ai-node-2"
               ],
-              "relations": [],
+              "relations": [
+                "textus-cncf-inference-architecture-ai-relation-1"
+              ],
               "flows": [
                 "textus-cncf-inference-architecture-ai-flow"
               ]
             },
             "blocks": [
               {
-                "id": "textus-cncf-inference-architecture-ai-intro",
+                "id": "textus-cncf-inference-architecture-ai-division",
                 "kind": "paragraph",
-                "text": "Generative AI receives a prompt containing the question and terms that appear in the fact model. It retrieves values, relationships and grounds through MCP, and CNCF compares the claims in its answer with the facts.",
+                "text": "Textus prepares explicit knowledge as facts together with their grounds. Generative AI uses the tacit knowledge acquired through training to read source material, relate facts to one another and form hypotheses. Because computation from tacit knowledge cannot be traced step by step as a rule can, the AI is required to show the facts on which each conclusion is based.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-ai"
@@ -4167,7 +4197,31 @@
                   "nodes": [
                     "textus-cncf-inference-architecture-ai-node-1"
                   ],
-                  "relations": [],
+                  "relations": [
+                    "textus-cncf-inference-architecture-ai-relation-1"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-ai-flow"
+                  ]
+                }
+              },
+              {
+                "id": "textus-cncf-inference-architecture-ai-intro",
+                "kind": "paragraph",
+                "text": "Generative AI receives a prompt containing the question and terms that appear in the fact model. It retrieves values, relationships and grounds through MCP, and CNCF compares the claims in its answer with the facts.",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-ai"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-ai-claim-2"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-ai-node-2"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-ai-relation-1"
+                  ],
                   "flows": [
                     "textus-cncf-inference-architecture-ai-flow"
                   ]
@@ -5671,7 +5725,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-3",
-        "text": "The first two reproduce the same conclusion from the same premises and definitions"
+        "text": "This division rests on the different roles of explicit and tacit knowledge"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-roles-node-4",
+        "text": "RDF-based inference and the rule engine reproduce the same conclusion from the same premises and definitions"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-1",
@@ -6059,6 +6117,10 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-ai-node-1",
+        "text": "Textus prepares explicit knowledge as facts together with their grounds"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-ai-node-2",
         "text": "Generative AI receives a prompt containing the question and terms that appear in the fact model"
       },
       {

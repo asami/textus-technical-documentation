@@ -156,16 +156,19 @@
                   "claims": [
                     "textus-cncf-inference-architecture-roles-claim-1",
                     "textus-cncf-inference-architecture-roles-claim-2",
-                    "textus-cncf-inference-architecture-roles-claim-3"
+                    "textus-cncf-inference-architecture-roles-claim-3",
+                    "textus-cncf-inference-architecture-roles-claim-4"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-roles-node-1",
                     "textus-cncf-inference-architecture-roles-node-2",
-                    "textus-cncf-inference-architecture-roles-node-3"
+                    "textus-cncf-inference-architecture-roles-node-3",
+                    "textus-cncf-inference-architecture-roles-node-4"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-roles-relation-1",
-                    "textus-cncf-inference-architecture-roles-relation-2"
+                    "textus-cncf-inference-architecture-roles-relation-2",
+                    "textus-cncf-inference-architecture-roles-relation-3"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-roles-flow"
@@ -264,9 +267,9 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-roles-p2",
+                    "id": "textus-cncf-inference-architecture-roles-knowledge",
                     "kind": "paragraph",
-                    "text": "前の二つは、同じ前提と定義から同じ結論を再現できます。生成AIは、規則に書かれていない資料の解釈を受け持ちます。先に再現できる推論で確実な部分を広げ、その結果を生成AIに渡すことで、生成AIが推測で補う範囲を狭めます。",
+                    "text": "この分担は、形式知と暗黙知の役割の違いに基づきます。形式知は、文、モデル、規則として書き表した知識です。用語、データ、確認済みの情報、規則と、そこから導いたファクトがこれに当たり、Textusの側で用意します。暗黙知は、ここでは生成AIが学習で得た知識のうち、文や規則として取り出されていないものを指します。知識側のガイドでいう、熟練者が経験から得た暗黙知とは区別します。生成AIは、与えられた形式知を基に、この暗黙知を働かせて解釈や仮説を計算します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-roles"
@@ -278,8 +281,31 @@
                         "textus-cncf-inference-architecture-roles-node-3"
                       ],
                       "relations": [
+                        "textus-cncf-inference-architecture-roles-relation-3"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-roles-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-roles-p2",
+                    "kind": "paragraph",
+                    "text": "RDF系の推論とルールエンジンは、同じ前提と定義から同じ結論を再現できます。生成AIは、規則に書かれていない資料の解釈を受け持ちます。先に再現できる推論で確実な部分を広げ、その結果を生成AIに渡すことで、生成AIが推測で補う範囲を狭めます。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-roles"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-roles-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-roles-node-4"
+                      ],
+                      "relations": [
                         "textus-cncf-inference-architecture-roles-relation-1",
-                        "textus-cncf-inference-architecture-roles-relation-2"
+                        "textus-cncf-inference-architecture-roles-relation-2",
+                        "textus-cncf-inference-architecture-roles-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-roles-flow"
@@ -4142,21 +4168,25 @@
                 "textus-cncf-inference-architecture-ai"
               ],
               "claims": [
-                "textus-cncf-inference-architecture-ai-claim-1"
+                "textus-cncf-inference-architecture-ai-claim-1",
+                "textus-cncf-inference-architecture-ai-claim-2"
               ],
               "nodes": [
-                "textus-cncf-inference-architecture-ai-node-1"
+                "textus-cncf-inference-architecture-ai-node-1",
+                "textus-cncf-inference-architecture-ai-node-2"
               ],
-              "relations": [],
+              "relations": [
+                "textus-cncf-inference-architecture-ai-relation-1"
+              ],
               "flows": [
                 "textus-cncf-inference-architecture-ai-flow"
               ]
             },
             "blocks": [
               {
-                "id": "textus-cncf-inference-architecture-ai-intro",
+                "id": "textus-cncf-inference-architecture-ai-division",
                 "kind": "paragraph",
-                "text": "生成AIには、問いと、ファクトモデルに登場する用語でプロンプトを渡します。値、関係、根拠は生成AIがMCPで取得し、CNCFが回答の主張をファクトと照合します。",
+                "text": "Textusは、形式知であるファクトを根拠とともに用意します。生成AIは、学習で得た暗黙知を使い、資料の読み取り、ファクトどうしの関連付け、仮説の組み立てを行います。暗黙知による計算は過程を規則のようにたどれないため、生成AIの結論には、基にしたファクトを示させます。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-ai"
@@ -4167,7 +4197,31 @@
                   "nodes": [
                     "textus-cncf-inference-architecture-ai-node-1"
                   ],
-                  "relations": [],
+                  "relations": [
+                    "textus-cncf-inference-architecture-ai-relation-1"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-ai-flow"
+                  ]
+                }
+              },
+              {
+                "id": "textus-cncf-inference-architecture-ai-intro",
+                "kind": "paragraph",
+                "text": "生成AIには、問いと、ファクトモデルに登場する用語でプロンプトを渡します。値、関係、根拠は生成AIがMCPで取得し、CNCFが回答の主張をファクトと照合します。",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-ai"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-ai-claim-2"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-ai-node-2"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-ai-relation-1"
+                  ],
                   "flows": [
                     "textus-cncf-inference-architecture-ai-flow"
                   ]
@@ -5671,7 +5725,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-3",
-        "text": "前の二つは、同じ前提と定義から同じ結論を再現できます"
+        "text": "この分担は、形式知と暗黙知の役割の違いに基づきます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-roles-node-4",
+        "text": "RDF系の推論とルールエンジンは、同じ前提と定義から同じ結論を再現できます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-1",
@@ -6059,6 +6117,10 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-ai-node-1",
+        "text": "Textusは、形式知であるファクトを根拠とともに用意します"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-ai-node-2",
         "text": "生成AIには、問いと、ファクトモデルに登場する用語でプロンプトを渡します"
       },
       {

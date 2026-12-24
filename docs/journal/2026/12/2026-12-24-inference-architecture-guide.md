@@ -31,6 +31,10 @@ three figures.
 - The guide opens with the core flow: Ideas are the input, facts are built from
   them, and the facts are the basis of generative AI's reasoning. Idea covers
   terms, Entities and Information; a fact is an object or a triple.
+- Textus prepares explicit knowledge, and generative AI computes with tacit
+  knowledge. Tacit knowledge here means what the AI acquired through training
+  and has not been extracted as text or rules, as distinct from the expert
+  experience meant in the knowledge-side guide. That wording is a proposal.
 - A fact is the basic unit of meaning handled by the rule engine. Fact is an
   abstraction. Its basic form is an object, as in Drools, because CNCF is based
   on objects. An RDF triple is another form, written term/predicate/term. The

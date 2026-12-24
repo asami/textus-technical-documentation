@@ -147,7 +147,8 @@
             "claims": [
               "textus-cncf-inference-architecture-roles-claim-1",
               "textus-cncf-inference-architecture-roles-claim-2",
-              "textus-cncf-inference-architecture-roles-claim-3"
+              "textus-cncf-inference-architecture-roles-claim-3",
+              "textus-cncf-inference-architecture-roles-claim-4"
             ],
             "structure": {
               "pattern": "causal-chain",
@@ -162,6 +163,10 @@
                 },
                 {
                   "id": "textus-cncf-inference-architecture-roles-node-3",
+                  "role": "cause"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-roles-node-4",
                   "role": "effect"
                 }
               ],
@@ -170,13 +175,19 @@
                   "id": "textus-cncf-inference-architecture-roles-relation-1",
                   "relationType": "enables",
                   "from": "textus-cncf-inference-architecture-roles-node-1",
-                  "to": "textus-cncf-inference-architecture-roles-node-3"
+                  "to": "textus-cncf-inference-architecture-roles-node-4"
                 },
                 {
                   "id": "textus-cncf-inference-architecture-roles-relation-2",
                   "relationType": "enables",
                   "from": "textus-cncf-inference-architecture-roles-node-2",
-                  "to": "textus-cncf-inference-architecture-roles-node-3"
+                  "to": "textus-cncf-inference-architecture-roles-node-4"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-roles-relation-3",
+                  "relationType": "enables",
+                  "from": "textus-cncf-inference-architecture-roles-node-3",
+                  "to": "textus-cncf-inference-architecture-roles-node-4"
                 }
               ]
             },
@@ -1722,7 +1733,8 @@
         "id": "textus-cncf-inference-architecture-ai",
         "semanticRole": "explanation",
         "claims": [
-          "textus-cncf-inference-architecture-ai-claim-1"
+          "textus-cncf-inference-architecture-ai-claim-1",
+          "textus-cncf-inference-architecture-ai-claim-2"
         ],
         "structure": {
           "pattern": "sequence",
@@ -1730,9 +1742,20 @@
             {
               "id": "textus-cncf-inference-architecture-ai-node-1",
               "role": "step"
+            },
+            {
+              "id": "textus-cncf-inference-architecture-ai-node-2",
+              "role": "step"
             }
           ],
-          "relations": []
+          "relations": [
+            {
+              "id": "textus-cncf-inference-architecture-ai-relation-1",
+              "relationType": "next",
+              "from": "textus-cncf-inference-architecture-ai-node-1",
+              "to": "textus-cncf-inference-architecture-ai-node-2"
+            }
+          ]
         },
         "flow": {
           "id": "textus-cncf-inference-architecture-ai-flow",
