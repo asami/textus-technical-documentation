@@ -270,14 +270,17 @@
                   ],
                   "claims": [
                     "textus-cncf-inference-architecture-shared-claim-1",
-                    "textus-cncf-inference-architecture-shared-claim-2"
+                    "textus-cncf-inference-architecture-shared-claim-2",
+                    "textus-cncf-inference-architecture-shared-claim-3"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-shared-node-1",
-                    "textus-cncf-inference-architecture-shared-node-2"
+                    "textus-cncf-inference-architecture-shared-node-2",
+                    "textus-cncf-inference-architecture-shared-node-3"
                   ],
                   "relations": [
-                    "textus-cncf-inference-architecture-shared-relation-1"
+                    "textus-cncf-inference-architecture-shared-relation-1",
+                    "textus-cncf-inference-architecture-shared-relation-2"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-shared-flow"
@@ -285,9 +288,9 @@
                 },
                 "blocks": [
                   {
-                    "id": "textus-cncf-inference-architecture-shared-p1",
+                    "id": "textus-cncf-inference-architecture-shared-def",
                     "kind": "paragraph",
-                    "text": "The architecture has three stages: Idea, the fact base (a provisional name) and the fact model. Idea is the common model that abstracts terms, Entities and Information. It represents what each of them refers to, regardless of whether its form is a term, an individual or a description. The name is used separately from its everyday sense of a thought or inspiration. The fact base adds facts derived by inference to those statements. A fact model is built from the fact base for processing, to suit the context of an application. In the fact base and the fact model, each fact has a subject, a value or relationship, a class, its grounds and its version.",
+                    "text": "This guide calls the basic unit of meaning handled by the rule engine a “fact.” One example is the single statement “Book B was published in 1920.” In the term/fact structure used for business-rule vocabulary, a term corresponds to a subject or object and a fact to the predicate that connects them, so that word has a different scope from a fact in this guide. An RDF statement made of a subject, predicate and object is called a “triple,” and SIE converts between triples and facts.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -307,9 +310,9 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-shared-p2",
+                    "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "Because all three kinds of inference refer to the same subject by the same identifier, a type derived by RDF-based inference can serve as a rule premise, and a rule's conclusion can ground an AI explanation. A conclusion can be traced to its premises, and a corrected premise can be traced to the conclusions it affects.",
+                    "text": "The architecture has three stages: Idea, the fact base (a provisional name) and the fact model. Idea is the common model that abstracts terms, Entities and Information. It represents what each of them refers to, regardless of whether its form is a term, an individual or a description. The name is used separately from its everyday sense of a thought or inspiration. The fact base adds facts derived by inference to those statements. A fact model is a set of facts for processing, built from the fact base to suit the context of an application. This guide proposes that a fact consist of a subject, a predicate and a value, accompanied by its class, grounds and version. In a fact that states a relationship, the value refers to the other object.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -321,7 +324,30 @@
                         "textus-cncf-inference-architecture-shared-node-2"
                       ],
                       "relations": [
-                        "textus-cncf-inference-architecture-shared-relation-1"
+                        "textus-cncf-inference-architecture-shared-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-shared-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-shared-p2",
+                    "kind": "paragraph",
+                    "text": "Because all three kinds of inference refer to the same subject by the same identifier, a type derived by RDF-based inference can serve as a rule premise, and a rule's conclusion can ground an AI explanation. A conclusion can be traced to its premises, and a corrected premise can be traced to the conclusions it affects.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-shared"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-shared-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-shared-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-shared-relation-1",
+                        "textus-cncf-inference-architecture-shared-relation-2"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-shared-flow"
@@ -1084,7 +1110,7 @@
               {
                 "id": "textus-cncf-inference-architecture-classes-intro",
                 "kind": "paragraph",
-                "text": "Facts are divided by origin into three classes: data, derived and AI. Users, rules and generative AI use the class to decide whether a fact can serve as a premise or needs confirmation.",
+                "text": "Facts and the conclusions of generative AI are divided by origin into three classes: data, derived and AI. Users, rules and generative AI use the class to decide whether a statement can serve as a premise or needs confirmation.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-classes"
@@ -1135,7 +1161,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p1",
                     "kind": "paragraph",
-                    "text": "The class states how a fact was obtained. The following table shows the origin of each class and the difference in use.",
+                    "text": "The class states how a statement was obtained. The following table shows the origin of each class and the difference in use.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1159,7 +1185,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-t1",
                     "kind": "table",
-                    "caption": "Three classes of facts",
+                    "caption": "Three classes of statements",
                     "columns": [
                       {
                         "id": "col-1",
@@ -1250,7 +1276,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p3",
                     "kind": "paragraph",
-                    "text": "The fact base contains data and derived facts. AI opinions are stored separately in the AI class, together with the identifiers of the facts they consulted.",
+                    "text": "The fact base contains data and derived facts. Conclusions of generative AI are stored separately in the AI class, together with the identifiers of the facts they consulted. Because they are not used as rule premises, this guide proposes calling them “opinions” rather than facts.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -3559,16 +3585,19 @@
                   "claims": [
                     "textus-cncf-inference-architecture-translation-claim-1",
                     "textus-cncf-inference-architecture-translation-claim-2",
-                    "textus-cncf-inference-architecture-translation-claim-3"
+                    "textus-cncf-inference-architecture-translation-claim-3",
+                    "textus-cncf-inference-architecture-translation-claim-4"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-translation-node-1",
                     "textus-cncf-inference-architecture-translation-node-2",
-                    "textus-cncf-inference-architecture-translation-node-3"
+                    "textus-cncf-inference-architecture-translation-node-3",
+                    "textus-cncf-inference-architecture-translation-node-4"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-translation-relation-1",
-                    "textus-cncf-inference-architecture-translation-relation-2"
+                    "textus-cncf-inference-architecture-translation-relation-2",
+                    "textus-cncf-inference-architecture-translation-relation-3"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-translation-flow"
@@ -3591,7 +3620,8 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-translation-relation-1",
-                        "textus-cncf-inference-architecture-translation-relation-2"
+                        "textus-cncf-inference-architecture-translation-relation-2",
+                        "textus-cncf-inference-architecture-translation-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-translation-flow"
@@ -3635,7 +3665,7 @@
                         "cells": [
                           "Rule engine",
                           "Statements referenced by the RuleSet",
-                          "Statements become typed Facts with role-based identifiers such as order.total",
+                          "Statements become typed facts with role-based identifiers such as order.total; triples derived by RDF-based inference take the same form",
                           "Supertypes are passed as Facts because the engine does not handle inheritance"
                         ]
                       },
@@ -3668,9 +3698,9 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-translation-p2",
+                    "id": "textus-cncf-inference-architecture-translation-p1b",
                     "kind": "paragraph",
-                    "text": "The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values.",
+                    "text": "The current Fact in the CNCF rule engine has an identifier, a name, a value, a type name and its origin, but no item for the subject. When a single subject is evaluated, the caller can fix the subject and pass the predicate as the name together with the value. For rules that span several subjects, such as one about the year of death of Book B's author, this guide proposes adding a subject to Fact.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -3683,6 +3713,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-translation-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-translation-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-translation-p2",
+                    "kind": "paragraph",
+                    "text": "The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-translation"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-translation-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-translation-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-translation-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-translation-flow"
@@ -4740,7 +4792,7 @@
                         "cells": [
                           "Fact representation",
                           "KnowledgeNode, KnowledgeRelationship and KnowledgeFact",
-                          "Three classes, typed values, premises and definition versions"
+                          "Three classes, typed values, premises and definition versions; a subject in the rule engine's Fact (proposed)"
                         ]
                       },
                       {
@@ -5539,10 +5591,14 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-1",
-        "text": "The architecture has three stages: Idea, the fact base (a provisional name) and the fact model"
+        "text": "This guide calls the basic unit of meaning handled by the rule engine a “fact.” One example is the single statement “Book B was published in 1920.” In the term/fact structure used for business-rule vocabulary, a term corresponds to a subject or object and a fact to the predicate that connects them, so that word has a different scope from a fact in this guide"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-2",
+        "text": "The architecture has three stages: Idea, the fact base (a provisional name) and the fact model"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-shared-node-3",
         "text": "Because all three kinds of inference refer to the same subject by the same identifier, a type derived by RDF-based inference can serve as a rule premise, and a rule's conclusion can ground an AI explanation"
       },
       {
@@ -5615,15 +5671,15 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",
-        "text": "Facts are divided by origin into three classes: data, derived and AI"
+        "text": "Facts and the conclusions of generative AI are divided by origin into three classes: data, derived and AI"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-1",
-        "text": "The class states how a fact was obtained"
+        "text": "The class states how a statement was obtained"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-2",
-        "text": "Three classes of facts"
+        "text": "Three classes of statements"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-3",
@@ -5875,6 +5931,10 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-3",
+        "text": "The current Fact in the CNCF rule engine has an identifier, a name, a value, a type name and its origin, but no item for the subject"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-translation-node-4",
         "text": "The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values"
       },
       {

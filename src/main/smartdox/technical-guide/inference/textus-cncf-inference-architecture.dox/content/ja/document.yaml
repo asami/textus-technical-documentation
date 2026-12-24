@@ -270,14 +270,17 @@
                   ],
                   "claims": [
                     "textus-cncf-inference-architecture-shared-claim-1",
-                    "textus-cncf-inference-architecture-shared-claim-2"
+                    "textus-cncf-inference-architecture-shared-claim-2",
+                    "textus-cncf-inference-architecture-shared-claim-3"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-shared-node-1",
-                    "textus-cncf-inference-architecture-shared-node-2"
+                    "textus-cncf-inference-architecture-shared-node-2",
+                    "textus-cncf-inference-architecture-shared-node-3"
                   ],
                   "relations": [
-                    "textus-cncf-inference-architecture-shared-relation-1"
+                    "textus-cncf-inference-architecture-shared-relation-1",
+                    "textus-cncf-inference-architecture-shared-relation-2"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-shared-flow"
@@ -285,9 +288,9 @@
                 },
                 "blocks": [
                   {
-                    "id": "textus-cncf-inference-architecture-shared-p1",
+                    "id": "textus-cncf-inference-architecture-shared-def",
                     "kind": "paragraph",
-                    "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります。Ideaは、用語、Entity、Informationを抽象化した共通のモデルです。用語、個体、記述という形の違いを超えて、それが何を指すかを表します。思いつきや着想という一般の意味とは区別して使います。ファクトベースは、その記述に、推論で導いたファクトを加えたものです。ファクトモデルは、アプリケーションの文脈に合わせてファクトベースから作る、処理用のモデルです。ファクトベースとファクトモデルの各ファクトは、対象、値または関係、区分、根拠、版を持ちます。",
+                    "text": "本書では、ルールエンジンが扱う意味の基本単位を「ファクト」と呼びます。たとえば「書籍Bの刊行年は1920年である」という一件の記述です。ビジネスルールの語彙を表すterm/fact構造では、termが主語や目的語に、factがそれらを結ぶ述語に当たるため、本書のファクトとは指す範囲が異なります。RDFで主語、述語、目的語を組にした記述は「トリプル」と呼び、SIEがトリプルとファクトを相互に変換します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -307,9 +310,9 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-shared-p2",
+                    "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "三つの推論が同じ識別子で同じ対象を指すので、RDF系が導いた型を規則の前提に使い、規則の結論を生成AIの説明の根拠に使えます。結論から前提をたどることも、前提の訂正から影響する結論を探すこともできます。",
+                    "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります。Ideaは、用語、Entity、Informationを抽象化した共通のモデルです。用語、個体、記述という形の違いを超えて、それが何を指すかを表します。思いつきや着想という一般の意味とは区別して使います。ファクトベースは、その記述に、推論で導いたファクトを加えたものです。ファクトモデルは、アプリケーションの文脈に合わせてファクトベースから作る、処理用のファクトの集まりです。本書では、ファクトを主語、述語、値の組とし、区分、根拠、版を付ける形を提案します。関係を表すファクトでは、値が相手の対象を指します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -321,7 +324,30 @@
                         "textus-cncf-inference-architecture-shared-node-2"
                       ],
                       "relations": [
-                        "textus-cncf-inference-architecture-shared-relation-1"
+                        "textus-cncf-inference-architecture-shared-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-shared-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-shared-p2",
+                    "kind": "paragraph",
+                    "text": "三つの推論が同じ識別子で同じ対象を指すので、RDF系が導いた型を規則の前提に使い、規則の結論を生成AIの説明の根拠に使えます。結論から前提をたどることも、前提の訂正から影響する結論を探すこともできます。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-shared"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-shared-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-shared-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-shared-relation-1",
+                        "textus-cncf-inference-architecture-shared-relation-2"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-shared-flow"
@@ -1084,7 +1110,7 @@
               {
                 "id": "textus-cncf-inference-architecture-classes-intro",
                 "kind": "paragraph",
-                "text": "ファクトは、成り立ちによってデータ、導出、AIの三つに分けます。利用者、規則、生成AIは、この区分を見て、前提に使えるか、確認が必要かを判断します。",
+                "text": "ファクトと生成AIの結論は、成り立ちによってデータ、導出、AIの三つに区分します。利用者、規則、生成AIは、この区分を見て、前提に使えるか、確認が必要かを判断します。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-classes"
@@ -1135,7 +1161,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p1",
                     "kind": "paragraph",
-                    "text": "区分は、ファクトがどのように得られたかを表します。次の表は、三つの区分の成り立ちと、使い方の違いを示します。",
+                    "text": "区分は、記述がどのように得られたかを表します。次の表は、三つの区分の成り立ちと、使い方の違いを示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1159,7 +1185,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-t1",
                     "kind": "table",
-                    "caption": "ファクトの三つの区分",
+                    "caption": "記述の三つの区分",
                     "columns": [
                       {
                         "id": "col-1",
@@ -1250,7 +1276,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p3",
                     "kind": "paragraph",
-                    "text": "ファクトベースに入れるのは、データと導出です。生成AIの見解は、参照したファクトの識別子とともに、AIの区分で分けて保存します。",
+                    "text": "ファクトベースに入れるのは、データと導出です。生成AIの結論は、参照したファクトの識別子とともに、AIの区分で分けて保存します。規則の前提に使わないので、ファクトには含めず「見解」と呼び分けることを提案します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -3559,16 +3585,19 @@
                   "claims": [
                     "textus-cncf-inference-architecture-translation-claim-1",
                     "textus-cncf-inference-architecture-translation-claim-2",
-                    "textus-cncf-inference-architecture-translation-claim-3"
+                    "textus-cncf-inference-architecture-translation-claim-3",
+                    "textus-cncf-inference-architecture-translation-claim-4"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-translation-node-1",
                     "textus-cncf-inference-architecture-translation-node-2",
-                    "textus-cncf-inference-architecture-translation-node-3"
+                    "textus-cncf-inference-architecture-translation-node-3",
+                    "textus-cncf-inference-architecture-translation-node-4"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-translation-relation-1",
-                    "textus-cncf-inference-architecture-translation-relation-2"
+                    "textus-cncf-inference-architecture-translation-relation-2",
+                    "textus-cncf-inference-architecture-translation-relation-3"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-translation-flow"
@@ -3591,7 +3620,8 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-translation-relation-1",
-                        "textus-cncf-inference-architecture-translation-relation-2"
+                        "textus-cncf-inference-architecture-translation-relation-2",
+                        "textus-cncf-inference-architecture-translation-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-translation-flow"
@@ -3626,7 +3656,7 @@
                         "cells": [
                           "RDF系の推論",
                           "対象のグラフと型定義",
-                          "ノードを資源、属性を三つ組、関係を役割と位置を持つリンクにする",
+                          "ノードを資源、属性をトリプル、関係を役割と位置を持つリンクにする",
                           "上位の型は推論で導く"
                         ]
                       },
@@ -3635,7 +3665,7 @@
                         "cells": [
                           "ルールエンジン",
                           "RuleSetが参照する記述",
-                          "記述を型付きのFactにし、order.totalのような役割名の識別子を付ける",
+                          "記述を型付きのファクトにし、order.totalのような役割名の識別子を付ける。RDF系の推論が導いたトリプルも同じ形にする",
                           "継承を扱わないため、上位の型もFactとして渡す"
                         ]
                       },
@@ -3668,9 +3698,9 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-translation-p2",
+                    "id": "textus-cncf-inference-architecture-translation-p1b",
                     "kind": "paragraph",
-                    "text": "複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします。",
+                    "text": "現在のCNCFのルールエンジンのFactは、識別子、名前、値、型名、出どころを持ち、主語の項目がありません。一つの対象を評価するときは、呼び出し側が主語を決め、述語を名前として、値とともに渡せば足ります。「書籍Bの著者の没年」のように複数の対象にまたがる規則のために、Factに主語を加えることを提案します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -3683,6 +3713,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-translation-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-translation-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-translation-p2",
+                    "kind": "paragraph",
+                    "text": "複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-translation"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-translation-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-translation-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-translation-relation-3"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-translation-flow"
@@ -4740,7 +4792,7 @@
                         "cells": [
                           "ファクトの表現",
                           "KnowledgeNode、KnowledgeRelationship、KnowledgeFact",
-                          "三つの区分、型付きの値、前提、定義の版"
+                          "三つの区分、型付きの値、前提、定義の版、ルールエンジンのFactへの主語の追加（提案）"
                         ]
                       },
                       {
@@ -5539,10 +5591,14 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-1",
-        "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります"
+        "text": "本書では、ルールエンジンが扱う意味の基本単位を「ファクト」と呼びます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-2",
+        "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-shared-node-3",
         "text": "三つの推論が同じ識別子で同じ対象を指すので、RDF系が導いた型を規則の前提に使い、規則の結論を生成AIの説明の根拠に使えます"
       },
       {
@@ -5615,15 +5671,15 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",
-        "text": "ファクトは、成り立ちによってデータ、導出、AIの三つに分けます"
+        "text": "ファクトと生成AIの結論は、成り立ちによってデータ、導出、AIの三つに区分します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-1",
-        "text": "区分は、ファクトがどのように得られたかを表します"
+        "text": "区分は、記述がどのように得られたかを表します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-2",
-        "text": "ファクトの三つの区分"
+        "text": "記述の三つの区分"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-3",
@@ -5875,6 +5931,10 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-3",
+        "text": "現在のCNCFのルールエンジンのFactは、識別子、名前、値、型名、出どころを持ち、主語の項目がありません"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-translation-node-4",
         "text": "複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします"
       },
       {

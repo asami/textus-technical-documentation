@@ -179,7 +179,8 @@
             "semanticRole": "explanation",
             "claims": [
               "textus-cncf-inference-architecture-shared-claim-1",
-              "textus-cncf-inference-architecture-shared-claim-2"
+              "textus-cncf-inference-architecture-shared-claim-2",
+              "textus-cncf-inference-architecture-shared-claim-3"
             ],
             "structure": {
               "pattern": "causal-chain",
@@ -190,6 +191,10 @@
                 },
                 {
                   "id": "textus-cncf-inference-architecture-shared-node-2",
+                  "role": "cause"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-shared-node-3",
                   "role": "effect"
                 }
               ],
@@ -198,7 +203,13 @@
                   "id": "textus-cncf-inference-architecture-shared-relation-1",
                   "relationType": "enables",
                   "from": "textus-cncf-inference-architecture-shared-node-1",
-                  "to": "textus-cncf-inference-architecture-shared-node-2"
+                  "to": "textus-cncf-inference-architecture-shared-node-3"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-shared-relation-2",
+                  "relationType": "enables",
+                  "from": "textus-cncf-inference-architecture-shared-node-2",
+                  "to": "textus-cncf-inference-architecture-shared-node-3"
                 }
               ]
             },
@@ -1508,7 +1519,8 @@
             "claims": [
               "textus-cncf-inference-architecture-translation-claim-1",
               "textus-cncf-inference-architecture-translation-claim-2",
-              "textus-cncf-inference-architecture-translation-claim-3"
+              "textus-cncf-inference-architecture-translation-claim-3",
+              "textus-cncf-inference-architecture-translation-claim-4"
             ],
             "structure": {
               "pattern": "mapping",
@@ -1524,6 +1536,10 @@
                 {
                   "id": "textus-cncf-inference-architecture-translation-node-3",
                   "role": "target"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-translation-node-4",
+                  "role": "target"
                 }
               ],
               "relations": [
@@ -1538,6 +1554,12 @@
                   "relationType": "maps-to",
                   "from": "textus-cncf-inference-architecture-translation-node-1",
                   "to": "textus-cncf-inference-architecture-translation-node-3"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-translation-relation-3",
+                  "relationType": "maps-to",
+                  "from": "textus-cncf-inference-architecture-translation-node-1",
+                  "to": "textus-cncf-inference-architecture-translation-node-4"
                 }
               ]
             },
