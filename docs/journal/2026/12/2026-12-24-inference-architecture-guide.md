@@ -13,7 +13,8 @@ three figures.
 
 - Connect RDF-based inference, the rule engine and generative AI, and keep data,
   derived facts and AI output separate.
-- Place terms (BoK), Entities and Information under an abstract Knowledge. The
+- Place terms (BoK), Entities and Information under one abstract
+  model, named Idea (it was called Knowledge in earlier drafts). The
   knowledge-side guide defines that part and this guide refers to it.
 - Generate the fact model in advance, retrieve it through MCP, and also infer
   dynamically. Integrate the fact model with the security model.
@@ -27,8 +28,8 @@ three figures.
   processing from the application context, including authentication and
   authorization. It has no update operations. Workbench does not publish MCP.
   Sections 2.3 and 5.1 describe it.
-- The structure has three stages: Knowledge, the fact base and the fact model.
-  The latter two are above Knowledge and not part of it. The names fact base and
+- The structure has three stages: Idea, the fact base and the fact model.
+  The latter two are above Idea and not part of it. The names fact base and
   `textus-fact-lens` remain provisional.
 
 ## Choices made while drafting, awaiting review

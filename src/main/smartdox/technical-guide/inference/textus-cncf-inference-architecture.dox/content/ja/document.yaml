@@ -287,7 +287,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "この構成は、Knowledge、ファクトベース（仮称）、ファクトモデルの三段階からなります。Knowledgeは、用語、Entity、Informationを傘下に置く知識です。ファクトベースは、その記述に、推論で導いたファクトを加えたものです。ファクトモデルは、アプリケーションの文脈に合わせてファクトベースから作る、処理用のモデルです。ファクトベースとファクトモデルの各ファクトは、対象、値または関係、区分、根拠、版を持ちます。",
+                    "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります。Ideaは、用語、Entity、Informationを抽象化した共通のモデルです。ファクトベースは、その記述に、推論で導いたファクトを加えたものです。ファクトモデルは、アプリケーションの文脈に合わせてファクトベースから作る、処理用のモデルです。ファクトベースとファクトモデルの各ファクトは、対象、値または関係、区分、根拠、版を持ちます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、RDFグラフエンジンとルールエンジンを操作して意味を統合し、ファクトベースを作ります。これから新設する部品textus-fact-lens（仮称）は、利用者の権限を含むアプリケーションの文脈から、処理用のファクトモデルを作って提供します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。",
+                "text": "推論側は、知識側が定めるIdeaを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、RDFグラフエンジンとルールエンジンを操作して意味を統合し、ファクトベースを作ります。これから新設する部品textus-fact-lens（仮称）は、利用者の権限を含むアプリケーションの文脈から、処理用のファクトモデルを作って提供します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -376,7 +376,7 @@
             "sections": [
               {
                 "id": "textus-cncf-inference-architecture-path-section",
-                "heading": "Knowledgeから回答までの流れ",
+                "heading": "Ideaから回答までの流れ",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-path"
@@ -431,8 +431,8 @@
                     "id": "textus-cncf-inference-architecture-path-f1",
                     "kind": "figure",
                     "asset": "images/inference-overview-ja.png",
-                    "caption": "Knowledgeから生成AIの回答までの流れ",
-                    "alt": "事前の段では、KnowledgeスナップショットからRDF系の推論とルールエンジンがファクトベースを作る。問いの段では、textus-fact-lensが、CNCFで認証・認可された文脈から、参照できる範囲のファクトモデルを作る。生成AIはMCPでこれを受け取り、必要に応じて動的な推論を求める。",
+                    "caption": "Ideaから生成AIの回答までの流れ",
+                    "alt": "事前の段では、IdeaスナップショットからRDF系の推論とルールエンジンがファクトベースを作る。問いの段では、textus-fact-lensが、CNCFで認証・認可された文脈から、参照できる範囲のファクトモデルを作る。生成AIはMCPでこれを受け取り、必要に応じて動的な推論を求める。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -454,7 +454,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p2",
                     "kind": "paragraph",
-                    "text": "事前の段では、SIEがKnowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトベースとして保持します。問いの段では、textus-fact-lensが文脈に合わせてファクトモデルを作り、事前の結論で足りないときだけSIEに動的な推論を求めます。",
+                    "text": "事前の段では、SIEがIdeaスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトベースとして保持します。問いの段では、textus-fact-lensが文脈に合わせてファクトモデルを作り、事前の結論で足りないときだけSIEに動的な推論を求めます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -527,7 +527,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p1",
                     "kind": "paragraph",
-                    "text": "知識側のアーキテクチャは、ガイド「SimpleModeling & Textusによる知識形成とAI活用」が定めます。本書は、同ガイドのKnowledgeスナップショットを受け取るところから始めます。次の表は、二つの文書の分担と、受け渡すものを示します。",
+                    "text": "知識側のアーキテクチャは、ガイド「SimpleModeling & Textusによる知識形成とAI活用」が定めます。本書は、同ガイドのIdeaスナップショットを受け取るところから始めます。次の表は、二つの文書の分担と、受け渡すものを示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -570,7 +570,7 @@
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-1",
                         "cells": [
                           "対象",
-                          "Knowledgeと、その傘下の用語、Entity、Information",
+                          "Ideaと、その傘下の用語、Entity、Information",
                           "3種類の推論と、生成AIの入出力"
                         ]
                       },
@@ -578,15 +578,15 @@
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-2",
                         "cells": [
                           "グラフの扱い",
-                          "Knowledgeグラフへの正規化",
-                          "Knowledgeグラフから各エンジン向けへの翻訳と、結論の統合"
+                          "Ideaグラフへの正規化",
+                          "Ideaグラフから各エンジン向けへの翻訳と、結論の統合"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-3",
                         "cells": [
                           "渡すもの",
-                          "権限と必要な範囲で切り出した不変のKnowledgeスナップショット",
+                          "権限と必要な範囲で切り出した不変のIdeaスナップショット",
                           "残す価値のある結論と、人が確認した生成AIの見解"
                         ]
                       },
@@ -594,7 +594,7 @@
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-4",
                         "cells": [
                           "参照する節",
-                          "2章「Knowledgeグラフへ正規化する」、6章「推論へ渡す範囲と、結論を受け取る入口」",
+                          "2章「Ideaグラフへ正規化する」、6章「推論へ渡す範囲と、結論を受け取る入口」",
                           "第4章、第7章、第8章"
                         ]
                       }
@@ -620,7 +620,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p2",
                     "kind": "paragraph",
-                    "text": "ファクトベースとファクトモデルは、Knowledgeを基に作る上位の段階で、Knowledgeには含めません。どちらも作り直せる派生物なので、知識としての承認を必要としません。推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります。推論の結果が用語、Entity、Informationの正本を直接書き換えることはありません。",
+                    "text": "ファクトベースとファクトモデルは、Ideaを基に作る上位の段階で、Ideaには含めません。どちらも作り直せる派生物なので、知識としての承認を必要としません。推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります。推論の結果が用語、Entity、Informationの正本を直接書き換えることはありません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -811,7 +811,7 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
                         "cells": [
                           "CNCFからSIE",
-                          "SPI。JobがKnowledgeスナップショットを付けて生成を依頼する",
+                          "SPI。JobがIdeaスナップショットを付けて生成を依頼する",
                           "SPIの選択と接続の仕組み",
                           "ファクトベースの契約（生成と状態）",
                           "サービスの権限"
@@ -1539,7 +1539,7 @@
                         "id": "textus-cncf-inference-architecture-scope-t1-row-1",
                         "cells": [
                           "前提",
-                          "Knowledgeスナップショットにそろう",
+                          "Ideaスナップショットにそろう",
                           "問いで指定する条件が加わる"
                         ]
                       },
@@ -1640,7 +1640,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hold-p1",
                     "kind": "paragraph",
-                    "text": "生成したファクトベースは不変とし、作り直すたびに新しい版を付けます。版には、Knowledgeスナップショット、型定義、RuleSet、推論エンジンのそれぞれの版と生成時刻を結び付けます。",
+                    "text": "生成したファクトベースは不変とし、作り直すたびに新しい版を付けます。版には、Ideaスナップショット、型定義、RuleSet、推論エンジンのそれぞれの版と生成時刻を結び付けます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hold"
@@ -1759,7 +1759,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p2",
                     "kind": "paragraph",
-                    "text": "作り直しは導出を一つずつ消すのではなく、対象の単位を元のKnowledgeから評価し直します。別の前提でも成り立つ結論は再び得られ、以前の導出を根拠にした循環も生じません。完成した版だけを現行に切り替え、失敗したときは以前の版を「再生成待ち」と表示します。",
+                    "text": "作り直しは導出を一つずつ消すのではなく、対象の単位を元のIdeaから評価し直します。別の前提でも成り立つ結論は再び得られ、以前の導出を根拠にした循環も生じません。完成した版だけを現行に切り替え、失敗したときは以前の版を「再生成待ち」と表示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -2940,7 +2940,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-checkpoints-p2",
                     "kind": "paragraph",
-                    "text": "事前生成は、サービスの権限でKnowledgeを読みます。生成したファクトベースは複数の利用者で共有するため、生成時の権限で返すことはせず、取得のたびに利用者本人の現在の権限で判定します。",
+                    "text": "事前生成は、サービスの権限でIdeaを読みます。生成したファクトベースは複数の利用者で共有するため、生成時の権限で返すことはせず、取得のたびに利用者本人の現在の権限で判定します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-checkpoints"
@@ -3318,7 +3318,7 @@
               {
                 "id": "textus-cncf-inference-architecture-engines-intro",
                 "kind": "paragraph",
-                "text": "SIEは、同じKnowledgeグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトベースにまとめます。エンジンは結論の計算を受け持ち、起動、認可、保存の共通機構はCNCFが提供します。",
+                "text": "SIEは、同じIdeaグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトベースにまとめます。エンジンは結論の計算を受け持ち、起動、認可、保存の共通機構はCNCFが提供します。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-engines"
@@ -3403,7 +3403,7 @@
                     "kind": "figure",
                     "asset": "images/semantic-integration-ja.png",
                     "caption": "SIEが操作する二つのエンジン",
-                    "alt": "CNCFのJobやOperationがSIEに処理を依頼する。SIEは、Knowledgeグラフを翻訳してRDFグラフエンジンに渡し、次にCNCFのルールエンジンに渡す。二つの結論をSIEが統合し、ファクトベースに加える。",
+                    "alt": "CNCFのJobやOperationがSIEに処理を依頼する。SIEは、Ideaグラフを翻訳してRDFグラフエンジンに渡し、次にCNCFのルールエンジンに渡す。二つの結論をSIEが統合し、ファクトベースに加える。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-integration"
@@ -3515,7 +3515,7 @@
               },
               {
                 "id": "textus-cncf-inference-architecture-translation-section",
-                "heading": "Knowledgeグラフから翻訳する",
+                "heading": "Ideaグラフから翻訳する",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-translation"
@@ -3542,7 +3542,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-translation-p1",
                     "kind": "paragraph",
-                    "text": "Knowledgeグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。SIEは、これを各エンジンが扱える形に翻訳し、元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。",
+                    "text": "Ideaグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。SIEは、これを各エンジンが扱える形に翻訳し、元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -4447,7 +4447,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-example-t1-row-1",
                     "cells": [
-                      "Knowledgeの受け取り",
+                      "Ideaの受け取り",
                       "書籍Bの刊行年は1920年。根拠は目録",
                       "データ"
                     ]
@@ -4635,7 +4635,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-status-p1",
                     "kind": "paragraph",
-                    "text": "次の表は、2026年12月24日に確認した仕様とソースを基に、使える機構と必要な実装を対応付けたものです。",
+                    "text": "次の表は、2026年12月24日に確認した仕様とソースを基に、使える機構と必要な実装を対応付けたものです。Ideaの表現にはCNCFの既存のKnowledgeモデルを使うため、KnowledgeNodeなどの名前はそのまま示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-status"
@@ -4710,7 +4710,7 @@
                         "cells": [
                           "用語の確認",
                           "textus-bokの用語の検索と説明",
-                          "用語とKnowledgeグラフの型の対応付け"
+                          "用語とIdeaグラフの型の対応付け"
                         ]
                       },
                       {
@@ -4905,7 +4905,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-steps-p1",
                     "kind": "paragraph",
-                    "text": "最初の段階では、書籍の例を対象に、Knowledgeスナップショットからファクトベースを作り、区分、根拠、版を確かめます。次に、文脈からファクトモデルを作るOperationを加え、利用者と用途ごとに参照できるファクトと導出の公開範囲を検証します。",
+                    "text": "最初の段階では、書籍の例を対象に、Ideaスナップショットからファクトベースを作り、区分、根拠、版を確かめます。次に、文脈からファクトモデルを作るOperationを加え、利用者と用途ごとに参照できるファクトと導出の公開範囲を検証します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-steps"
@@ -4977,7 +4977,7 @@
               {
                 "id": "textus-cncf-inference-architecture-conclusion-p1",
                 "kind": "paragraph",
-                "text": "Textusの推論アーキテクチャは、Knowledgeからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です。データ、導出、AIの区分と、根拠、版を保つことで、再現できる結論と、人の確認が必要な見解を分けて扱えます。",
+                "text": "Textusの推論アーキテクチャは、Ideaからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です。データ、導出、AIの区分と、根拠、版を保つことで、再現できる結論と、人の確認が必要な見解を分けて扱えます。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-conclusion"
@@ -5283,7 +5283,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-path",
-        "text": "Knowledgeから回答までの流れ"
+        "text": "Ideaから回答までの流れ"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-boundary",
@@ -5383,7 +5383,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-translation",
-        "text": "Knowledgeグラフから翻訳する"
+        "text": "Ideaグラフから翻訳する"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-rule-engine",
@@ -5469,7 +5469,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-1",
-        "text": "この構成は、Knowledge、ファクトベース（仮称）、ファクトモデルの三段階からなります"
+        "text": "この構成は、Idea、ファクトベース（仮称）、ファクトモデルの三段階からなります"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-2",
@@ -5477,7 +5477,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-overview-node-1",
-        "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます"
+        "text": "推論側は、知識側が定めるIdeaを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-1",
@@ -5485,11 +5485,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-2",
-        "text": "Knowledgeから生成AIの回答までの流れ"
+        "text": "Ideaから生成AIの回答までの流れ"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-3",
-        "text": "事前の段では、SIEがKnowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトベースとして保持します"
+        "text": "事前の段では、SIEがIdeaスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトベースとして保持します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-4",
@@ -5505,7 +5505,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-3",
-        "text": "ファクトベースとファクトモデルは、Knowledgeを基に作る上位の段階で、Knowledgeには含めません"
+        "text": "ファクトベースとファクトモデルは、Ideaを基に作る上位の段階で、Ideaには含めません"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-1",
@@ -5609,7 +5609,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-2",
-        "text": "作り直しは導出を一つずつ消すのではなく、対象の単位を元のKnowledgeから評価し直します"
+        "text": "作り直しは導出を一つずつ消すのではなく、対象の単位を元のIdeaから評価し直します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-3",
@@ -5725,7 +5725,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-3",
-        "text": "事前生成は、サービスの権限でKnowledgeを読みます"
+        "text": "事前生成は、サービスの権限でIdeaを読みます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-4",
@@ -5765,7 +5765,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-engines-node-1",
-        "text": "SIEは、同じKnowledgeグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトベースにまとめます"
+        "text": "SIEは、同じIdeaグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトベースにまとめます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-integration-node-1",
@@ -5793,7 +5793,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-1",
-        "text": "Knowledgeグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています"
+        "text": "Ideaグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-2",
@@ -5909,7 +5909,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-steps-node-1",
-        "text": "最初の段階では、書籍の例を対象に、Knowledgeスナップショットからファクトベースを作り、区分、根拠、版を確かめます"
+        "text": "最初の段階では、書籍の例を対象に、Ideaスナップショットからファクトベースを作り、区分、根拠、版を確かめます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-steps-node-2",
@@ -5917,7 +5917,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-1",
-        "text": "Textusの推論アーキテクチャは、Knowledgeからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です"
+        "text": "Textusの推論アーキテクチャは、Ideaからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-2",

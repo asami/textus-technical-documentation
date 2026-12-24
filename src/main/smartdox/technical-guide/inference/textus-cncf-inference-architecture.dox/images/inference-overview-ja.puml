@@ -11,7 +11,7 @@ top to bottom direction
 skinparam nodesep 60
 skinparam ranksep 55
 package "事前の段（SIEが二つのエンジンを操作）" as adv {
-component "Knowledgeスナップショット" as snap #F8F2E7
+component "Ideaスナップショット" as snap #F8F2E7
 component "RDF系の推論" as rdf #EEF5FA
 component "ルールエンジン" as rule #EEF5FA
 snap -down-> rdf : データ
