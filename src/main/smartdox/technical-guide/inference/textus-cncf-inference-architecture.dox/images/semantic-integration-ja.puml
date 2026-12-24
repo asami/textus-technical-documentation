@@ -17,6 +17,6 @@ component "CNCFのルールエンジン\n業務の条件" as rule #EEF5FA
 component "ファクトベース\nデータと導出" as fm #F8F2E7
 job -down-> sie : 生成・動的な推論の依頼
 sie <-down-> rdf : 1. グラフと型定義\n導いた型・関係
-sie <-down-> rule : 2. 型付きのFact\n規則の結論
+sie <-down-> rule : 2. オブジェクトのファクト\n規則の結論
 sie -right-> fm : 3. 統合した結論
 @enduml

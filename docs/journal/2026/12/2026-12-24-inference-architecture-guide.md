@@ -28,11 +28,17 @@ three figures.
   processing from the application context, including authentication and
   authorization. It has no update operations. Workbench does not publish MCP.
   Sections 2.3 and 5.1 describe it.
-- A fact is the basic unit of meaning handled by the rule engine. An RDF
-  statement is called a triple, and SIE converts between the two. The fact in
-  the term/fact structure is a predicate and has a different scope. Still
-  proposals: a fact as subject, predicate and value; adding a subject to the
-  CNCF `Fact`; and calling AI conclusions opinions, not facts.
+- A fact is the basic unit of meaning handled by the rule engine. Fact is an
+  abstraction. Its basic form is an object, as in Drools, because CNCF is based
+  on objects. An RDF triple is another form, written term/predicate/term. The
+  connecting part is called a predicate, not a fact as in term/fact. This
+  replaces the earlier proposals of a subject, predicate and value and of a
+  subject in the CNCF `Fact`. Calling AI conclusions opinions, not facts, is
+  still a proposal.
+- The fact base keeps statements, and SIE assembles them into objects by
+  subject. Each item keeps its class and grounds, and conclusions return as
+  statements. The current CNCF `Fact` can carry a Record, but expressions in
+  the built-in evaluator cannot refer to its attributes.
 - The structure has three stages: Idea, the fact base and the fact model.
   The latter two are above Idea and not part of it. The names fact base and
   `textus-fact-lens` remain provisional.

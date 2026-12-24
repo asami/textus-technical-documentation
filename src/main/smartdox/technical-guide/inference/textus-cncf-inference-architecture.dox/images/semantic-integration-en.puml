@@ -17,6 +17,6 @@ component "CNCF rule engine\nBusiness conditions" as rule #EEF5FA
 component "Fact base\nData and derived" as fm #F8F2E7
 job -down-> sie : Request generation or inference
 sie <-down-> rdf : 1. Graph and types /\nderived types
-sie <-down-> rule : 2. Typed Facts /\nrule conclusions
+sie <-down-> rule : 2. Object facts /\nrule conclusions
 sie -right-> fm : 3. Integrated conclusions
 @enduml
