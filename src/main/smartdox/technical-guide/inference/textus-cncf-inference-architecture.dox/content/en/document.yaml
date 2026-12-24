@@ -34,7 +34,7 @@
           {
             "id": "textus-cncf-inference-architecture-summary-1",
             "kind": "paragraph",
-            "text": "This technical guide explains an architecture for knowledge-based inference on Textus/CNCF. A single fact model connects RDF-based inference, rule-engine inference and generative AI, and carries each fact's origin, grounds and permitted readers through to the AI's answer.",
+            "text": "This technical guide explains an architecture for knowledge-based inference on Textus/CNCF. It takes Ideas as input, builds facts from them and makes those facts the basis on which generative AI reasons. RDF-based inference and the rule engine extend the facts, and each fact's origin, grounds and permitted readers are carried through to the AI's answer.",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture"
@@ -85,21 +85,25 @@
                 "textus-cncf-inference-architecture-purpose"
               ],
               "claims": [
-                "textus-cncf-inference-architecture-purpose-claim-1"
+                "textus-cncf-inference-architecture-purpose-claim-1",
+                "textus-cncf-inference-architecture-purpose-claim-2"
               ],
               "nodes": [
-                "textus-cncf-inference-architecture-purpose-node-1"
+                "textus-cncf-inference-architecture-purpose-node-1",
+                "textus-cncf-inference-architecture-purpose-node-2"
               ],
-              "relations": [],
+              "relations": [
+                "textus-cncf-inference-architecture-purpose-relation-1"
+              ],
               "flows": [
                 "textus-cncf-inference-architecture-purpose-flow"
               ]
             },
             "blocks": [
               {
-                "id": "textus-cncf-inference-architecture-purpose-intro",
+                "id": "textus-cncf-inference-architecture-purpose-flow",
                 "kind": "paragraph",
-                "text": "Answering a business question combines what follows from vocabulary and classification, what business rules determine, and what must be interpreted from source material. Textus assigns a suitable kind of inference to each and connects them through a shared fact model.",
+                "text": "The core of this architecture is to take Ideas as input, build facts from them and make those facts the basis of generative AI's reasoning. Idea is an abstraction for handling terms, Entities and Information in the same form. A fact is the unit of meaning used in inference and takes one of two forms, an object or a triple. Separate kinds of knowledge, namely glossaries, business data and confirmed information, thus pass through Idea and become facts that inference can use.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-purpose"
@@ -110,7 +114,31 @@
                   "nodes": [
                     "textus-cncf-inference-architecture-purpose-node-1"
                   ],
-                  "relations": [],
+                  "relations": [
+                    "textus-cncf-inference-architecture-purpose-relation-1"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-purpose-flow"
+                  ]
+                }
+              },
+              {
+                "id": "textus-cncf-inference-architecture-purpose-intro",
+                "kind": "paragraph",
+                "text": "Answering a business question combines what follows from vocabulary and classification, what business rules determine, and what must be interpreted from source material. Textus assigns a suitable kind of inference to each: RDF-based inference and the rule engine extend the facts, and generative AI interprets and explains on that basis.",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-purpose"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-purpose-claim-2"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-purpose-node-2"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-purpose-relation-1"
+                  ],
                   "flows": [
                     "textus-cncf-inference-architecture-purpose-flow"
                   ]
@@ -5627,6 +5655,10 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-purpose-node-1",
+        "text": "The core of this architecture is to take Ideas as input, build facts from them and make those facts the basis of generative AI's reasoning"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-purpose-node-2",
         "text": "Answering a business question combines what follows from vocabulary and classification, what business rules determine, and what must be interpreted from source material"
       },
       {

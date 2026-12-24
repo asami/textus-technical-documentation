@@ -105,7 +105,8 @@
         "id": "textus-cncf-inference-architecture-purpose",
         "semanticRole": "explanation",
         "claims": [
-          "textus-cncf-inference-architecture-purpose-claim-1"
+          "textus-cncf-inference-architecture-purpose-claim-1",
+          "textus-cncf-inference-architecture-purpose-claim-2"
         ],
         "structure": {
           "pattern": "sequence",
@@ -113,9 +114,20 @@
             {
               "id": "textus-cncf-inference-architecture-purpose-node-1",
               "role": "step"
+            },
+            {
+              "id": "textus-cncf-inference-architecture-purpose-node-2",
+              "role": "step"
             }
           ],
-          "relations": []
+          "relations": [
+            {
+              "id": "textus-cncf-inference-architecture-purpose-relation-1",
+              "relationType": "next",
+              "from": "textus-cncf-inference-architecture-purpose-node-1",
+              "to": "textus-cncf-inference-architecture-purpose-node-2"
+            }
+          ]
         },
         "flow": {
           "id": "textus-cncf-inference-architecture-purpose-flow",

@@ -34,7 +34,7 @@
           {
             "id": "textus-cncf-inference-architecture-summary-1",
             "kind": "paragraph",
-            "text": "本書は、知識に基づく推論をTextus/CNCFで行うためのアーキテクチャを説明する技術ガイドです。RDF系の推論、ルールエンジンによる推論、生成AIによる推論を一つのファクトモデルで結び、ファクトの成り立ち、根拠、参照できる利用者を保ったまま、生成AIの回答まで届けます。",
+            "text": "本書は、知識に基づく推論をTextus/CNCFで行うためのアーキテクチャを説明する技術ガイドです。Idea群を入力にしてファクト群を作り、それを生成AIが考えるときの土台にします。ファクトはRDF系の推論とルールエンジンで広げ、成り立ち、根拠、参照できる利用者を保ったまま、生成AIの回答まで届けます。",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture"
@@ -85,21 +85,25 @@
                 "textus-cncf-inference-architecture-purpose"
               ],
               "claims": [
-                "textus-cncf-inference-architecture-purpose-claim-1"
+                "textus-cncf-inference-architecture-purpose-claim-1",
+                "textus-cncf-inference-architecture-purpose-claim-2"
               ],
               "nodes": [
-                "textus-cncf-inference-architecture-purpose-node-1"
+                "textus-cncf-inference-architecture-purpose-node-1",
+                "textus-cncf-inference-architecture-purpose-node-2"
               ],
-              "relations": [],
+              "relations": [
+                "textus-cncf-inference-architecture-purpose-relation-1"
+              ],
               "flows": [
                 "textus-cncf-inference-architecture-purpose-flow"
               ]
             },
             "blocks": [
               {
-                "id": "textus-cncf-inference-architecture-purpose-intro",
+                "id": "textus-cncf-inference-architecture-purpose-flow",
                 "kind": "paragraph",
-                "text": "業務の問いに答えるには、語彙や分類から導けること、業務の規則から決まること、資料を読んで解釈することを組み合わせます。Textusでは、それぞれに適した推論を割り当て、共通のファクトモデルで結びます。",
+                "text": "この構成の要は、Idea群を入力にしてファクト群を作り、生成AIの思考の土台にすることです。Ideaは、用語、Entity、Informationを同じ形で扱うための抽象です。ファクトは、推論で使う意味の単位で、オブジェクトとトリプルの二つの形があります。用語集、業務データ、確認済みの情報という別々の知識が、Ideaを経て、推論に使えるファクトにそろいます。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-purpose"
@@ -110,7 +114,31 @@
                   "nodes": [
                     "textus-cncf-inference-architecture-purpose-node-1"
                   ],
-                  "relations": [],
+                  "relations": [
+                    "textus-cncf-inference-architecture-purpose-relation-1"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-purpose-flow"
+                  ]
+                }
+              },
+              {
+                "id": "textus-cncf-inference-architecture-purpose-intro",
+                "kind": "paragraph",
+                "text": "業務の問いに答えるには、語彙や分類から導けること、業務の規則から決まること、資料を読んで解釈することを組み合わせます。Textusでは、それぞれに適した推論を割り当てます。RDF系の推論とルールエンジンがファクトを広げ、生成AIがそれを基に解釈と説明を行います。",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-purpose"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-purpose-claim-2"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-purpose-node-2"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-purpose-relation-1"
+                  ],
                   "flows": [
                     "textus-cncf-inference-architecture-purpose-flow"
                   ]
@@ -5627,6 +5655,10 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-purpose-node-1",
+        "text": "この構成の要は、Idea群を入力にしてファクト群を作り、生成AIの思考の土台にすることです"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-purpose-node-2",
         "text": "業務の問いに答えるには、語彙や分類から導けること、業務の規則から決まること、資料を読んで解釈することを組み合わせます"
       },
       {

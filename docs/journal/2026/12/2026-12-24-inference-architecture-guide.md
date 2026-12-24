@@ -28,6 +28,9 @@ three figures.
   processing from the application context, including authentication and
   authorization. It has no update operations. Workbench does not publish MCP.
   Sections 2.3 and 5.1 describe it.
+- The guide opens with the core flow: Ideas are the input, facts are built from
+  them, and the facts are the basis of generative AI's reasoning. Idea covers
+  terms, Entities and Information; a fact is an object or a triple.
 - A fact is the basic unit of meaning handled by the rule engine. Fact is an
   abstraction. Its basic form is an object, as in Drools, because CNCF is based
   on objects. An RDF triple is another form, written term/predicate/term. The
