@@ -684,7 +684,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE provides facts and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components.",
+                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE provides facts and textus-knowledge-workbench (Workbench) handles human confirmation. Upper-level applications are built on the common foundation provided by KnowledgeHub and use Workbench and SIE. The following figure shows where MCP, SPIs and Events connect the components.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -708,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-en.png",
                     "caption": "Connections among Workbench, SIE and CNCF",
-                    "alt": "Generative AI goes through CNCF's MCP to retrieve facts and infer in SIE and to register opinions in Workbench. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
+                    "alt": "Generative AI goes through CNCF's MCP to retrieve facts and infer in SIE and to register opinions in Workbench. Upper-level applications founded on KnowledgeHub edit and approve in Workbench and use facts from SIE through an SPI. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -800,6 +800,16 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-3",
                         "cells": [
+                          "Upper-level applications to Workbench",
+                          "Operations: Candidate creation, editing and human approval",
+                          "Candidate operations and display data",
+                          "Facts and grounds shown on the review screen",
+                          "Operation entry and approver permission"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
+                        "cells": [
                           "CNCF and its components to SIE",
                           "SPI: generation requests and retrieval of facts and grounds",
                           "SPI selection and binding",
@@ -808,7 +818,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
                         "cells": [
                           "SIE to CNCF",
                           "SPI: premises and conditions in; conclusions out",
@@ -818,7 +828,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
                         "cells": [
                           "Workbench to CNCF",
                           "Persistence: content approved by a person is stored as Information",
@@ -828,7 +838,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
                         "cells": [
                           "Canonical sources to SIE",
                           "Event: changed object and version; a Job requests generation through the SPI",
@@ -991,7 +1001,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p5",
                     "kind": "paragraph",
-                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This division is defined in the plan. The current Workbench passes registration after approval to an operation of another assembled component, so it must be migrated to this division.",
+                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This division is defined in the plan. KnowledgeHub is a foundation for upper-level applications, so Workbench has no route that calls KnowledgeHub. The current Workbench calls KnowledgeHub operations for registration after approval and for proposing and forming semantics, so it must be migrated to this division.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"

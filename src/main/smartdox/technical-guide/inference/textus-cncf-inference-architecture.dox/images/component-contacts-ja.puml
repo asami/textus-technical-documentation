@@ -16,7 +16,10 @@ component "Workbench\n人が確認・承認" as wb #EEF4ED
 component "SIE\nファクトモデル" as sie #EEF5FA
 component "CNCF\nEvent・Job・規則の評価" as cncf #F3EDF7
 component "正本\nInformation・用語など" as hub #F8F2E7
+component "上位アプリケーション\nKnowledgeHubが共通の基盤" as app #F8F2E7
 ai -down-> mcp : MCP
+app -down-> wb : 編集・承認
+app -down-> sie : SPI：取得
 mcp -down-> wb : 見解の登録
 mcp -down-> sie : 取得・動的な推論
 wb -down-> hub : 承認した内容を保存

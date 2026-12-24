@@ -47,6 +47,9 @@ three figures.
   guide follows the 2026-11-15 plan: Workbench owns the Candidate and Information
   lifecycle and CNCF owns persistence. Workbench at b3127fb still calls
   KnowledgeHub's `admitInformation`; how to migrate it is open.
+- The user defined KnowledgeHub as foundation functions for upper-level
+  applications. Workbench also calls its semantic formation Operations. Whether
+  KnowledgeHub calls Workbench or applications use both side by side is open.
 - SIE asks a CNCF-defined interface whether the user can read a source object.
 
 ## Sources and limits

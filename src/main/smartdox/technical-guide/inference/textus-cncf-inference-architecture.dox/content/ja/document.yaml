@@ -684,7 +684,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEがファクトを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けを示します。",
+                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEがファクトを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。上位アプリケーションは、KnowledgeHubが提供する共通の基盤機能の上に作り、WorkbenchとSIEを利用します。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けを示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -708,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-ja.png",
                     "caption": "Workbench、SIE、CNCFの接点",
-                    "alt": "生成AIはCNCFのMCPを通り、SIEでファクトの取得と動的な推論を、Workbenchで見解の登録を行う。人がWorkbenchで承認した内容は、Informationとして保存される。正本の変更はEventでCNCFに伝わり、CNCFがSPIでSIEに生成を依頼する。SIEは規則の評価をCNCFに求める。",
+                    "alt": "生成AIはCNCFのMCPを通り、SIEでファクトの取得と動的な推論を、Workbenchで見解の登録を行う。KnowledgeHubを基盤とする上位アプリケーションは、Workbenchで編集と承認を行い、SPIを通してSIEのファクトを使う。人がWorkbenchで承認した内容は、Informationとして保存される。正本の変更はEventでCNCFに伝わり、CNCFがSPIでSIEに生成を依頼する。SIEは規則の評価をCNCFに求める。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -800,6 +800,16 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-3",
                         "cells": [
+                          "上位アプリケーションからWorkbench",
+                          "Operation。Candidateの作成、編集、人の承認を渡す",
+                          "Candidateの操作と、画面向けの情報",
+                          "ファクトと根拠を、確認の画面に並べる形",
+                          "Operationの入口と、承認者の権限"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
+                        "cells": [
                           "CNCFとその上の部品からSIE",
                           "SPI。生成の依頼と、ファクトや根拠の取得",
                           "SPIの選択と接続の仕組み",
@@ -808,7 +818,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
                         "cells": [
                           "SIEからCNCF",
                           "SPI。前提と条件を渡し、結論を受け取る",
@@ -818,7 +828,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-5",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
                         "cells": [
                           "WorkbenchからCNCF",
                           "保存の機構。人が承認した内容をInformationとして保存する",
@@ -828,7 +838,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-contacts-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-contacts-t1-row-7",
                         "cells": [
                           "正本の部品からSIE",
                           "Event。変わった対象と版を伝え、JobがSPIで生成を依頼する",
@@ -991,7 +1001,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p5",
                     "kind": "paragraph",
-                    "text": "CandidateとInformationのライフサイクルはWorkbenchが受け持ち、CNCFが保存を受け持ちます。これは計画で定めた分担です。現行のWorkbenchは、承認後の登録を組み込んだ別の部品の操作に渡しているため、この分担に合わせた移行が必要です。",
+                    "text": "CandidateとInformationのライフサイクルはWorkbenchが受け持ち、CNCFが保存を受け持ちます。これは計画で定めた分担です。KnowledgeHubは上位アプリケーションの基盤機能なので、WorkbenchからKnowledgeHubを呼ぶ経路は設けません。現行のWorkbenchは、承認後の登録と、意味付けの提案や確定でKnowledgeHubの操作を呼ぶため、この分担に合わせた移行が必要です。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"

@@ -16,7 +16,10 @@ component "Workbench\nHuman review and approval" as wb #EEF4ED
 component "SIE\nFact model" as sie #EEF5FA
 component "CNCF\nEvents, Jobs, rule evaluation" as cncf #F3EDF7
 component "Canonical sources\nInformation, terms and others" as hub #F8F2E7
+component "Upper-level applications\non the KnowledgeHub foundation" as app #F8F2E7
 ai -down-> mcp : MCP
+app -down-> wb : Edit, approve
+app -down-> sie : SPI: retrieve
 mcp -down-> wb : Register opinions
 mcp -down-> sie : Retrieve and infer
 wb -down-> hub : Store approved content
