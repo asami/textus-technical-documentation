@@ -27,6 +27,9 @@ three figures.
   processing from the application context, including authentication and
   authorization. It has no update operations. Workbench does not publish MCP.
   Sections 2.3 and 5.1 describe it.
+- The structure has three stages: Knowledge, the fact base and the fact model.
+  The latter two are above Knowledge and not part of it. The names fact base and
+  `textus-fact-lens` remain provisional.
 
 ## Choices made while drafting, awaiting review
 

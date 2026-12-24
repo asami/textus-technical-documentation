@@ -287,7 +287,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "Inference results are held in two layers. The fact base is the whole body of facts recorded as knowledge and facts derived from them by inference. A fact model is built from the fact base for processing, to suit the context of an application. In both, each fact has a subject, a value or relationship, a class, its grounds and its version.",
+                    "text": "The architecture has three stages: Knowledge, the fact base (a provisional name) and the fact model. Knowledge covers terms, Entities and Information. The fact base adds facts derived by inference to those statements. A fact model is built from the fact base for processing, to suit the context of an application. In the fact base and the fact model, each fact has a subject, a value or relationship, a class, its grounds and its version.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -620,7 +620,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p2",
                     "kind": "paragraph",
-                    "text": "What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation. Inference results never rewrite the canonical terms, Entities or Information directly.",
+                    "text": "The fact base and the fact model are stages above Knowledge, built from it and not part of it. Both are derivatives that can be rebuilt, so they need no approval as knowledge. What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation. Inference results never rewrite the canonical terms, Entities or Information directly.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -5469,7 +5469,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-1",
-        "text": "Inference results are held in two layers"
+        "text": "The architecture has three stages: Knowledge, the fact base (a provisional name) and the fact model"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-2",
@@ -5505,7 +5505,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-3",
-        "text": "What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation"
+        "text": "The fact base and the fact model are stages above Knowledge, built from it and not part of it"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-1",

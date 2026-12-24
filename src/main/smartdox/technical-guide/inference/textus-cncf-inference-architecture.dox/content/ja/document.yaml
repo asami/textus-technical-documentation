@@ -287,7 +287,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "推論で得た内容は、二段に分けて持ちます。ファクトベースは、知識として記録されたファクトと、そこから推論で導いたファクトの全体です。ファクトモデルは、アプリケーションの文脈に合わせてファクトベースから作る、処理用のモデルです。どちらのファクトも、対象、値または関係、区分、根拠、版を持ちます。",
+                    "text": "この構成は、Knowledge、ファクトベース（仮称）、ファクトモデルの三段階からなります。Knowledgeは、用語、Entity、Informationを傘下に置く知識です。ファクトベースは、その記述に、推論で導いたファクトを加えたものです。ファクトモデルは、アプリケーションの文脈に合わせてファクトベースから作る、処理用のモデルです。ファクトベースとファクトモデルの各ファクトは、対象、値または関係、区分、根拠、版を持ちます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -620,7 +620,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p2",
                     "kind": "paragraph",
-                    "text": "推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります。推論の結果が用語、Entity、Informationの正本を直接書き換えることはありません。",
+                    "text": "ファクトベースとファクトモデルは、Knowledgeを基に作る上位の段階で、Knowledgeには含めません。どちらも作り直せる派生物なので、知識としての承認を必要としません。推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります。推論の結果が用語、Entity、Informationの正本を直接書き換えることはありません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -5469,7 +5469,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-1",
-        "text": "推論で得た内容は、二段に分けて持ちます"
+        "text": "この構成は、Knowledge、ファクトベース（仮称）、ファクトモデルの三段階からなります"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-2",
@@ -5505,7 +5505,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-3",
-        "text": "推論側から戻すものは、知識側でCandidateとして受け取り、確認を経てInformationになります"
+        "text": "ファクトベースとファクトモデルは、Knowledgeを基に作る上位の段階で、Knowledgeには含めません"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-1",
