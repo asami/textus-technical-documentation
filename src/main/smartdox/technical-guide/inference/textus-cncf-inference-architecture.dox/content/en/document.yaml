@@ -1001,7 +1001,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p5",
                     "kind": "paragraph",
-                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This structure is complete within Textus and does not depend on the systems that use it. KnowledgeHub is an example of such a system: it belongs to a separate framework, receives requests from upper-level applications and selects Textus components from outside. Calls to KnowledgeHub remaining in the current Workbench are scheduled for correction to match this structure.",
+                    "text": "Workbench owns the lifecycle of Candidates and Information, and CNCF owns their persistence. This structure is complete within Textus and does not depend on the systems that use it. External systems, such as upper-level applications, use Textus components through public Operations. The current Workbench implementation is scheduled for correction to match this structure.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -4662,29 +4662,22 @@
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-15",
                     "cells": [
-                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md, candidate-information-admission.md",
-                      "Proposal registration, human approval and registration after approval"
+                      "textus-knowledge-workbench: docs/spec/candidate-proposals.md, candidate-formation-and-review.md",
+                      "Proposal registration and human approval"
                     ]
                   },
                   {
                     "id": "textus-cncf-inference-architecture-sources-t1-row-16",
-                    "cells": [
-                      "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
-                      "How evidence is passed in Phase 7"
-                    ]
-                  },
-                  {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
                       "Apache KIE: Drools 10.1 / IBM: Operational Decision Manager 8.9, 8.11",
                       "Session, persistence, distribution and management functions in rule products"
                     ]
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-sources-t1-row-18",
+                    "id": "textus-cncf-inference-architecture-sources-t1-row-17",
                     "cells": [
-                      "KnowledgeHub: 05-RuleEngine, 06-Evidence, 07, 12 (DRAFT, 2026-12-23)",
-                      "Concepts for extracting Facts, evidence kinds, inference roles and knowledge access through MCP"
+                      "textus-ai-core: docs/spec/phase-7-phase-6-strategy-compatibility.md",
+                      "How evidence is passed in Phase 7"
                     ]
                   }
                 ],

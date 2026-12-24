@@ -43,22 +43,16 @@ three figures.
   Workbench, only `registerProposal` is proposed for publication. Editing,
   approval and admission stay with the human interface. The current Workbench
   specification publishes no Candidate Operation.
-- The user stated that no route from Workbench to KnowledgeHub should exist. The
-  guide follows the 2026-11-15 plan: Workbench owns the Candidate and Information
-  lifecycle and CNCF owns persistence. Workbench at b3127fb still calls
-  KnowledgeHub's `admitInformation` and semantic formation Operations. The user
-  plans to correct that implementation.
-- The user stated that KnowledgeHub is a framework separate from Textus and not a
-  Textus basic function. It absorbs the requests of upper-level applications and
-  selects Textus components. The guide closes the structure within Textus and
-  shows KnowledgeHub only as an example of an external system.
+- Following the 2026-11-15 plan, Workbench owns the Candidate and Information
+  lifecycle and CNCF owns persistence. The user plans to correct the current
+  Workbench implementation. The structure is closed within Textus; upper-level
+  applications are external systems that use public Operations.
 - SIE asks a CNCF-defined interface whether the user can read a source object.
 
 ## Sources and limits
 
 Specifications and source of goldenport-cncf were read at 30ebaf5 (PR 6 head,
 awaiting review), textus-bok at 4cbe674, textus-semantic-integration-engine at
-984d8a4, textus-knowledge-workbench at b3127fb and textus-ai-core at c149884. KnowledgeHub drafts 01-12 were read; its
-source was not. The design was not executed. JSON structure, Core references,
+984d8a4, textus-knowledge-workbench at b3127fb and textus-ai-core at c149884. The design was not executed. JSON structure, Core references,
 Core pattern roles, bilingual correspondence and local links were checked with a
 script. Cozy, HTML and PDF generation were not run.

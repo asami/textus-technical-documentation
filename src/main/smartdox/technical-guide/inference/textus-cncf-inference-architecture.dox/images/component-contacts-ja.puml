@@ -11,7 +11,7 @@ top to bottom direction
 skinparam nodesep 70
 skinparam ranksep 60
 component "生成AI" as ai #F8F2E7
-component "外部のシステム\n（例：KnowledgeHub）" as app #FFFFFF
+component "外部のシステム\n上位アプリケーションなど" as app #FFFFFF
 package "Textus" {
 component "CNCFの入口\n公開の許可と認可" as mcp #F3EDF7
 component "Workbench\n人が確認・承認" as wb #EEF4ED
