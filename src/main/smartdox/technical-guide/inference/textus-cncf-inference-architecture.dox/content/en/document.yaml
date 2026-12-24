@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact base in advance, building and providing fact models for each context, and checking the AI's answers. textus-semantic-integration-engine (SIE) performs semantic integration by operating the RDF graph engine and the rule engine, and builds the fact base. textus-fact-lens, a component yet to be created, builds and provides a fact model for processing from the application context, including the user's permission. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.",
+                "text": "The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact base in advance, building and providing fact models for each context, and checking the AI's answers. textus-semantic-integration-engine (SIE) performs semantic integration by operating the RDF graph engine and the rule engine, and builds the fact base. textus-fact-lens (a provisional name for a component yet to be created) builds and provides a fact model for processing from the application context, including the user's permission. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -943,7 +943,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t2-row-3",
                         "cells": [
-                          "textus-fact-lens (to be created)",
+                          "textus-fact-lens (provisional, to be created)",
                           "getFact, getFactNetwork, explainFact, inferFacts (provisional)",
                           "Not implemented",
                           "Create and publish"

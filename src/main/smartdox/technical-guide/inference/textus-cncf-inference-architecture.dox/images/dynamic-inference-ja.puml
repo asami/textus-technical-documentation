@@ -8,7 +8,7 @@ skinparam componentStyle rectangle
 skinparam roundcorner 8
 skinparam dpi 150
 participant "生成AI" as ai
-participant "textus-fact-lens（新設予定）\n（CNCFで認証・認可）" as op
+participant "textus-fact-lens（仮称、新設予定）\n（CNCFで認証・認可）" as op
 participant "SIE\nファクトベース・二つのエンジン" as sie
 == ファクトモデルの取得 ==
 ai -> op : 用語または識別子を指定

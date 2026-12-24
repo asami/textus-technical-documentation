@@ -20,7 +20,7 @@ rdf -down-> rule : データと\n導出した型
 component "ファクトベース（版付き）\nデータと導出、文脈に依らない" as fm #EEF4ED
 rule -down-> fm : 規則の結論を加える
 package "問いの段" as q {
-component "textus-fact-lens（新設予定）\n文脈からファクトモデルを作る" as cncf #F3EDF7
+component "textus-fact-lens（仮称、新設予定）\n文脈からファクトモデルを作る" as cncf #F3EDF7
 component "SIEの動的な推論\nRDF系・ルールエンジン" as dyn #EEF5FA
 component "生成AI\n問いと用語を受け取る" as ai #F8F2E7
 cncf <-right-> dyn : 参照できる前提と結論

@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、RDFグラフエンジンとルールエンジンを操作して意味を統合し、ファクトベースを作ります。これから新設する部品textus-fact-lensは、利用者の権限を含むアプリケーションの文脈から、処理用のファクトモデルを作って提供します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。",
+                "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトベースの事前生成、文脈に応じたファクトモデルの作成と提供、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、RDFグラフエンジンとルールエンジンを操作して意味を統合し、ファクトベースを作ります。これから新設する部品textus-fact-lens（仮称）は、利用者の権限を含むアプリケーションの文脈から、処理用のファクトモデルを作って提供します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -943,7 +943,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t2-row-3",
                         "cells": [
-                          "textus-fact-lens（新設予定）",
+                          "textus-fact-lens（仮称、新設予定）",
                           "getFact、getFactNetwork、explainFact、inferFacts（仮称）",
                           "未実装",
                           "新設して公開する"

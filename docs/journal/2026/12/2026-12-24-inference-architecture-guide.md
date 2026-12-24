@@ -23,7 +23,7 @@ three figures.
 - `textus-semantic-integration-engine` (SIE) performs semantic integration by
   operating the rule engine and the RDF graph engine. CNCF connects to it
   through an SPI. Chapter 7 describes this role.
-- `textus-fact-lens`, a component yet to be created, builds a fact model for
+- `textus-fact-lens`, a provisional name for a component yet to be created, builds a fact model for
   processing from the application context, including authentication and
   authorization. It has no update operations. Workbench does not publish MCP.
   Sections 2.3 and 5.1 describe it.
