@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact model in advance, retrieving from it and inferring dynamically through MCP, and checking the AI's answers. textus-semantic-integration-engine (SIE) operates and provides the fact model, while CNCF provides rule evaluation, Operation execution, authorization and MCP publication.",
+                "text": "The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact model in advance, retrieving from it and inferring dynamically through MCP, and checking the AI's answers. textus-semantic-integration-engine (SIE) performs semantic integration by operating the RDF graph engine and the rule engine, and builds and provides the fact model. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -454,7 +454,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p2",
                     "kind": "paragraph",
-                    "text": "In the advance stage, the system receives a Knowledge snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact model. In the question stage, generative AI retrieves facts through MCP and requests dynamic inference only when the advance conclusions are insufficient.",
+                    "text": "In the advance stage, SIE receives a Knowledge snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact model. In the question stage, generative AI retrieves facts through MCP and requests dynamic inference only when the advance conclusions are insufficient.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -476,7 +476,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p3",
                     "kind": "paragraph",
-                    "text": "Operations, Jobs and Workflows control this order. Inference engines do not call one another directly; the caller records which inference produced each conclusion and from which version of the definitions.",
+                    "text": "Processing starts from CNCF Operations and Jobs, and SIE controls the order in which the two engines are used. Inference engines do not call one another directly; SIE records which inference produced each conclusion and from which version of the definitions.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -579,7 +579,7 @@
                         "cells": [
                           "Graph handling",
                           "Normalization into the Knowledge graph",
-                          "Translation from the Knowledge graph for each engine"
+                          "Translation from the Knowledge graph for each engine and integration of conclusions"
                         ]
                       },
                       {
@@ -684,7 +684,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE provides facts and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.",
+                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE performs semantic integration and provides facts, and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -2125,7 +2125,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p4",
                     "kind": "paragraph",
-                    "text": "The Operation assembles the required facts before calling RDF-based inference and the rule engine in order. The engines do not search or load more data during evaluation. Call count, target count and evaluation time are bounded; if a limit is exceeded, the Operation returns the reason instead of a conclusion.",
+                    "text": "The SIE Operation assembles the required facts before calling RDF-based inference and the rule engine in order. The engines do not search or load more data during evaluation. Call count, target count and evaluation time are bounded; if a limit is exceeded, the Operation returns the reason instead of a conclusion.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2966,7 +2966,7 @@
           },
           {
             "id": "textus-cncf-inference-architecture-engines-section",
-            "heading": "Connecting RDF-Based Inference and the Rule Engine",
+            "heading": "Integrating Meaning with Two Engines",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture-engines"
@@ -2986,7 +2986,7 @@
               {
                 "id": "textus-cncf-inference-architecture-engines-intro",
                 "kind": "paragraph",
-                "text": "RDF-based inference and the rule engine receive input translated from the same Knowledge graph. The engines compute conclusions, and CNCF provides the functions needed for execution and storage.",
+                "text": "SIE passes the same Knowledge graph to the RDF graph engine and the rule engine and combines their conclusions in one fact model. The engines compute conclusions, and CNCF provides the shared mechanisms for starting processing, authorization and storage.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-engines"
@@ -3005,6 +3005,182 @@
               }
             ],
             "sections": [
+              {
+                "id": "textus-cncf-inference-architecture-integration-section",
+                "heading": "Operating Two Engines from SIE",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-integration"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-integration-claim-1",
+                    "textus-cncf-inference-architecture-integration-claim-2",
+                    "textus-cncf-inference-architecture-integration-claim-3",
+                    "textus-cncf-inference-architecture-integration-claim-4",
+                    "textus-cncf-inference-architecture-integration-claim-5",
+                    "textus-cncf-inference-architecture-integration-claim-6"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-integration-node-1",
+                    "textus-cncf-inference-architecture-integration-node-2",
+                    "textus-cncf-inference-architecture-integration-node-3",
+                    "textus-cncf-inference-architecture-integration-node-4",
+                    "textus-cncf-inference-architecture-integration-node-5",
+                    "textus-cncf-inference-architecture-integration-node-6"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-integration-relation-1",
+                    "textus-cncf-inference-architecture-integration-relation-2",
+                    "textus-cncf-inference-architecture-integration-relation-3",
+                    "textus-cncf-inference-architecture-integration-relation-4",
+                    "textus-cncf-inference-architecture-integration-relation-5"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-integration-flow"
+                  ]
+                },
+                "blocks": [
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p1",
+                    "kind": "paragraph",
+                    "text": "Inference from type hierarchies and relationship properties and judgment from business conditions suit different engines. SIE uses both and combines their conclusions under the same subject identifiers. The following figure shows the two engines as seen from SIE.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-1"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-1"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-1",
+                        "textus-cncf-inference-architecture-integration-relation-2",
+                        "textus-cncf-inference-architecture-integration-relation-3",
+                        "textus-cncf-inference-architecture-integration-relation-4",
+                        "textus-cncf-inference-architecture-integration-relation-5"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-f1",
+                    "kind": "figure",
+                    "asset": "images/semantic-integration-en.png",
+                    "caption": "The two engines operated by SIE",
+                    "alt": "CNCF Jobs and Operations request processing from SIE. SIE translates the Knowledge graph and passes it first to the RDF graph engine and then to CNCF's rule engine. SIE integrates both sets of conclusions and adds them to the fact model.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-2"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-2"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p2",
+                    "kind": "paragraph",
+                    "text": "SIE proceeds through translation, RDF-based inference, rule evaluation and integration. Deriving supertypes and relationships first lets rules use them as premises. When rule conclusions add further types or relationships, SIE repeats the sequence only if the RuleSet declares this, until no new conclusion appears or a limit is reached. If the limit is reached, that fact model is not published.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p3",
+                    "kind": "paragraph",
+                    "text": "Integration combines conclusions with the same subject, item, value and scope into one fact and keeps the grounds of each. When different values are derived for the same item, SIE records a conflict instead of choosing one.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-3"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p4",
+                    "kind": "paragraph",
+                    "text": "The rule engine is a CNCF function, and SIE calls it through the InferenceEngine SPI. When CNCF uses SIE, it goes through a different SPI, the fact-model contract. The rule engine evaluates only the Facts it receives and never calls SIE back, so the two calls do not form a cycle. The component dependency also runs one way, from SIE to CNCF.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-5"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-5"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p5",
+                    "kind": "paragraph",
+                    "text": "The connection to the RDF graph engine builds on RdfDbProvider in SIE. Current implementations are an in-memory graph and Apache Jena Fuseki connected over HTTP. They provide dataset replacement, concept search and explanation of a subject, but no RDF inference yet. An operation that runs inference and returns conclusions with their premises must be added.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-6"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-6"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-5"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  }
+                ],
+                "sections": []
+              },
               {
                 "id": "textus-cncf-inference-architecture-translation-section",
                 "heading": "Translating from the Knowledge Graph",
@@ -3034,7 +3210,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-translation-p1",
                     "kind": "paragraph",
-                    "text": "In the Knowledge graph, attributes, associations and generalization are normalized into nodes, relationships and attribute statements. The inference side translates them into forms each engine can handle and maps them to the original statement identifiers. The following table compares translation by destination.",
+                    "text": "In the Knowledge graph, attributes, associations and generalization are normalized into nodes, relationships and attribute statements. SIE translates them into forms each engine can handle and maps them to the original statement identifiers. The following table compares translation by destination.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -3126,7 +3302,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-translation-p2",
                     "kind": "paragraph",
-                    "text": "Export to RDF belongs to SIE, which is responsible for the RDF database. The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values.",
+                    "text": "The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -4186,11 +4362,19 @@
                         "cells": [
                           "Rule evaluation",
                           "RuleSet and the built-in evaluator",
-                          "Translation to Facts, loading of approved versions and judgment records"
+                          "Loading of approved versions and judgment records"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-4",
+                        "cells": [
+                          "Semantic integration",
+                          "RdfDbProvider in SIE and the InferenceEngine contract",
+                          "Translation to Facts and RDF, RDF inference, execution order and integration of conclusions in SIE"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-status-t1-row-5",
                         "cells": [
                           "Term checking",
                           "Term search and explanation in textus-bok",
@@ -4198,7 +4382,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-5",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-6",
                         "cells": [
                           "Retrieval and dynamic inference",
                           "MCP publication of Operations and limits such as call count",
@@ -4206,7 +4390,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
                         "cells": [
                           "Connection between CNCF and SIE",
                           "SPI mechanism and the InferenceEngine contract",
@@ -4214,7 +4398,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
                         "cells": [
                           "Confirming AI opinions",
                           "Proposal registration, review and approval in Workbench",
@@ -4222,7 +4406,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
                         "cells": [
                           "Permissions",
                           "Operation authorization and Entity authorization at UnitOfWork",
@@ -4230,7 +4414,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-10",
                         "cells": [
                           "Answer checking",
                           "JudgmentResult for generative AI judgments",
@@ -4311,7 +4495,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-phase7-p2",
                     "kind": "paragraph",
-                    "text": "In this design too, CNCF generates facts and evaluates rules. The difference is that generative AI requests retrieval and dynamic inference while working. The Phase 7 policy therefore needs a revision allowing new applications to use Operations for knowledge retrieval and dynamic inference that do not change business data.",
+                    "text": "In this design too, CNCF's rule engine evaluates rules and SIE generates facts. The difference is that generative AI requests retrieval and dynamic inference while working. The Phase 7 policy therefore needs a revision allowing new applications to use Operations for knowledge retrieval and dynamic inference that do not change business data.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-phase7"
@@ -4840,7 +5024,11 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-engines",
-        "text": "Connecting RDF-Based Inference and the Rule Engine"
+        "text": "Integrating Meaning with Two Engines"
+      },
+      {
+        "stepRef": "textus-cncf-inference-architecture-integration",
+        "text": "Operating Two Engines from SIE"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-translation",
@@ -4950,11 +5138,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-3",
-        "text": "In the advance stage, the system receives a Knowledge snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact model"
+        "text": "In the advance stage, SIE receives a Knowledge snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact model"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-4",
-        "text": "Operations, Jobs and Workflows control this order"
+        "text": "Processing starts from CNCF Operations and Jobs, and SIE controls the order in which the two engines are used"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-1",
@@ -5110,7 +5298,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-5",
-        "text": "The Operation assembles the required facts before calling RDF-based inference and the rule engine in order"
+        "text": "The SIE Operation assembles the required facts before calling RDF-based inference and the rule engine in order"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-question-scope-node-1",
@@ -5194,7 +5382,31 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-engines-node-1",
-        "text": "RDF-based inference and the rule engine receive input translated from the same Knowledge graph"
+        "text": "SIE passes the same Knowledge graph to the RDF graph engine and the rule engine and combines their conclusions in one fact model"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-1",
+        "text": "Inference from type hierarchies and relationship properties and judgment from business conditions suit different engines"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-2",
+        "text": "The two engines operated by SIE"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-3",
+        "text": "SIE proceeds through translation, RDF-based inference, rule evaluation and integration"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-4",
+        "text": "Integration combines conclusions with the same subject, item, value and scope into one fact and keeps the grounds of each"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-5",
+        "text": "The rule engine is a CNCF function, and SIE calls it through the InferenceEngine SPI"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-6",
+        "text": "The connection to the RDF graph engine builds on RdfDbProvider in SIE"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-1",
@@ -5206,7 +5418,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-3",
-        "text": "Export to RDF belongs to SIE, which is responsible for the RDF database"
+        "text": "The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-engine-node-1",
@@ -5306,7 +5518,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-phase7-node-2",
-        "text": "In this design too, CNCF generates facts and evaluates rules"
+        "text": "In this design too, CNCF's rule engine evaluates rules and SIE generates facts"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-phase7-node-3",

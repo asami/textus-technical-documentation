@@ -23,6 +23,8 @@ three figures.
 - `textus-semantic-integration-engine` (SIE) operates and provides the fact
   model. CNCF connects to it through an SPI. Section 2.3 organizes the
   connections among Workbench, SIE and CNCF around MCP.
+- SIE performs semantic integration by operating the rule engine and the RDF
+  graph engine. Chapter 7 describes this role.
 
 ## Choices made while drafting, awaiting review
 
@@ -47,6 +49,9 @@ three figures.
   lifecycle and CNCF owns persistence. The user plans to correct the current
   Workbench implementation. The structure is closed within Textus; upper-level
   applications are external systems that use public Operations.
+- SIE runs RDF-based inference before rule evaluation. It repeats the sequence
+  only when a RuleSet declares that its conclusions add types or relationships,
+  and does not publish a fact model that reaches the limit.
 - SIE asks a CNCF-defined interface whether the user can read a source object.
 
 ## Sources and limits

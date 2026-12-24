@@ -10,7 +10,7 @@ skinparam dpi 150
 top to bottom direction
 skinparam nodesep 60
 skinparam ranksep 55
-package "Advance stage" as adv {
+package "Advance stage: SIE operates both engines" as adv {
 component "Knowledge snapshot" as snap #F8F2E7
 component "RDF-based inference" as rdf #EEF5FA
 component "Rule engine" as rule #EEF5FA

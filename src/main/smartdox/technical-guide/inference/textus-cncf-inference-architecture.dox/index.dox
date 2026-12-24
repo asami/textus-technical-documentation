@@ -38,7 +38,7 @@ document=textus-cncf-inference-architecture
 
 # Overall Architecture｜全体の構成
 
-<span lang="ja">推論側は、知識側が定めるKnowledgeを入力とし、ファクトモデルの事前生成、MCPを通じた取得と動的な推論、生成AIの回答の検証を受け持ちます。ファクトモデルの操作と提供はtextus-semantic-integration-engine（SIE）が担い、CNCFは規則の評価、Operationの実行、認可、MCPの公開を担います。</span><span lang="en">The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact model in advance, retrieving from it and inferring dynamically through MCP, and checking the AI's answers. textus-semantic-integration-engine (SIE) operates and provides the fact model, while CNCF provides rule evaluation, Operation execution, authorization and MCP publication.</span>
+<span lang="ja">推論側は、知識側が定めるKnowledgeを入力とし、ファクトモデルの事前生成、MCPを通じた取得と動的な推論、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、RDFグラフエンジンとルールエンジンを操作して意味を統合し、ファクトモデルを作って提供します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。</span><span lang="en">The inference side takes Knowledge, as defined by the knowledge side, as its input. It is responsible for generating the fact model in advance, retrieving from it and inferring dynamically through MCP, and checking the AI's answers. textus-semantic-integration-engine (SIE) performs semantic integration by operating the RDF graph engine and the rule engine, and builds and provides the fact model. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.</span>
 
 ## From Knowledge to an Answer｜Knowledgeから回答までの流れ
 
@@ -48,9 +48,9 @@ document=textus-cncf-inference-architecture
 
 <span lang="ja">Knowledgeから生成AIの回答までの流れ</span><span lang="en">Flow from Knowledge to the generative AI answer</span>
 
-<span lang="ja">事前の段では、Knowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトモデルとして保持します。問いの段では、生成AIがMCPでファクトを取得し、事前の結論で足りないときだけ動的な推論を求めます。</span><span lang="en">In the advance stage, the system receives a Knowledge snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact model. In the question stage, generative AI retrieves facts through MCP and requests dynamic inference only when the advance conclusions are insufficient.</span>
+<span lang="ja">事前の段では、SIEがKnowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトモデルとして保持します。問いの段では、生成AIがMCPでファクトを取得し、事前の結論で足りないときだけ動的な推論を求めます。</span><span lang="en">In the advance stage, SIE receives a Knowledge snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact model. In the question stage, generative AI retrieves facts through MCP and requests dynamic inference only when the advance conclusions are insufficient.</span>
 
-<span lang="ja">この順序はOperation、Job、Workflowが制御します。推論エンジン同士は直接呼び合わず、どの推論がどの版の定義から結論を出したかを、呼び出し側が記録します。</span><span lang="en">Operations, Jobs and Workflows control this order. Inference engines do not call one another directly; the caller records which inference produced each conclusion and from which version of the definitions.</span>
+<span lang="ja">処理はCNCFのOperationやJobから始まり、二つのエンジンを使う順序はSIEが制御します。推論エンジン同士は直接呼び合わず、どの推論がどの版の定義から結論を出したかを、SIEが記録します。</span><span lang="en">Processing starts from CNCF Operations and Jobs, and SIE controls the order in which the two engines are used. Inference engines do not call one another directly; SIE records which inference produced each conclusion and from which version of the definitions.</span>
 
 ## Boundary with the Knowledge Side｜知識側のアーキテクチャとの境界
 
@@ -60,7 +60,7 @@ document=textus-cncf-inference-architecture
 | <span lang="ja">観点</span><span lang="en">Aspect</span> | <span lang="ja">知識側のガイド</span><span lang="en">Knowledge-side guide</span> | <span lang="ja">本書</span><span lang="en">This guide</span> |
 | --- | --- | --- |
 | <span lang="ja">対象</span><span lang="en">Subject</span> | <span lang="ja">Knowledgeと、その傘下の用語、Entity、Information</span><span lang="en">Knowledge and the terms, Entities and Information under it</span> | <span lang="ja">3種類の推論と、生成AIの入出力</span><span lang="en">Three kinds of inference and AI input and output</span> |
-| <span lang="ja">グラフの扱い</span><span lang="en">Graph handling</span> | <span lang="ja">Knowledgeグラフへの正規化</span><span lang="en">Normalization into the Knowledge graph</span> | <span lang="ja">Knowledgeグラフから各エンジン向けへの翻訳</span><span lang="en">Translation from the Knowledge graph for each engine</span> |
+| <span lang="ja">グラフの扱い</span><span lang="en">Graph handling</span> | <span lang="ja">Knowledgeグラフへの正規化</span><span lang="en">Normalization into the Knowledge graph</span> | <span lang="ja">Knowledgeグラフから各エンジン向けへの翻訳と、結論の統合</span><span lang="en">Translation from the Knowledge graph for each engine and integration of conclusions</span> |
 | <span lang="ja">渡すもの</span><span lang="en">What it passes on</span> | <span lang="ja">権限と必要な範囲で切り出した不変のKnowledgeスナップショット</span><span lang="en">An immutable Knowledge snapshot limited by permission and required scope</span> | <span lang="ja">残す価値のある結論と、人が確認した生成AIの見解</span><span lang="en">Conclusions worth keeping and AI opinions confirmed by a person</span> |
 | <span lang="ja">参照する節</span><span lang="en">Related sections</span> | <span lang="ja">2章「Knowledgeグラフへ正規化する」、6章「推論へ渡す範囲と、結論を受け取る入口」</span><span lang="en">Chapter 2 on normalization into the Knowledge graph; Chapter 6 on the scope passed to inference and the entry for conclusions</span> | <span lang="ja">第4章、第7章、第8章</span><span lang="en">Chapters 4, 7 and 8</span> |
 
@@ -68,7 +68,7 @@ document=textus-cncf-inference-architecture
 
 ## Connecting Workbench, SIE and CNCF｜Workbench、SIE、CNCFの接点
 
-<span lang="ja">生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEがファクトを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。</span><span lang="en">Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE provides facts and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.</span>
+<span lang="ja">生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEが意味統合を行ってファクトを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。</span><span lang="en">Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE performs semantic integration and provides facts, and textus-knowledge-workbench (Workbench) handles human confirmation. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.</span>
 
 <span lang="ja">[[images/component-contacts-ja.png]]</span><span lang="en">[[images/component-contacts-en.png]]</span>
 
@@ -204,7 +204,7 @@ document=textus-cncf-inference-architecture
 
 <span lang="ja">条件として渡せるのは、基準年のように、RuleSetが型と範囲を宣言した項目です。生成AIが資料から読み取った刊行年のように、対象についての事実を主張する値は受け付けません。これにより、AIの区分の値が条件を通じて前提に混ざることを防ぎます。</span><span lang="en">Conditions are limited to items whose type and range the RuleSet declares, such as a base year. A value that asserts a fact about the target, such as a publication year the AI read from source material, is not accepted. This keeps AI-class values from entering the premises as conditions.</span>
 
-<span lang="ja">Operationは、必要なファクトをそろえてからRDF系の推論とルールエンジンを順に呼びます。エンジンは評価中に検索や追加の読み込みを行いません。呼び出し回数、対象数、評価時間には上限を設け、超えたときは結論を出さずに理由を返します。</span><span lang="en">The Operation assembles the required facts before calling RDF-based inference and the rule engine in order. The engines do not search or load more data during evaluation. Call count, target count and evaluation time are bounded; if a limit is exceeded, the Operation returns the reason instead of a conclusion.</span>
+<span lang="ja">SIEのOperationは、必要なファクトをそろえてからRDF系の推論とルールエンジンを順に呼びます。エンジンは評価中に検索や追加の読み込みを行いません。呼び出し回数、対象数、評価時間には上限を設け、超えたときは結論を出さずに理由を返します。</span><span lang="en">The SIE Operation assembles the required facts before calling RDF-based inference and the rule engine in order. The engines do not search or load more data during evaluation. Call count, target count and evaluation time are bounded; if a limit is exceeded, the Operation returns the reason instead of a conclusion.</span>
 
 ## Keeping Dynamic Conclusions within the Question｜動的な結論を問いの範囲に保つ
 
@@ -281,13 +281,29 @@ document=textus-cncf-inference-architecture
 
 <span lang="ja">生成AIに「この情報は回答に出さない」と指示して秘匿を任せることはしません。参照できない情報を入力に含めなければ、指示の書き換えや回答の誤りがあっても、その内容は生成AIから漏れません。別の利用者の問いで得た作業領域も共有しません。</span><span lang="en">Confidentiality is not entrusted to an instruction telling the AI not to reveal something. If unreadable information is absent from the input, the AI cannot leak it even when instructions are overridden or an answer is wrong. Workspaces obtained for another user's question are not shared.</span>
 
-# Connecting RDF-Based Inference and the Rule Engine｜RDF系の推論とルールエンジンを接続する
+# Integrating Meaning with Two Engines｜二つのエンジンで意味を統合する
 
-<span lang="ja">RDF系の推論とルールエンジンは、同じKnowledgeグラフから翻訳した入力を受け取ります。エンジンは結論の計算を受け持ち、実行や保存に必要な機能はCNCFが受け持ちます。</span><span lang="en">RDF-based inference and the rule engine receive input translated from the same Knowledge graph. The engines compute conclusions, and CNCF provides the functions needed for execution and storage.</span>
+<span lang="ja">SIEは、同じKnowledgeグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトモデルにまとめます。エンジンは結論の計算を受け持ち、起動、認可、保存の共通機構はCNCFが提供します。</span><span lang="en">SIE passes the same Knowledge graph to the RDF graph engine and the rule engine and combines their conclusions in one fact model. The engines compute conclusions, and CNCF provides the shared mechanisms for starting processing, authorization and storage.</span>
+
+## Operating Two Engines from SIE｜SIEが二つのエンジンを操作する
+
+<span lang="ja">型の階層や関係の性質から導く推論と、業務の条件から導く判断は、得意なエンジンが異なります。SIEは両方を使い分け、結論を同じ対象の識別子でまとめます。次の図は、SIEから見た二つのエンジンの位置を示します。</span><span lang="en">Inference from type hierarchies and relationship properties and judgment from business conditions suit different engines. SIE uses both and combines their conclusions under the same subject identifiers. The following figure shows the two engines as seen from SIE.</span>
+
+<span lang="ja">[[images/semantic-integration-ja.png]]</span><span lang="en">[[images/semantic-integration-en.png]]</span>
+
+<span lang="ja">SIEが操作する二つのエンジン</span><span lang="en">The two engines operated by SIE</span>
+
+<span lang="ja">SIEは、翻訳、RDF系の推論、ルールの評価、統合の順に進めます。RDF系の推論で上位の型や関係を導いておくと、ルールはその結果を前提に使えます。ルールの結論がさらに型や関係を増やす場合は、RuleSetがその宣言を持つときだけ、新しい結論がなくなるか上限に達するまで繰り返します。上限に達したときは、そのファクトモデルを公開しません。</span><span lang="en">SIE proceeds through translation, RDF-based inference, rule evaluation and integration. Deriving supertypes and relationships first lets rules use them as premises. When rule conclusions add further types or relationships, SIE repeats the sequence only if the RuleSet declares this, until no new conclusion appears or a limit is reached. If the limit is reached, that fact model is not published.</span>
+
+<span lang="ja">統合では、対象、項目、値、適用範囲が同じ結論を一つのファクトにまとめ、それぞれの根拠を残します。同じ項目に食い違う値が導かれた場合は、一方を選ばず、食い違いとして記録します。</span><span lang="en">Integration combines conclusions with the same subject, item, value and scope into one fact and keeps the grounds of each. When different values are derived for the same item, SIE records a conflict instead of choosing one.</span>
+
+<span lang="ja">ルールエンジンはCNCFの機能で、SIEはInferenceEngineのSPIを通して呼び出します。CNCFがSIEを使うときは、別のSPIであるファクトモデルの契約を通します。ルールエンジンは渡されたFactだけを評価し、SIEを呼び返さないので、二つの呼び出しは循環しません。部品の依存も、SIEからCNCFへの一方向です。</span><span lang="en">The rule engine is a CNCF function, and SIE calls it through the InferenceEngine SPI. When CNCF uses SIE, it goes through a different SPI, the fact-model contract. The rule engine evaluates only the Facts it receives and never calls SIE back, so the two calls do not form a cycle. The component dependency also runs one way, from SIE to CNCF.</span>
+
+<span lang="ja">RDFグラフエンジンへの接続は、SIEのRdfDbProviderを土台にします。現在の実装は、メモリー上のグラフと、HTTPで接続するApache Jena Fusekiです。備えるのは、データセットの置き換え、概念の検索、対象の説明で、RDFの推論はまだありません。推論を実行し、結論と前提を返す操作を加える必要があります。</span><span lang="en">The connection to the RDF graph engine builds on RdfDbProvider in SIE. Current implementations are an in-memory graph and Apache Jena Fuseki connected over HTTP. They provide dataset replacement, concept search and explanation of a subject, but no RDF inference yet. An operation that runs inference and returns conclusions with their premises must be added.</span>
 
 ## Translating from the Knowledge Graph｜Knowledgeグラフから翻訳する
 
-<span lang="ja">Knowledgeグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。推論側は、これを各エンジンが扱える形に翻訳し、元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。</span><span lang="en">In the Knowledge graph, attributes, associations and generalization are normalized into nodes, relationships and attribute statements. The inference side translates them into forms each engine can handle and maps them to the original statement identifiers. The following table compares translation by destination.</span>
+<span lang="ja">Knowledgeグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。SIEは、これを各エンジンが扱える形に翻訳し、元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。</span><span lang="en">In the Knowledge graph, attributes, associations and generalization are normalized into nodes, relationships and attribute statements. SIE translates them into forms each engine can handle and maps them to the original statement identifiers. The following table compares translation by destination.</span>
 
 #+CAPTION: <span lang="ja">渡し先ごとの翻訳</span><span lang="en">Translation by destination</span>
 | <span lang="ja">渡し先</span><span lang="en">Destination</span> | <span lang="ja">渡す範囲</span><span lang="en">Scope passed</span> | <span lang="ja">翻訳の仕方</span><span lang="en">Translation</span> | <span lang="ja">補う意味</span><span lang="en">Meaning supplied</span> |
@@ -296,7 +312,7 @@ document=textus-cncf-inference-architecture
 | <span lang="ja">ルールエンジン</span><span lang="en">Rule engine</span> | <span lang="ja">RuleSetが参照する記述</span><span lang="en">Statements referenced by the RuleSet</span> | <span lang="ja">記述を型付きのFactにし、order.totalのような役割名の識別子を付ける</span><span lang="en">Statements become typed Facts with role-based identifiers such as order.total</span> | <span lang="ja">継承を扱わないため、上位の型もFactとして渡す</span><span lang="en">Supertypes are passed as Facts because the engine does not handle inheritance</span> |
 | <span lang="ja">生成AI</span><span lang="en">Generative AI</span> | <span lang="ja">プロンプトの用語とMCPの応答</span><span lang="en">Prompt terms and MCP responses</span> | <span lang="ja">名前、値、関係を、識別子と区分を添えた短い記述にする</span><span lang="en">Names, values and relationships become short statements with identifiers and classes</span> | <span lang="ja">用語の定義はMCPで返す</span><span lang="en">Term definitions are returned through MCP</span> |
 
-<span lang="ja">RDFへの書き出しは、RDFデータベースを受け持つSIE側に置きます。複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします。</span><span lang="en">Export to RDF belongs to SIE, which is responsible for the RDF database. The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values.</span>
+<span lang="ja">複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします。</span><span lang="en">The current evaluator has no expressions for aggregating multivalued associations in rules, so the initial scope covers single values.</span>
 
 ## Limiting the Rule Engine to Judgment｜ルールエンジンを判断に絞る
 
@@ -397,7 +413,8 @@ document=textus-cncf-inference-architecture
 | --- | --- | --- |
 | <span lang="ja">ファクトの表現</span><span lang="en">Fact representation</span> | <span lang="ja">KnowledgeNode、KnowledgeRelationship、KnowledgeFact</span><span lang="en">KnowledgeNode, KnowledgeRelationship and KnowledgeFact</span> | <span lang="ja">三つの区分、型付きの値、前提、定義の版</span><span lang="en">Three classes, typed values, premises and definition versions</span> |
 | <span lang="ja">保持と再生成</span><span lang="en">Retention and regeneration</span> | <span lang="ja">KnowledgeWorkingSet、Event、Job、SIEのデータセットの置き換え</span><span lang="en">KnowledgeWorkingSet, Events, Jobs and SIE dataset replacement</span> | <span lang="ja">SIEでの版ごとの保持、影響する単位の特定、完成した版だけへの切替え</span><span lang="en">Retention by version in SIE, identification of affected units and switching only to a completed version</span> |
-| <span lang="ja">規則の評価</span><span lang="en">Rule evaluation</span> | <span lang="ja">RuleSetと標準の評価器</span><span lang="en">RuleSet and the built-in evaluator</span> | <span lang="ja">Factへの翻訳、承認した版の読み込み、判断の記録</span><span lang="en">Translation to Facts, loading of approved versions and judgment records</span> |
+| <span lang="ja">規則の評価</span><span lang="en">Rule evaluation</span> | <span lang="ja">RuleSetと標準の評価器</span><span lang="en">RuleSet and the built-in evaluator</span> | <span lang="ja">承認した版の読み込み、判断の記録</span><span lang="en">Loading of approved versions and judgment records</span> |
+| <span lang="ja">意味統合</span><span lang="en">Semantic integration</span> | <span lang="ja">SIEのRdfDbProviderとInferenceEngineの契約</span><span lang="en">RdfDbProvider in SIE and the InferenceEngine contract</span> | <span lang="ja">SIEでのFactとRDFへの翻訳、RDFの推論、実行の順序、結論の統合</span><span lang="en">Translation to Facts and RDF, RDF inference, execution order and integration of conclusions in SIE</span> |
 | <span lang="ja">用語の確認</span><span lang="en">Term checking</span> | <span lang="ja">textus-bokの用語の検索と説明</span><span lang="en">Term search and explanation in textus-bok</span> | <span lang="ja">用語とKnowledgeグラフの型の対応付け</span><span lang="en">Mapping between terms and Knowledge graph types</span> |
 | <span lang="ja">取得と動的な推論</span><span lang="en">Retrieval and dynamic inference</span> | <span lang="ja">OperationのMCP公開と、呼び出し回数などの上限</span><span lang="en">MCP publication of Operations and limits such as call count</span> | <span lang="ja">SIEに加える、ファクトの取得、根拠の説明、動的な推論のOperation</span><span lang="en">SIE Operations for fact retrieval, explanation and dynamic inference</span> |
 | <span lang="ja">CNCFとSIEの接続</span><span lang="en">Connection between CNCF and SIE</span> | <span lang="ja">SPIの仕組み、InferenceEngineの契約</span><span lang="en">SPI mechanism and the InferenceEngine contract</span> | <span lang="ja">ファクトモデルのSPI、RuleSetの版を指定した評価、参照の可否を答える口</span><span lang="en">Fact-model SPI, evaluation by RuleSet version and a readability interface</span> |
@@ -409,7 +426,7 @@ document=textus-cncf-inference-architecture
 
 <span lang="ja">Textus AIのPhase 7の仕様は、新しいアプリケーションでは、CNCFがOperationやMCPの情報を生成AIの呼び出し前に集め、普通の入力として渡すと定めています。生成AIの実行側には、CNCFのOperationやMCPを選ぶ要求を渡しません。</span><span lang="en">The Textus AI Phase 7 specification states that in new applications CNCF collects Operation and MCP evidence before calling generative AI and passes it as ordinary input. The AI runner receives no request to select CNCF Operations or MCP tools.</span>
 
-<span lang="ja">本書の設計でも、ファクトの生成と規則の評価はCNCFが行います。変わるのは、生成AIが途中でファクトの取得と動的な推論を求める点です。このため、Phase 7の方針に、業務データを変更しない知識の取得と動的な推論のOperationを、新しいアプリケーションでも使えるとする見直しが必要です。</span><span lang="en">In this design too, CNCF generates facts and evaluates rules. The difference is that generative AI requests retrieval and dynamic inference while working. The Phase 7 policy therefore needs a revision allowing new applications to use Operations for knowledge retrieval and dynamic inference that do not change business data.</span>
+<span lang="ja">本書の設計でも、規則はCNCFのルールエンジンで評価し、ファクトはSIEが生成します。変わるのは、生成AIが途中でファクトの取得と動的な推論を求める点です。このため、Phase 7の方針に、業務データを変更しない知識の取得と動的な推論のOperationを、新しいアプリケーションでも使えるとする見直しが必要です。</span><span lang="en">In this design too, CNCF's rule engine evaluates rules and SIE generates facts. The difference is that generative AI requests retrieval and dynamic inference while working. The Phase 7 policy therefore needs a revision allowing new applications to use Operations for knowledge retrieval and dynamic inference that do not change business data.</span>
 
 <span lang="ja">見直しの条件には、公開するOperationとRuleSetの許可、利用者本人の権限、呼び出しの上限、取得したファクトの記録を含めます。見直しまでは、CNCFが同じOperationを先に呼び、結果を入力として渡す構成で、ファクトモデルと権限の部分を先に実装できます。</span><span lang="en">Conditions for the revision include admission of Operations and RuleSets, use of the user's own permission, call limits and records of retrieved facts. Until then, CNCF can call the same Operations first and pass their results as input, allowing the fact model and permission functions to be implemented ahead of the revision.</span>
 

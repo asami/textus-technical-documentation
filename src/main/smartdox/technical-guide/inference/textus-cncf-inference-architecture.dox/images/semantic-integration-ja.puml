@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Hiragino Sans
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 150
+top to bottom direction
+skinparam nodesep 70
+skinparam ranksep 60
+component "CNCFのOperation・Job" as job #F3EDF7
+component "SIE\n翻訳・順序の制御・統合" as sie #EEF4ED
+component "RDFグラフエンジン\n型の階層・関係の性質" as rdf #EEF5FA
+component "CNCFのルールエンジン\n業務の条件" as rule #EEF5FA
+component "ファクトモデル\nデータと導出" as fm #F8F2E7
+job -down-> sie : 生成・動的な推論の依頼
+sie <-down-> rdf : 1. グラフと型定義\n導いた型・関係
+sie <-down-> rule : 2. 型付きのFact\n規則の結論
+sie -right-> fm : 3. 統合した結論
+@enduml

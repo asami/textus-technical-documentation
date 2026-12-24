@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトモデルの事前生成、MCPを通じた取得と動的な推論、生成AIの回答の検証を受け持ちます。ファクトモデルの操作と提供はtextus-semantic-integration-engine（SIE）が担い、CNCFは規則の評価、Operationの実行、認可、MCPの公開を担います。",
+                "text": "推論側は、知識側が定めるKnowledgeを入力とし、ファクトモデルの事前生成、MCPを通じた取得と動的な推論、生成AIの回答の検証を受け持ちます。textus-semantic-integration-engine（SIE）は、RDFグラフエンジンとルールエンジンを操作して意味を統合し、ファクトモデルを作って提供します。CNCFはルールエンジンの機能、Operationの実行、認可、MCPの公開を担います。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -454,7 +454,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p2",
                     "kind": "paragraph",
-                    "text": "事前の段では、Knowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトモデルとして保持します。問いの段では、生成AIがMCPでファクトを取得し、事前の結論で足りないときだけ動的な推論を求めます。",
+                    "text": "事前の段では、SIEがKnowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトモデルとして保持します。問いの段では、生成AIがMCPでファクトを取得し、事前の結論で足りないときだけ動的な推論を求めます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -476,7 +476,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p3",
                     "kind": "paragraph",
-                    "text": "この順序はOperation、Job、Workflowが制御します。推論エンジン同士は直接呼び合わず、どの推論がどの版の定義から結論を出したかを、呼び出し側が記録します。",
+                    "text": "処理はCNCFのOperationやJobから始まり、二つのエンジンを使う順序はSIEが制御します。推論エンジン同士は直接呼び合わず、どの推論がどの版の定義から結論を出したかを、SIEが記録します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -579,7 +579,7 @@
                         "cells": [
                           "グラフの扱い",
                           "Knowledgeグラフへの正規化",
-                          "Knowledgeグラフから各エンジン向けへの翻訳"
+                          "Knowledgeグラフから各エンジン向けへの翻訳と、結論の統合"
                         ]
                       },
                       {
@@ -684,7 +684,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEがファクトを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。",
+                    "text": "生成AIから見える入口は、CNCFが公開するMCPの一か所にまとめます。その奥で、SIEが意味統合を行ってファクトを提供し、textus-knowledge-workbench（Workbench）が人の確認を受け持ちます。次の図は、部品の間を結ぶMCP、SPI、Eventの使い分けと、Textusを外から利用するシステムとの接点を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -2125,7 +2125,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p4",
                     "kind": "paragraph",
-                    "text": "Operationは、必要なファクトをそろえてからRDF系の推論とルールエンジンを順に呼びます。エンジンは評価中に検索や追加の読み込みを行いません。呼び出し回数、対象数、評価時間には上限を設け、超えたときは結論を出さずに理由を返します。",
+                    "text": "SIEのOperationは、必要なファクトをそろえてからRDF系の推論とルールエンジンを順に呼びます。エンジンは評価中に検索や追加の読み込みを行いません。呼び出し回数、対象数、評価時間には上限を設け、超えたときは結論を出さずに理由を返します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2966,7 +2966,7 @@
           },
           {
             "id": "textus-cncf-inference-architecture-engines-section",
-            "heading": "RDF系の推論とルールエンジンを接続する",
+            "heading": "二つのエンジンで意味を統合する",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture-engines"
@@ -2986,7 +2986,7 @@
               {
                 "id": "textus-cncf-inference-architecture-engines-intro",
                 "kind": "paragraph",
-                "text": "RDF系の推論とルールエンジンは、同じKnowledgeグラフから翻訳した入力を受け取ります。エンジンは結論の計算を受け持ち、実行や保存に必要な機能はCNCFが受け持ちます。",
+                "text": "SIEは、同じKnowledgeグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトモデルにまとめます。エンジンは結論の計算を受け持ち、起動、認可、保存の共通機構はCNCFが提供します。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-engines"
@@ -3005,6 +3005,182 @@
               }
             ],
             "sections": [
+              {
+                "id": "textus-cncf-inference-architecture-integration-section",
+                "heading": "SIEが二つのエンジンを操作する",
+                "coreRefs": {
+                  "steps": [
+                    "textus-cncf-inference-architecture-integration"
+                  ],
+                  "claims": [
+                    "textus-cncf-inference-architecture-integration-claim-1",
+                    "textus-cncf-inference-architecture-integration-claim-2",
+                    "textus-cncf-inference-architecture-integration-claim-3",
+                    "textus-cncf-inference-architecture-integration-claim-4",
+                    "textus-cncf-inference-architecture-integration-claim-5",
+                    "textus-cncf-inference-architecture-integration-claim-6"
+                  ],
+                  "nodes": [
+                    "textus-cncf-inference-architecture-integration-node-1",
+                    "textus-cncf-inference-architecture-integration-node-2",
+                    "textus-cncf-inference-architecture-integration-node-3",
+                    "textus-cncf-inference-architecture-integration-node-4",
+                    "textus-cncf-inference-architecture-integration-node-5",
+                    "textus-cncf-inference-architecture-integration-node-6"
+                  ],
+                  "relations": [
+                    "textus-cncf-inference-architecture-integration-relation-1",
+                    "textus-cncf-inference-architecture-integration-relation-2",
+                    "textus-cncf-inference-architecture-integration-relation-3",
+                    "textus-cncf-inference-architecture-integration-relation-4",
+                    "textus-cncf-inference-architecture-integration-relation-5"
+                  ],
+                  "flows": [
+                    "textus-cncf-inference-architecture-integration-flow"
+                  ]
+                },
+                "blocks": [
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p1",
+                    "kind": "paragraph",
+                    "text": "型の階層や関係の性質から導く推論と、業務の条件から導く判断は、得意なエンジンが異なります。SIEは両方を使い分け、結論を同じ対象の識別子でまとめます。次の図は、SIEから見た二つのエンジンの位置を示します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-1"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-1"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-1",
+                        "textus-cncf-inference-architecture-integration-relation-2",
+                        "textus-cncf-inference-architecture-integration-relation-3",
+                        "textus-cncf-inference-architecture-integration-relation-4",
+                        "textus-cncf-inference-architecture-integration-relation-5"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-f1",
+                    "kind": "figure",
+                    "asset": "images/semantic-integration-ja.png",
+                    "caption": "SIEが操作する二つのエンジン",
+                    "alt": "CNCFのJobやOperationがSIEに処理を依頼する。SIEは、Knowledgeグラフを翻訳してRDFグラフエンジンに渡し、次にCNCFのルールエンジンに渡す。二つの結論をSIEが統合し、ファクトモデルに加える。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-2"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-2"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p2",
+                    "kind": "paragraph",
+                    "text": "SIEは、翻訳、RDF系の推論、ルールの評価、統合の順に進めます。RDF系の推論で上位の型や関係を導いておくと、ルールはその結果を前提に使えます。ルールの結論がさらに型や関係を増やす場合は、RuleSetがその宣言を持つときだけ、新しい結論がなくなるか上限に達するまで繰り返します。上限に達したときは、そのファクトモデルを公開しません。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p3",
+                    "kind": "paragraph",
+                    "text": "統合では、対象、項目、値、適用範囲が同じ結論を一つのファクトにまとめ、それぞれの根拠を残します。同じ項目に食い違う値が導かれた場合は、一方を選ばず、食い違いとして記録します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-3"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p4",
+                    "kind": "paragraph",
+                    "text": "ルールエンジンはCNCFの機能で、SIEはInferenceEngineのSPIを通して呼び出します。CNCFがSIEを使うときは、別のSPIであるファクトモデルの契約を通します。ルールエンジンは渡されたFactだけを評価し、SIEを呼び返さないので、二つの呼び出しは循環しません。部品の依存も、SIEからCNCFへの一方向です。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-5"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-5"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-4"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-integration-p5",
+                    "kind": "paragraph",
+                    "text": "RDFグラフエンジンへの接続は、SIEのRdfDbProviderを土台にします。現在の実装は、メモリー上のグラフと、HTTPで接続するApache Jena Fusekiです。備えるのは、データセットの置き換え、概念の検索、対象の説明で、RDFの推論はまだありません。推論を実行し、結論と前提を返す操作を加える必要があります。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-integration"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-integration-claim-6"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-integration-node-6"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-integration-relation-5"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-integration-flow"
+                      ]
+                    }
+                  }
+                ],
+                "sections": []
+              },
               {
                 "id": "textus-cncf-inference-architecture-translation-section",
                 "heading": "Knowledgeグラフから翻訳する",
@@ -3034,7 +3210,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-translation-p1",
                     "kind": "paragraph",
-                    "text": "Knowledgeグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。推論側は、これを各エンジンが扱える形に翻訳し、元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。",
+                    "text": "Knowledgeグラフでは、属性、関連、汎化などが、ノード、関係、属性の記述に正規化されています。SIEは、これを各エンジンが扱える形に翻訳し、元の記述の識別子を対応付けます。次の表は、渡し先ごとの翻訳を比べるものです。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -3126,7 +3302,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-translation-p2",
                     "kind": "paragraph",
-                    "text": "RDFへの書き出しは、RDFデータベースを受け持つSIE側に置きます。複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします。",
+                    "text": "複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-translation"
@@ -4186,11 +4362,19 @@
                         "cells": [
                           "規則の評価",
                           "RuleSetと標準の評価器",
-                          "Factへの翻訳、承認した版の読み込み、判断の記録"
+                          "承認した版の読み込み、判断の記録"
                         ]
                       },
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-4",
+                        "cells": [
+                          "意味統合",
+                          "SIEのRdfDbProviderとInferenceEngineの契約",
+                          "SIEでのFactとRDFへの翻訳、RDFの推論、実行の順序、結論の統合"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-status-t1-row-5",
                         "cells": [
                           "用語の確認",
                           "textus-bokの用語の検索と説明",
@@ -4198,7 +4382,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-5",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-6",
                         "cells": [
                           "取得と動的な推論",
                           "OperationのMCP公開と、呼び出し回数などの上限",
@@ -4206,7 +4390,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
                         "cells": [
                           "CNCFとSIEの接続",
                           "SPIの仕組み、InferenceEngineの契約",
@@ -4214,7 +4398,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
                         "cells": [
                           "見解の確認",
                           "Workbenchの提案の登録、確認、承認",
@@ -4222,7 +4406,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
                         "cells": [
                           "権限",
                           "Operationの認可、UnitOfWorkでのEntityの認可",
@@ -4230,7 +4414,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-10",
                         "cells": [
                           "回答の検証",
                           "生成AIの判断を表すJudgmentResult",
@@ -4311,7 +4495,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-phase7-p2",
                     "kind": "paragraph",
-                    "text": "本書の設計でも、ファクトの生成と規則の評価はCNCFが行います。変わるのは、生成AIが途中でファクトの取得と動的な推論を求める点です。このため、Phase 7の方針に、業務データを変更しない知識の取得と動的な推論のOperationを、新しいアプリケーションでも使えるとする見直しが必要です。",
+                    "text": "本書の設計でも、規則はCNCFのルールエンジンで評価し、ファクトはSIEが生成します。変わるのは、生成AIが途中でファクトの取得と動的な推論を求める点です。このため、Phase 7の方針に、業務データを変更しない知識の取得と動的な推論のOperationを、新しいアプリケーションでも使えるとする見直しが必要です。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-phase7"
@@ -4840,7 +5024,11 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-engines",
-        "text": "RDF系の推論とルールエンジンを接続する"
+        "text": "二つのエンジンで意味を統合する"
+      },
+      {
+        "stepRef": "textus-cncf-inference-architecture-integration",
+        "text": "SIEが二つのエンジンを操作する"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-translation",
@@ -4950,11 +5138,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-3",
-        "text": "事前の段では、Knowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトモデルとして保持します"
+        "text": "事前の段では、SIEがKnowledgeスナップショットを受け取り、RDF系の推論、ルールエンジンの順に結論を加え、版を付けたファクトモデルとして保持します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-4",
-        "text": "この順序はOperation、Job、Workflowが制御します"
+        "text": "処理はCNCFのOperationやJobから始まり、二つのエンジンを使う順序はSIEが制御します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-1",
@@ -5110,7 +5298,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-5",
-        "text": "Operationは、必要なファクトをそろえてからRDF系の推論とルールエンジンを順に呼びます"
+        "text": "SIEのOperationは、必要なファクトをそろえてからRDF系の推論とルールエンジンを順に呼びます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-question-scope-node-1",
@@ -5194,7 +5382,31 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-engines-node-1",
-        "text": "RDF系の推論とルールエンジンは、同じKnowledgeグラフから翻訳した入力を受け取ります"
+        "text": "SIEは、同じKnowledgeグラフをRDFグラフエンジンとルールエンジンに渡し、二つの結論を一つのファクトモデルにまとめます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-1",
+        "text": "型の階層や関係の性質から導く推論と、業務の条件から導く判断は、得意なエンジンが異なります"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-2",
+        "text": "SIEが操作する二つのエンジン"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-3",
+        "text": "SIEは、翻訳、RDF系の推論、ルールの評価、統合の順に進めます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-4",
+        "text": "統合では、対象、項目、値、適用範囲が同じ結論を一つのファクトにまとめ、それぞれの根拠を残します"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-5",
+        "text": "ルールエンジンはCNCFの機能で、SIEはInferenceEngineのSPIを通して呼び出します"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-integration-node-6",
+        "text": "RDFグラフエンジンへの接続は、SIEのRdfDbProviderを土台にします"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-1",
@@ -5206,7 +5418,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-translation-node-3",
-        "text": "RDFへの書き出しは、RDFデータベースを受け持つSIE側に置きます"
+        "text": "複数の値を持つ関連をルールで集計する式は、現在の評価器にないため、最初の範囲では単一の値を対象にします"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-engine-node-1",
@@ -5306,7 +5518,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-phase7-node-2",
-        "text": "本書の設計でも、ファクトの生成と規則の評価はCNCFが行います"
+        "text": "本書の設計でも、規則はCNCFのルールエンジンで評価し、ファクトはSIEが生成します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-phase7-node-3",

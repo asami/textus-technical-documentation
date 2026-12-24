@@ -15,7 +15,7 @@ component "External systems\nUpper-level applications" as app #FFFFFF
 package "Textus" {
 component "CNCF entry points\nAdmission and authorization" as mcp #F3EDF7
 component "Workbench\nHuman review and approval" as wb #EEF4ED
-component "SIE\nFact model" as sie #EEF5FA
+component "SIE\nSemantic integration, fact model" as sie #EEF5FA
 component "CNCF\nEvents, Jobs, rule evaluation" as cncf #F3EDF7
 component "Canonical sources\nInformation, terms and others" as hub #F8F2E7
 }
