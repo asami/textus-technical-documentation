@@ -355,7 +355,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "The inference side takes Idea, as defined by the knowledge side, as its input. It is responsible for generating the fact base in advance, building and providing fact models for each context, and checking the AI's answers. textus-semantic-integration-engine (SIE) performs semantic integration by operating the RDF graph engine and the rule engine, and builds the fact base. textus-fact-lens (a provisional name for a component yet to be created) builds and provides a fact model for processing from the application context, including the user's permission. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.",
+                "text": "The inference side takes Idea, as defined by the knowledge side, as its input. It is responsible for generating the fact base in advance, building and providing fact models for each context, and checking the AI's answers. textus-semantic-integration-engine (SIE) builds Idea from the canonical sources and manages it. It then performs semantic integration by operating the RDF graph engine and the rule engine, and builds the fact base. textus-fact-lens (a provisional name for a component yet to be created) builds and provides a fact model for processing from the application context, including the user's permission. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -432,7 +432,7 @@
                     "kind": "figure",
                     "asset": "images/inference-overview-en.png",
                     "caption": "Flow from Idea to the generative AI answer",
-                    "alt": "In the advance stage, RDF-based inference and the rule engine build the fact base from an Idea snapshot. In the question stage, textus-fact-lens builds a fact model within the readable scope from a context authenticated and authorized by CNCF. Generative AI receives it through MCP and requests dynamic inference when needed.",
+                    "alt": "In the advance stage, SIE builds Idea from the canonical sources and, from its snapshot, builds the fact base by adding conclusions from RDF-based inference and the rule engine. In the question stage, textus-fact-lens builds a fact model within the readable scope from a context authenticated and authorized by CNCF. Generative AI receives it through MCP and requests dynamic inference when needed.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -454,7 +454,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p2",
                     "kind": "paragraph",
-                    "text": "In the advance stage, SIE receives an Idea snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact base. In the question stage, textus-fact-lens builds a fact model to suit the context and asks SIE for dynamic inference only when the advance conclusions are insufficient.",
+                    "text": "In the advance stage, SIE takes a snapshot that fixes a version of Idea, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact base. In the question stage, textus-fact-lens builds a fact model to suit the context and asks SIE for dynamic inference only when the advance conclusions are insufficient.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -527,7 +527,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p1",
                     "kind": "paragraph",
-                    "text": "The knowledge-side architecture is defined by the guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus.” This guide begins where an Idea snapshot defined there is received. The following table shows the division between the two documents and what passes between them.",
+                    "text": "The knowledge-side architecture is defined by the guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus.” SIE builds and manages Idea according to the rules in that guide. This guide begins where inference starts from the Idea snapshot. The following table shows the division between the two documents and what passes between them.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -578,7 +578,7 @@
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-2",
                         "cells": [
                           "Graph handling",
-                          "Normalization into the Idea graph",
+                          "Definition of Idea and rules for normalization into the Idea graph",
                           "Translation from the Idea graph for each engine and integration of conclusions"
                         ]
                       },
@@ -586,7 +586,7 @@
                         "id": "textus-cncf-inference-architecture-boundary-t1-row-3",
                         "cells": [
                           "What it passes on",
-                          "An immutable Idea snapshot limited by permission and required scope",
+                          "An immutable snapshot of the Idea managed by SIE, with its required scope and version fixed",
                           "Conclusions worth keeping and AI opinions confirmed by a person"
                         ]
                       },
@@ -620,7 +620,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p2",
                     "kind": "paragraph",
-                    "text": "The fact base and the fact model are stages above Idea, built from it and not part of it. Both are derivatives that can be rebuilt, so they need no approval as knowledge. What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation. Inference results never rewrite the canonical terms, Entities or Information directly.",
+                    "text": "Idea is not edited directly; it is rebuilt after the canonical source is corrected. The fact base and the fact model are stages above Idea, built from it and not part of it. All three are derivatives that can be rebuilt, so they need no approval of their own. What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation. Inference results never rewrite the canonical terms, Entities or Information directly.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -708,7 +708,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-en.png",
                     "caption": "Connections among the Textus components",
-                    "alt": "Generative AI through MCP and systems outside Textus through public Operations pass the CNCF entry points. Behind them, textus-fact-lens builds a fact model from the context, and Workbench handles Candidate work. textus-fact-lens asks SIE for facts and dynamic inference. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF requests generation from SIE through an SPI. SIE asks CNCF to evaluate rules.",
+                    "alt": "Generative AI through MCP and systems outside Textus through public Operations pass the CNCF entry points. Behind them, textus-fact-lens builds a fact model from the context, and Workbench handles Candidate work. textus-fact-lens asks SIE for facts and dynamic inference. Content approved by a person in Workbench is stored as Information. Changes to canonical sources reach CNCF as Events, and CNCF passes the changed content to SIE through an SPI. SIE updates Idea and the fact base. SIE asks CNCF to evaluate rules.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -811,9 +811,9 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
                         "cells": [
                           "CNCF to SIE",
-                          "SPI: a Job requests generation with an Idea snapshot",
+                          "SPI: a Job passes changed canonical content and its version and requests an update",
                           "SPI selection and binding",
-                          "Fact-base contract (generation and status)",
+                          "Contract for Idea and the fact base (update and status)",
                           "Service permission"
                         ]
                       },
@@ -851,7 +851,7 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-8",
                         "cells": [
                           "Canonical sources to SIE",
-                          "Event: changed object and version; a Job requests generation through the SPI",
+                          "Event: changed object and version; a Job reads the canonical source and passes it through the SPI",
                           "CNCF Events and Jobs",
                           "Change Events from Workbench and textus-bok",
                           "Service permission; user permission at retrieval"
@@ -1736,7 +1736,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p1",
                     "kind": "paragraph",
-                    "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units of the fact base. The Job requests generation from SIE through a CNCF SPI. Because each derived fact holds the identifiers and versions of its premises, the affected units can be found from the changed premise.",
+                    "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units. For a term, Entity or Information, the Job reads through the public Operations of the component that manages the canonical source, with service permission, and passes its content and version to SIE through a CNCF SPI. SIE does not depend on business components; it rebuilds the corresponding part of Idea from the content it receives and then updates the fact base. For a type definition or RuleSet, the Job passes the version for re-evaluation. Because each derived fact holds the identifiers and versions of its premises, the affected units can be found from the changed premise.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -1759,7 +1759,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-refresh-p2",
                     "kind": "paragraph",
-                    "text": "Rebuilding re-evaluates the whole unit from the original Idea instead of deleting derived facts one by one. Conclusions that still hold on other premises are obtained again, and no conclusion becomes circular by relying on its earlier derivation. Only a completed version becomes current; if rebuilding fails, the previous version is marked as awaiting regeneration.",
+                    "text": "Rebuilding re-evaluates the whole unit from the current Idea instead of deleting derived facts one by one. Conclusions that still hold on other premises are obtained again, and no conclusion becomes circular by relying on its earlier derivation. Only a completed version becomes current; if rebuilding fails, the previous version is marked as awaiting regeneration. To cover missed Events, the versions of the canonical sources and Idea are compared periodically.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-refresh"
@@ -2940,7 +2940,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-checkpoints-p2",
                     "kind": "paragraph",
-                    "text": "Advance generation reads Idea with service permission. Because the generated fact base is shared by several users, results are never returned under the generating permission; each retrieval is decided by the user's own current permission.",
+                    "text": "Advance generation builds Idea and the fact base from canonical sources read with service permission. Because the generated fact base is shared by several users, results are never returned under the generating permission; each retrieval is decided by the user's own current permission.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-checkpoints"
@@ -3920,7 +3920,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p2",
                     "kind": "paragraph",
-                    "text": "The component responsible for the business domain manages the rule model, and its version follows the component version. CNCF's rule engine loads the rule model as an executable RuleSet and records the version used for evaluation. It does not hold the canonical rule model.",
+                    "text": "The component responsible for the business domain manages the rule model, and its version follows the component version. CNCF's rule engine loads the rule model as an executable RuleSet and RuleProgram and records the version used for evaluation. It does not hold the canonical rule model.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -4473,7 +4473,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-example-t1-row-1",
                     "cells": [
-                      "Receive Idea",
+                      "Build Idea",
                       "Book B was published in 1920, according to the catalog",
                       "Data"
                     ]
@@ -4710,21 +4710,29 @@
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-2",
                         "cells": [
+                          "Building and managing Idea",
+                          "CNCF Knowledge model types and InformationToKnowledgeProjection, which converts Information into that model",
+                          "Normalization of terms and Entities, integration of the three sources, versioning and receipt of canonical changes in SIE"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-status-t1-row-3",
+                        "cells": [
                           "Retention and regeneration",
                           "KnowledgeWorkingSet, Events, Jobs and SIE dataset replacement",
                           "Retention by version in SIE, identification of affected units and switching only to a completed version"
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-3",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-4",
                         "cells": [
                           "Rule evaluation",
                           "RuleSet and the built-in evaluator",
-                          "Building RuleSets from component rule models; records of versions used and judgments"
+                          "Building RuleSets and RulePrograms from component rule models; records of versions used and judgments"
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-4",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-5",
                         "cells": [
                           "Semantic integration",
                           "RdfDbProvider in SIE and the InferenceEngine contract",
@@ -4732,7 +4740,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-5",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-6",
                         "cells": [
                           "Term checking",
                           "Term search and explanation in textus-bok",
@@ -4740,7 +4748,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-6",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
                         "cells": [
                           "Retrieval and dynamic inference",
                           "MCP publication of Operations and limits such as call count",
@@ -4748,7 +4756,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-7",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
                         "cells": [
                           "Building from context and providing",
                           "ExecutionContext, SecurityContext and MCP publication of Operations",
@@ -4756,15 +4764,15 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-8",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
                         "cells": [
                           "Connection between CNCF and SIE",
                           "SPI mechanism and the InferenceEngine contract",
-                          "Fact-base SPI, evaluation by RuleSet version and a readability interface"
+                          "SPI for updating Idea and the fact base, evaluation by RuleSet version and a readability interface"
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-9",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-10",
                         "cells": [
                           "Confirming AI opinions",
                           "Proposal registration, review and approval in Workbench",
@@ -4772,7 +4780,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-10",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-11",
                         "cells": [
                           "Permissions",
                           "Operation authorization and Entity authorization at UnitOfWork",
@@ -4780,7 +4788,7 @@
                         ]
                       },
                       {
-                        "id": "textus-cncf-inference-architecture-status-t1-row-11",
+                        "id": "textus-cncf-inference-architecture-status-t1-row-12",
                         "cells": [
                           "Answer checking",
                           "JudgmentResult for generative AI judgments",
@@ -4931,7 +4939,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-steps-p1",
                     "kind": "paragraph",
-                    "text": "The first stage uses the book example to build a fact base from an Idea snapshot and verify classes, grounds and versions. The next adds Operations that build a fact model from context and verifies the readable facts and disclosure of derived facts for different users and purposes.",
+                    "text": "The first stage uses the book example to build Idea from canonical sources in SIE, build a fact base from its snapshot and verify classes, grounds and versions. The next adds Operations that build a fact model from context and verifies the readable facts and disclosure of derived facts for different users and purposes.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-steps"
@@ -5003,7 +5011,7 @@
               {
                 "id": "textus-cncf-inference-architecture-conclusion-p1",
                 "kind": "paragraph",
-                "text": "The Textus inference architecture generates a fact base from Idea in advance, builds a fact model for processing for each context, including the user's permission and purpose, and provides it to generative AI and applications. Keeping the data, derived and AI classes together with grounds and versions separates reproducible conclusions from opinions that need human confirmation.",
+                "text": "The Textus inference architecture generates a fact base in advance from the Idea managed by SIE, builds a fact model for processing for each context, including the user's permission and purpose, and provides it to generative AI and applications. Keeping the data, derived and AI classes together with grounds and versions separates reproducible conclusions from opinions that need human confirmation.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-conclusion"
@@ -5515,7 +5523,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-3",
-        "text": "In the advance stage, SIE receives an Idea snapshot, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact base"
+        "text": "In the advance stage, SIE takes a snapshot that fixes a version of Idea, adds conclusions from RDF-based inference and then from the rule engine, and keeps the result as a versioned fact base"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-path-node-4",
@@ -5523,7 +5531,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-1",
-        "text": "The knowledge-side architecture is defined by the guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus.” This guide begins where an Idea snapshot defined there is received"
+        "text": "The knowledge-side architecture is defined by the guide “Knowledge Formation and AI Utilization with SimpleModeling & Textus.” SIE builds and manages Idea according to the rules in that guide"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-2",
@@ -5531,7 +5539,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-boundary-node-3",
-        "text": "The fact base and the fact model are stages above Idea, built from it and not part of it"
+        "text": "Idea is not edited directly; it is rebuilt after the canonical source is corrected"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-contacts-node-1",
@@ -5631,11 +5639,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-1",
-        "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units of the fact base"
+        "text": "When a term, Entity, Information, type definition or RuleSet is updated, a Job triggered by the Event rebuilds the affected units"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-2",
-        "text": "Rebuilding re-evaluates the whole unit from the original Idea instead of deleting derived facts one by one"
+        "text": "Rebuilding re-evaluates the whole unit from the current Idea instead of deleting derived facts one by one"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-refresh-node-3",
@@ -5751,7 +5759,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-3",
-        "text": "Advance generation reads Idea with service permission"
+        "text": "Advance generation builds Idea and the fact base from canonical sources read with service permission"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-checkpoints-node-4",
@@ -5939,7 +5947,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-steps-node-1",
-        "text": "The first stage uses the book example to build a fact base from an Idea snapshot and verify classes, grounds and versions"
+        "text": "The first stage uses the book example to build Idea from canonical sources in SIE, build a fact base from its snapshot and verify classes, grounds and versions"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-steps-node-2",
@@ -5947,7 +5955,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-1",
-        "text": "The Textus inference architecture generates a fact base from Idea in advance, builds a fact model for processing for each context, including the user's permission and purpose, and provides it to generative AI and applications"
+        "text": "The Textus inference architecture generates a fact base in advance from the Idea managed by SIE, builds a fact model for processing for each context, including the user's permission and purpose, and provides it to generative AI and applications"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-2",

@@ -60,6 +60,11 @@ three figures.
   Information, not rules, terms or Entities. The user plans to correct the current
   Workbench implementation. The structure is closed within Textus; upper-level
   applications are external systems that use public Operations.
+- SIE builds and manages Idea, following the user's direction. Idea is not
+  edited directly but rebuilt from its canonical sources; this rule is a
+  proposal. A CNCF Job reads changed canonical content and passes it to SIE,
+  so SIE keeps no dependency on business components. The knowledge-side guide
+  still defines Idea and its normalization rules.
 - The standard rule model is the object form of the CML rule descriptions. The
   guide reads this as including expressions and default tables. Components
   manage it; the CNCF rule engine loads and executes it and records the version
