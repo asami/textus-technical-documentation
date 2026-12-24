@@ -1609,7 +1609,8 @@
             "semanticRole": "explanation",
             "claims": [
               "textus-cncf-inference-architecture-rule-model-claim-1",
-              "textus-cncf-inference-architecture-rule-model-claim-2"
+              "textus-cncf-inference-architecture-rule-model-claim-2",
+              "textus-cncf-inference-architecture-rule-model-claim-3"
             ],
             "structure": {
               "pattern": "dependency-map",
@@ -1621,6 +1622,10 @@
                 {
                   "id": "textus-cncf-inference-architecture-rule-model-node-2",
                   "role": "dependency"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-model-node-3",
+                  "role": "dependency"
                 }
               ],
               "relations": [
@@ -1629,6 +1634,12 @@
                   "relationType": "depends-on",
                   "from": "textus-cncf-inference-architecture-rule-model-node-1",
                   "to": "textus-cncf-inference-architecture-rule-model-node-2"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-model-relation-2",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-rule-model-node-1",
+                  "to": "textus-cncf-inference-architecture-rule-model-node-3"
                 }
               ]
             },

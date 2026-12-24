@@ -2413,7 +2413,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p2",
                     "kind": "paragraph",
-                    "text": "使える規則は、動的な評価を宣言した承認済みのRuleSetのうち、その問いのOperationが許可したものに限ります。生成AIが規則の本文を渡して実行させることや、許可されていないRuleSetを指定することはできません。",
+                    "text": "使える規則は、コンポーネントが定義し、動的な評価を宣言したRuleSetのうち、その問いのOperationが許可したものに限ります。生成AIが規則の本文を渡して実行させることや、許可されていないRuleSetを指定することはできません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -3835,7 +3835,7 @@
                         "cells": [
                           "配布",
                           "CARとリポジトリ",
-                          "承認したRuleSetを、部品と同じ版管理で配る"
+                          "ルールモデルを、管理するコンポーネントの一部として、その版で配る"
                         ]
                       },
                       {
@@ -3877,14 +3877,17 @@
                   ],
                   "claims": [
                     "textus-cncf-inference-architecture-rule-model-claim-1",
-                    "textus-cncf-inference-architecture-rule-model-claim-2"
+                    "textus-cncf-inference-architecture-rule-model-claim-2",
+                    "textus-cncf-inference-architecture-rule-model-claim-3"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-rule-model-node-1",
-                    "textus-cncf-inference-architecture-rule-model-node-2"
+                    "textus-cncf-inference-architecture-rule-model-node-2",
+                    "textus-cncf-inference-architecture-rule-model-node-3"
                   ],
                   "relations": [
-                    "textus-cncf-inference-architecture-rule-model-relation-1"
+                    "textus-cncf-inference-architecture-rule-model-relation-1",
+                    "textus-cncf-inference-architecture-rule-model-relation-2"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-rule-model-flow"
@@ -3894,7 +3897,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p1",
                     "kind": "paragraph",
-                    "text": "ルールモデルは、目的、適用範囲、前提、条件、結論、値がない場合の扱いを、エンジンに依存しない形で定義します。推論で使うために、評価の時期、受け付ける条件、結論だけを公開できるかも加えます。承認したルールモデルから、実行用のRuleSetと規則の実行内容を作ります。",
+                    "text": "抽象ルールモデル（ルールモデル）は、目的、適用範囲、前提、判断、結果の型、値がない場合の扱いを、エンジンに依存しない形で定義します。推論で使うために、評価の時期、受け付ける条件、結論だけを公開できるかも加えます。判断の中身となる式や表は、ルールモデルと組み合わせて使います。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -3906,7 +3909,8 @@
                         "textus-cncf-inference-architecture-rule-model-node-1"
                       ],
                       "relations": [
-                        "textus-cncf-inference-architecture-rule-model-relation-1"
+                        "textus-cncf-inference-architecture-rule-model-relation-1",
+                        "textus-cncf-inference-architecture-rule-model-relation-2"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-rule-model-flow"
@@ -3916,7 +3920,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p2",
                     "kind": "paragraph",
-                    "text": "三つの推論が共有するのは、対象の型と項目を表す語彙です。型の継承は知識側の型定義に、「1945年より前」のような目的ごとの基準はルールモデルに置きます。それぞれの改訂の理由と範囲が異なるため、版も別々に管理します。",
+                    "text": "ルールモデルは、業務の領域を受け持つコンポーネントがCMLで定義して管理し、版はコンポーネントの版に合わせます。CNCFは、ルールモデルと式や表から作ったRuleSetを実行し、使った版を記録します。ルールモデルの正本は持ちません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -3929,6 +3933,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-rule-model-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-rule-model-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-rule-model-p3",
+                    "kind": "paragraph",
+                    "text": "三つの推論が共有するのは、対象の型と項目を表す語彙です。型の継承は知識側の型定義に、「1945年より前」のような目的ごとの基準はルールモデルに置きます。それぞれの改訂の理由と範囲が異なるため、版も別々に管理します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-rule-model"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-rule-model-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-rule-model-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-rule-model-relation-2"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-rule-model-flow"
@@ -4694,7 +4720,7 @@
                         "cells": [
                           "規則の評価",
                           "RuleSetと標準の評価器",
-                          "承認した版の読み込み、判断の記録"
+                          "コンポーネントのルールモデルからのRuleSetの作成、使った版と判断の記録"
                         ]
                       },
                       {
@@ -5673,7 +5699,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-3",
-        "text": "使える規則は、動的な評価を宣言した承認済みのRuleSetのうち、その問いのOperationが許可したものに限ります"
+        "text": "使える規則は、コンポーネントが定義し、動的な評価を宣言したRuleSetのうち、その問いのOperationが許可したものに限ります"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-4",
@@ -5821,10 +5847,14 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-1",
-        "text": "ルールモデルは、目的、適用範囲、前提、条件、結論、値がない場合の扱いを、エンジンに依存しない形で定義します"
+        "text": "抽象ルールモデル（ルールモデル）は、目的、適用範囲、前提、判断、結果の型、値がない場合の扱いを、エンジンに依存しない形で定義します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-2",
+        "text": "ルールモデルは、業務の領域を受け持つコンポーネントがCMLで定義して管理し、版はコンポーネントの版に合わせます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-rule-model-node-3",
         "text": "三つの推論が共有するのは、対象の型と項目を表す語彙です"
       },
       {

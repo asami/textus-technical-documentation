@@ -2413,7 +2413,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p2",
                     "kind": "paragraph",
-                    "text": "Usable rules are limited to approved RuleSets that declare dynamic evaluation and are permitted by the Operation for the question. Generative AI cannot submit rule text for execution or name a RuleSet that is not permitted.",
+                    "text": "Usable rules are limited to RuleSets that a component defines and declares for dynamic evaluation and are permitted by the Operation for the question. Generative AI cannot submit rule text for execution or name a RuleSet that is not permitted.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -3835,7 +3835,7 @@
                         "cells": [
                           "Distribution",
                           "CAR and repositories",
-                          "Approved RuleSets are distributed under the same versioning as components"
+                          "Rule models are distributed as part of the component that manages them, under its version"
                         ]
                       },
                       {
@@ -3877,14 +3877,17 @@
                   ],
                   "claims": [
                     "textus-cncf-inference-architecture-rule-model-claim-1",
-                    "textus-cncf-inference-architecture-rule-model-claim-2"
+                    "textus-cncf-inference-architecture-rule-model-claim-2",
+                    "textus-cncf-inference-architecture-rule-model-claim-3"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-rule-model-node-1",
-                    "textus-cncf-inference-architecture-rule-model-node-2"
+                    "textus-cncf-inference-architecture-rule-model-node-2",
+                    "textus-cncf-inference-architecture-rule-model-node-3"
                   ],
                   "relations": [
-                    "textus-cncf-inference-architecture-rule-model-relation-1"
+                    "textus-cncf-inference-architecture-rule-model-relation-1",
+                    "textus-cncf-inference-architecture-rule-model-relation-2"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-rule-model-flow"
@@ -3894,7 +3897,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p1",
                     "kind": "paragraph",
-                    "text": "A rule model defines purpose, scope, premises, conditions, conclusions and the handling of missing values independently of an engine. For inference, it also states the evaluation time, the conditions accepted and whether a conclusion may be disclosed alone. An executable RuleSet and rule program are produced from an approved rule model.",
+                    "text": "An abstract rule model (rule model) defines purpose, scope, premises, the decision, result types and the handling of missing values independently of an engine. For inference, it also states the evaluation time, the conditions accepted and whether a conclusion may be disclosed alone. The expressions and tables that carry out the decision are combined with the rule model.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -3906,7 +3909,8 @@
                         "textus-cncf-inference-architecture-rule-model-node-1"
                       ],
                       "relations": [
-                        "textus-cncf-inference-architecture-rule-model-relation-1"
+                        "textus-cncf-inference-architecture-rule-model-relation-1",
+                        "textus-cncf-inference-architecture-rule-model-relation-2"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-rule-model-flow"
@@ -3916,7 +3920,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p2",
                     "kind": "paragraph",
-                    "text": "What the three kinds of inference share is the vocabulary for subject types and items. Type inheritance belongs to the knowledge-side type definitions, and purpose-specific criteria such as “before 1945” belong to the rule model. Their reasons and scope for revision differ, so they are versioned separately.",
+                    "text": "The component responsible for the business domain defines and manages the rule model in CML, and its version follows the component version. CNCF executes the RuleSet built from the rule model with its expressions and tables, and records the versions used. It does not hold the canonical rule model.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -3929,6 +3933,28 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-rule-model-relation-1"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-rule-model-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-rule-model-p3",
+                    "kind": "paragraph",
+                    "text": "What the three kinds of inference share is the vocabulary for subject types and items. Type inheritance belongs to the knowledge-side type definitions, and purpose-specific criteria such as “before 1945” belong to the rule model. Their reasons and scope for revision differ, so they are versioned separately.",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-rule-model"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-rule-model-claim-3"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-rule-model-node-3"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-rule-model-relation-2"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-rule-model-flow"
@@ -4694,7 +4720,7 @@
                         "cells": [
                           "Rule evaluation",
                           "RuleSet and the built-in evaluator",
-                          "Loading of approved versions and judgment records"
+                          "Building RuleSets from component rule models; records of versions used and judgments"
                         ]
                       },
                       {
@@ -5673,7 +5699,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-3",
-        "text": "Usable rules are limited to approved RuleSets that declare dynamic evaluation and are permitted by the Operation for the question"
+        "text": "Usable rules are limited to RuleSets that a component defines and declares for dynamic evaluation and are permitted by the Operation for the question"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-dynamic-node-4",
@@ -5821,10 +5847,14 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-1",
-        "text": "A rule model defines purpose, scope, premises, conditions, conclusions and the handling of missing values independently of an engine"
+        "text": "An abstract rule model (rule model) defines purpose, scope, premises, the decision, result types and the handling of missing values independently of an engine"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-2",
+        "text": "The component responsible for the business domain defines and manages the rule model in CML, and its version follows the component version"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-rule-model-node-3",
         "text": "What the three kinds of inference share is the vocabulary for subject types and items"
       },
       {

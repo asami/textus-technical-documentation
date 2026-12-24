@@ -60,6 +60,9 @@ three figures.
   Information, not rules, terms or Entities. The user plans to correct the current
   Workbench implementation. The structure is closed within Textus; upper-level
   applications are external systems that use public Operations.
+- Components manage the abstract rule model. The guide reads this as a CML
+  definition versioned with its component; CNCF executes it and records the
+  versions used. Where external expressions and tables are governed is open.
 - SIE runs RDF-based inference before rule evaluation. It repeats the sequence
   only when a RuleSet declares that its conclusions add types or relationships,
   and does not publish a fact base that reaches the limit.
