@@ -244,7 +244,7 @@
                           "生成AI",
                           "奥付の年は、どの版の刊行年か",
                           "ファクトモデル、用語の定義、原資料",
-                          "人が確かめるまで見解として扱う"
+                          "人が確かめるまでは、確認前のAI形式知として扱う"
                         ]
                       }
                     ],
@@ -269,7 +269,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-roles-knowledge",
                     "kind": "paragraph",
-                    "text": "この分担は、SimpleModelingのAI知識創造アーキテクチャに基づきます。このアーキテクチャは、暗黙知と形式知を、人・組織とAIのそれぞれが持つ二重の構造で捉えます。AI暗黙知は、学習済みの重みなど、AIの内部に保持される知識です。AI形式知は、AIが生成した説明、コード、構造化データに表れた知識です。Textusは、人とAIが共有する形式知を、Ideaとファクトとして用意します。生成AIは、これをAI暗黙知で解釈し、結果をAI形式知として出力します。二つの循環で知識が育つ過程は、知識側のガイドで扱います。",
+                    "text": "この分担は、SimpleModelingのAI知識創造アーキテクチャに基づきます。このアーキテクチャは、暗黙知と形式知を、人・組織とAIのそれぞれが持つ二重の構造で捉えます。AI暗黙知は、学習済みの重みなど、AIの内部に保持される知識です。AI形式知は、AIが生成した説明、コード、構造化データに表れた知識です。Textusは、人とAIが共有する形式知を、Ideaとファクトとして用意します。生成AIは、これをAI暗黙知で解釈し、結果をAI形式知として出力します。本書では、このうち人が確かめていないものを「確認前のAI形式知」と呼び、ファクトと分けて扱います。二つの循環で知識が育つ過程は、知識側のガイドで扱います。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-roles"
@@ -693,7 +693,7 @@
                         "cells": [
                           "渡すもの",
                           "SIEが管理するIdeaから、必要な範囲と版を固定した不変のスナップショット",
-                          "残す価値のある結論と、人が確認した生成AIの見解"
+                          "残す価値のある結論と、人が確認したAI形式知"
                         ]
                       },
                       {
@@ -1122,7 +1122,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p4",
                     "kind": "paragraph",
-                    "text": "外部向けのファクトの提供はtextus-fact-lensが受け持ちます。この部品は読み取り専用で、更新の操作を持ちません。Workbenchも操作をMCPに公開しないので、生成AIの見解を候補として残すときは、回答を受け取ったアプリケーションが、Workbenchの公開Operationで登録します。MCPの呼び出しは利用者本人の権限で動くので、承認の操作まで公開すると、生成AIの呼び出しが本人の承認として記録されます。編集、承認、Informationとしての登録を人の画面に限ることで、人の確認を保ちます。",
+                    "text": "外部向けのファクトの提供はtextus-fact-lensが受け持ちます。この部品は読み取り専用で、更新の操作を持ちません。Workbenchも操作をMCPに公開しないので、確認前のAI形式知を候補として残すときは、回答を受け取ったアプリケーションが、Workbenchの公開Operationで登録します。MCPの呼び出しは利用者本人の権限で動くので、承認の操作まで公開すると、生成AIの呼び出しが本人の承認として記録されます。編集、承認、Informationとしての登録を人の画面に限ることで、人の確認を保ちます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -1190,7 +1190,7 @@
               {
                 "id": "textus-cncf-inference-architecture-classes-intro",
                 "kind": "paragraph",
-                "text": "ファクトと生成AIの結論は、成り立ちによってデータ、導出、AIの三つに区分します。利用者、規則、生成AIは、この区分を見て、前提に使えるか、確認が必要かを判断します。",
+                "text": "ファクトは、成り立ちによってデータと導出の二つに区分します。生成AIの結論はファクトに含めず、確認前のAI形式知として分けて扱います。利用者、規則、生成AIは、この違いを見て、前提に使えるか、確認が必要かを判断します。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-classes"
@@ -1211,7 +1211,7 @@
             "sections": [
               {
                 "id": "textus-cncf-inference-architecture-three-section",
-                "heading": "データ・導出・AIに分ける",
+                "heading": "ファクトと確認前のAI形式知を分ける",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-three"
@@ -1241,7 +1241,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p1",
                     "kind": "paragraph",
-                    "text": "区分は、記述がどのように得られたかを表します。次の表は、三つの区分の成り立ちと、使い方の違いを示します。",
+                    "text": "区分は、ファクトがどのように得られたかを表します。次の表は、ファクトの二つの区分と、確認前のAI形式知との違いを示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1265,11 +1265,11 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-t1",
                     "kind": "table",
-                    "caption": "記述の三つの区分",
+                    "caption": "ファクトの区分と確認前のAI形式知",
                     "columns": [
                       {
                         "id": "col-1",
-                        "heading": "区分"
+                        "heading": "種類"
                       },
                       {
                         "id": "col-2",
@@ -1288,7 +1288,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-three-t1-row-1",
                         "cells": [
-                          "データ",
+                          "ファクト：データ",
                           "用語、Entity、Informationに記録された内容",
                           "記録のとおり。記録自体の誤りは訂正の対象",
                           "使う"
@@ -1297,7 +1297,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-three-t1-row-2",
                         "cells": [
-                          "導出",
+                          "ファクト：導出",
                           "RDF系の推論とルールエンジンが、データと導出から導いた結論",
                           "前提、型定義、規則が正しい範囲",
                           "使う"
@@ -1306,8 +1306,8 @@
                       {
                         "id": "textus-cncf-inference-architecture-three-t1-row-3",
                         "cells": [
-                          "AI",
-                          "生成AIの見解、仮説、読み取り結果",
+                          "確認前のAI形式知",
+                          "生成AIの結論、仮説、読み取り結果",
                           "人が確認するまで未確定",
                           "使わない"
                         ]
@@ -1334,7 +1334,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p2",
                     "kind": "paragraph",
-                    "text": "区分は、オブジェクト全体ではなく、属性、関係、型のそれぞれに付けます。同じ書籍でも、題名はデータ、上位の型は導出、奥付の読み取りはAIになるためです。人の確認状態は別の項目にし、確信度の数値から区分を決めることはしません。",
+                    "text": "区分は、オブジェクト全体ではなく、属性、関係、型のそれぞれに付けます。同じ書籍でも、題名はデータ、上位の型は導出になるためです。奥付を生成AIが読み取った値は、オブジェクトに入れません。人の確認状態は別の項目にし、確信度の数値から区分を決めることはしません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1356,7 +1356,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p3",
                     "kind": "paragraph",
-                    "text": "ファクトベースに入れるのは、データと導出です。生成AIの結論は、参照したファクトの識別子とともに、AIの区分で分けて保存します。規則の前提に使わないので、ファクトには含めず「見解」と呼び分けることを提案します。",
+                    "text": "ファクトベースに入れるのは、データと導出です。確認前のAI形式知は、参照したファクトの識別子とともに、ファクトベースとは分けて保存します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1404,7 +1404,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-conclusion-class-p1",
                     "kind": "paragraph",
-                    "text": "RDF系の推論とルールエンジンは、データと導出だけを前提に受け取ります。そのため結論は常に導出です。生成AIの出力は、確実なファクトを参照した場合もAIの区分にします。",
+                    "text": "RDF系の推論とルールエンジンは、ファクトだけを前提に受け取ります。そのため結論は常に導出です。生成AIの出力は、ファクトを参照した場合も確認前のAI形式知とします。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-conclusion-class"
@@ -1426,7 +1426,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-conclusion-class-p2",
                     "kind": "paragraph",
-                    "text": "生成AIの見解を業務の前提に使うときは、人が確認し、知識側の登録を経てデータにします。元の見解と確認の記録は、それぞれ残します。将来、見解のまま規則に渡す用途を加える場合は、結論の区分を前提のうち最も弱いものに合わせ、AIの区分とします。",
+                    "text": "確認前のAI形式知を業務の前提に使うときは、人が確認し、知識側の登録を経てデータのファクトにします。元の出力と確認の記録は、それぞれ残します。将来、確認前のまま規則に渡す用途を加える場合は、規則の結論も確認前として扱い、ファクトベースには入れません。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-conclusion-class"
@@ -1474,7 +1474,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-conflict-p1",
                     "kind": "paragraph",
-                    "text": "同じ対象の同じ項目に両立しない値があるときは、両方の記述を残し、食い違いを記録します。次の表は、区分の組合せごとに、推論へ渡す値と解決の進め方を示します。",
+                    "text": "同じ対象の同じ項目に両立しない値があるときは、両方の記述を残し、食い違いを記録します。次の表は、組合せごとに、推論へ渡す値と解決の進め方を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-conflict"
@@ -1539,9 +1539,9 @@
                       {
                         "id": "textus-cncf-inference-architecture-conflict-t1-row-4",
                         "cells": [
-                          "AIと、データまたは導出",
-                          "データまたは導出を使う",
-                          "見解を、記録を見直す手がかりとして人に示す"
+                          "確認前のAI形式知と、ファクト",
+                          "ファクトを使う",
+                          "生成AIの結論を、記録を見直す手がかりとして人に示す"
                         ]
                       }
                     ],
@@ -2577,7 +2577,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p3",
                     "kind": "paragraph",
-                    "text": "条件として渡せるのは、基準年のように、RuleSetが型と範囲を宣言した項目です。生成AIが資料から読み取った刊行年のように、対象についての事実を主張する値は受け付けません。これにより、AIの区分の値が条件を通じて前提に混ざることを防ぎます。",
+                    "text": "条件として渡せるのは、基準年のように、RuleSetが型と範囲を宣言した項目です。生成AIが資料から読み取った刊行年のように、対象についての事実を主張する値は受け付けません。これにより、確認前のAI形式知が条件を通じて前提に混ざることを防ぎます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -4728,8 +4728,8 @@
                     "id": "textus-cncf-inference-architecture-example-t1-row-5",
                     "cells": [
                       "生成AIの読み取り",
-                      "この版は再版で、刊行年は1950年という見解。根拠は奥付",
-                      "AI"
+                      "この版は再版で、刊行年は1950年という結論。根拠は奥付",
+                      "確認前のAI形式知"
                     ]
                   },
                   {
@@ -4771,7 +4771,7 @@
               {
                 "id": "textus-cncf-inference-architecture-example-p2",
                 "kind": "paragraph",
-                "text": "生成AIの見解は、データの1920年との食い違いとして検出されます。見解が出た時点では「調査の対象」という結論は変わらず、確認が必要な前提として刊行年が人に示されます。訂正が登録されるとEventが起こり、新しい版のファクトベースで結論が変わります。",
+                "text": "生成AIの結論は、データの1920年との食い違いとして検出されます。この時点では「調査の対象」という結論は変わらず、確認が必要な前提として刊行年が人に示されます。訂正が登録されるとEventが起こり、新しい版のファクトベースで結論が変わります。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-example"
@@ -4926,7 +4926,7 @@
                         "cells": [
                           "ファクトの表現",
                           "KnowledgeNode、KnowledgeRelationship、KnowledgeFact",
-                          "三つの区分、型付きの値、前提、定義の版、オブジェクトとトリプルを扱うFactの抽象"
+                          "データと導出の区分、型付きの値、前提、定義の版、オブジェクトとトリプルを扱うFactの抽象"
                         ]
                       },
                       {
@@ -4996,7 +4996,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-10",
                         "cells": [
-                          "見解の確認",
+                          "AI形式知の確認",
                           "Workbenchの提案の登録、確認、承認",
                           "ファクトを根拠として指す形"
                         ]
@@ -5233,7 +5233,7 @@
               {
                 "id": "textus-cncf-inference-architecture-conclusion-p1",
                 "kind": "paragraph",
-                "text": "Textusの推論アーキテクチャは、SIEが管理するIdeaからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です。データ、導出、AIの区分と、根拠、版を保つことで、再現できる結論と、人の確認が必要な見解を分けて扱えます。",
+                "text": "Textusの推論アーキテクチャは、SIEが管理するIdeaからファクトベースを事前に生成し、利用者の権限と用途を含む文脈ごとに、処理用のファクトモデルを作って生成AIやアプリケーションに提供する構成です。データと導出の区分、根拠、版を保ち、確認前のAI形式知をファクトから分けることで、再現できる結論と、人の確認が必要な結論を区別できます。",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-conclusion"
@@ -5569,7 +5569,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-three",
-        "text": "データ・導出・AIに分ける"
+        "text": "ファクトと確認前のAI形式知を分ける"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-conclusion-class",
@@ -5831,15 +5831,15 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",
-        "text": "ファクトと生成AIの結論は、成り立ちによってデータ、導出、AIの三つに区分します"
+        "text": "ファクトは、成り立ちによってデータと導出の二つに区分します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-1",
-        "text": "区分は、記述がどのように得られたかを表します"
+        "text": "区分は、ファクトがどのように得られたかを表します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-2",
-        "text": "記述の三つの区分"
+        "text": "ファクトの区分と確認前のAI形式知"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-3",
@@ -5851,11 +5851,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-class-node-1",
-        "text": "RDF系の推論とルールエンジンは、データと導出だけを前提に受け取ります"
+        "text": "RDF系の推論とルールエンジンは、ファクトだけを前提に受け取ります"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-class-node-2",
-        "text": "生成AIの見解を業務の前提に使うときは、人が確認し、知識側の登録を経てデータにします"
+        "text": "確認前のAI形式知を業務の前提に使うときは、人が確認し、知識側の登録を経てデータのファクトにします"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conflict-node-1",
@@ -6183,7 +6183,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-example-node-3",
-        "text": "生成AIの見解は、データの1920年との食い違いとして検出されます"
+        "text": "生成AIの結論は、データの1920年との食い違いとして検出されます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-example-node-4",

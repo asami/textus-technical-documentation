@@ -244,7 +244,7 @@
                           "Generative AI",
                           "Which edition does the year in the colophon refer to?",
                           "Fact model, term definitions and source material",
-                          "Treated as an opinion until a person confirms it"
+                          "Treated as unconfirmed AI explicit knowledge until a person confirms it"
                         ]
                       }
                     ],
@@ -269,7 +269,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-roles-knowledge",
                     "kind": "paragraph",
-                    "text": "This division is based on SimpleModeling's AI Knowledge Creation Architecture, which sees a dual structure in which people and organizations on one side, and AI on the other, each hold tacit and explicit knowledge. AI tacit knowledge is held inside the AI, for example in trained weights. AI explicit knowledge appears in the explanations, code and structured data that the AI generates. Textus prepares explicit knowledge shared by people and AI as Ideas and facts. Generative AI interprets it with its tacit knowledge and outputs the result as AI explicit knowledge. The knowledge-side guide covers how knowledge grows through the two cycles.",
+                    "text": "This division is based on SimpleModeling's AI Knowledge Creation Architecture, which sees a dual structure in which people and organizations on one side, and AI on the other, each hold tacit and explicit knowledge. AI tacit knowledge is held inside the AI, for example in trained weights. AI explicit knowledge appears in the explanations, code and structured data that the AI generates. Textus prepares explicit knowledge shared by people and AI as Ideas and facts. Generative AI interprets it with its tacit knowledge and outputs the result as AI explicit knowledge. This guide calls the part that no person has confirmed “unconfirmed AI explicit knowledge” and handles it separately from facts. The knowledge-side guide covers how knowledge grows through the two cycles.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-roles"
@@ -693,7 +693,7 @@
                         "cells": [
                           "What it passes on",
                           "An immutable snapshot of the Idea managed by SIE, with its required scope and version fixed",
-                          "Conclusions worth keeping and AI opinions confirmed by a person"
+                          "Conclusions worth keeping and AI explicit knowledge confirmed by a person"
                         ]
                       },
                       {
@@ -1122,7 +1122,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p4",
                     "kind": "paragraph",
-                    "text": "textus-fact-lens provides facts to the outside. It is read-only and has no update operations. Workbench also publishes no operations through MCP, so when an AI opinion is to be kept as a Candidate, the application that received the answer registers it through a public Operation of Workbench. MCP calls run with the user's own permission, so publishing approval would record an AI call as that person's approval. Limiting editing, approval and registration as Information to the human interface preserves human confirmation.",
+                    "text": "textus-fact-lens provides facts to the outside. It is read-only and has no update operations. Workbench also publishes no operations through MCP, so when unconfirmed AI explicit knowledge is to be kept as a Candidate, the application that received the answer registers it through a public Operation of Workbench. MCP calls run with the user's own permission, so publishing approval would record an AI call as that person's approval. Limiting editing, approval and registration as Information to the human interface preserves human confirmation.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -1190,7 +1190,7 @@
               {
                 "id": "textus-cncf-inference-architecture-classes-intro",
                 "kind": "paragraph",
-                "text": "Facts and the conclusions of generative AI are divided by origin into three classes: data, derived and AI. Users, rules and generative AI use the class to decide whether a statement can serve as a premise or needs confirmation.",
+                "text": "Facts are divided by origin into two classes: data and derived. The conclusions of generative AI are not facts and are handled separately as unconfirmed AI explicit knowledge. Users, rules and generative AI use this difference to decide whether a statement can serve as a premise or needs confirmation.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-classes"
@@ -1211,7 +1211,7 @@
             "sections": [
               {
                 "id": "textus-cncf-inference-architecture-three-section",
-                "heading": "Data, Derived and AI",
+                "heading": "Separating Facts from Unconfirmed AI Explicit Knowledge",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-three"
@@ -1241,7 +1241,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p1",
                     "kind": "paragraph",
-                    "text": "The class states how a statement was obtained. The following table shows the origin of each class and the difference in use.",
+                    "text": "The class states how a fact was obtained. The following table shows the two classes of facts and how they differ from unconfirmed AI explicit knowledge.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1265,11 +1265,11 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-t1",
                     "kind": "table",
-                    "caption": "Three classes of statements",
+                    "caption": "Fact classes and unconfirmed AI explicit knowledge",
                     "columns": [
                       {
                         "id": "col-1",
-                        "heading": "Class"
+                        "heading": "Kind"
                       },
                       {
                         "id": "col-2",
@@ -1288,7 +1288,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-three-t1-row-1",
                         "cells": [
-                          "Data",
+                          "Fact: data",
                           "Content recorded in terms, Entities and Information",
                           "As recorded; errors in the record are subject to correction",
                           "Used"
@@ -1297,7 +1297,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-three-t1-row-2",
                         "cells": [
-                          "Derived",
+                          "Fact: derived",
                           "Conclusions that RDF-based inference and the rule engine draw from data and derived facts",
                           "As far as premises, type definitions and rules are correct",
                           "Used"
@@ -1306,8 +1306,8 @@
                       {
                         "id": "textus-cncf-inference-architecture-three-t1-row-3",
                         "cells": [
-                          "AI",
-                          "Opinions, hypotheses and readings by generative AI",
+                          "Unconfirmed AI explicit knowledge",
+                          "Conclusions, hypotheses and readings by generative AI",
                           "Undetermined until confirmed by a person",
                           "Not used"
                         ]
@@ -1334,7 +1334,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p2",
                     "kind": "paragraph",
-                    "text": "The class is attached separately to each attribute, relationship and type rather than to the object as a whole, because for one book the title may be data, the supertype derived, and the colophon reading AI. Human confirmation status is a separate item, and a class is never determined from a numeric confidence score.",
+                    "text": "The class is attached separately to each attribute, relationship and type rather than to the object as a whole, because for one book the title may be data and the supertype derived. A value that generative AI read from the colophon is not placed in the object. Human confirmation status is a separate item, and a class is never determined from a numeric confidence score.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1356,7 +1356,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-three-p3",
                     "kind": "paragraph",
-                    "text": "The fact base contains data and derived facts. Conclusions of generative AI are stored separately in the AI class, together with the identifiers of the facts they consulted. Because they are not used as rule premises, this guide proposes calling them “opinions” rather than facts.",
+                    "text": "The fact base contains data and derived facts. Unconfirmed AI explicit knowledge is stored apart from the fact base, together with the identifiers of the facts it consulted.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-three"
@@ -1404,7 +1404,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-conclusion-class-p1",
                     "kind": "paragraph",
-                    "text": "RDF-based inference and the rule engine receive only data and derived facts as premises, so their conclusions are always derived. The output of generative AI belongs to the AI class even when it consulted well-founded facts.",
+                    "text": "RDF-based inference and the rule engine receive only facts as premises, so their conclusions are always derived. The output of generative AI is unconfirmed AI explicit knowledge even when it consulted facts.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-conclusion-class"
@@ -1426,7 +1426,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-conclusion-class-p2",
                     "kind": "paragraph",
-                    "text": "To use an AI opinion as a business premise, a person confirms it and it becomes data through registration on the knowledge side. The original opinion and the confirmation record are both kept. If a future use passes opinions to rules as they are, the conclusion takes the weakest class among its premises and is therefore classed as AI.",
+                    "text": "To use unconfirmed AI explicit knowledge as a business premise, a person confirms it and it becomes a data fact through registration on the knowledge side. The original output and the confirmation record are both kept. If a future use passes it to rules unconfirmed, the rule's conclusion is also treated as unconfirmed and does not enter the fact base.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-conclusion-class"
@@ -1474,7 +1474,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-conflict-p1",
                     "kind": "paragraph",
-                    "text": "When the same item of the same subject has incompatible values, both statements are kept and the conflict is recorded. The following table shows, for each combination of classes, the value passed to inference and how the conflict is resolved.",
+                    "text": "When the same item of the same subject has incompatible values, both statements are kept and the conflict is recorded. The following table shows, for each combination, the value passed to inference and how the conflict is resolved.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-conflict"
@@ -1539,9 +1539,9 @@
                       {
                         "id": "textus-cncf-inference-architecture-conflict-t1-row-4",
                         "cells": [
-                          "AI and data or derived",
-                          "The data or derived value",
-                          "Present the opinion to a person as a cue to review the record"
+                          "Unconfirmed AI explicit knowledge and a fact",
+                          "The fact",
+                          "Present the AI conclusion to a person as a cue to review the record"
                         ]
                       }
                     ],
@@ -2577,7 +2577,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-dynamic-p3",
                     "kind": "paragraph",
-                    "text": "Conditions are limited to items whose type and range the RuleSet declares, such as a base year. A value that asserts a fact about the target, such as a publication year the AI read from source material, is not accepted. This keeps AI-class values from entering the premises as conditions.",
+                    "text": "Conditions are limited to items whose type and range the RuleSet declares, such as a base year. A value that asserts a fact about the target, such as a publication year the AI read from source material, is not accepted. This keeps unconfirmed AI explicit knowledge from entering the premises as conditions.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -4728,8 +4728,8 @@
                     "id": "textus-cncf-inference-architecture-example-t1-row-5",
                     "cells": [
                       "Reading by generative AI",
-                      "An opinion that this edition is a reprint published in 1950, based on the colophon",
-                      "AI"
+                      "A conclusion that this edition is a reprint published in 1950, based on the colophon",
+                      "Unconfirmed AI explicit knowledge"
                     ]
                   },
                   {
@@ -4771,7 +4771,7 @@
               {
                 "id": "textus-cncf-inference-architecture-example-p2",
                 "kind": "paragraph",
-                "text": "The AI opinion is detected as a conflict with the recorded year 1920. The conclusion that the book is a survey target does not change at that point; the publication year is presented to a person as a premise to confirm. Registration of the correction raises an Event, and the conclusion changes in a new version of the fact base.",
+                "text": "The AI conclusion is detected as a conflict with the recorded year 1920. The conclusion that the book is a survey target does not change at that point; the publication year is presented to a person as a premise to confirm. Registration of the correction raises an Event, and the conclusion changes in a new version of the fact base.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-example"
@@ -4926,7 +4926,7 @@
                         "cells": [
                           "Fact representation",
                           "KnowledgeNode, KnowledgeRelationship and KnowledgeFact",
-                          "Three classes, typed values, premises and definition versions; a Fact abstraction covering objects and triples"
+                          "Data and derived classes, typed values, premises and definition versions; a Fact abstraction covering objects and triples"
                         ]
                       },
                       {
@@ -4996,7 +4996,7 @@
                       {
                         "id": "textus-cncf-inference-architecture-status-t1-row-10",
                         "cells": [
-                          "Confirming AI opinions",
+                          "Confirming AI explicit knowledge",
                           "Proposal registration, review and approval in Workbench",
                           "A form for citing facts as evidence"
                         ]
@@ -5233,7 +5233,7 @@
               {
                 "id": "textus-cncf-inference-architecture-conclusion-p1",
                 "kind": "paragraph",
-                "text": "The Textus inference architecture generates a fact base in advance from the Idea managed by SIE, builds a fact model for processing for each context, including the user's permission and purpose, and provides it to generative AI and applications. Keeping the data, derived and AI classes together with grounds and versions separates reproducible conclusions from opinions that need human confirmation.",
+                "text": "The Textus inference architecture generates a fact base in advance from the Idea managed by SIE, builds a fact model for processing for each context, including the user's permission and purpose, and provides it to generative AI and applications. Keeping the data and derived classes, grounds and versions, and separating unconfirmed AI explicit knowledge from facts, distinguishes reproducible conclusions from those that need human confirmation.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-conclusion"
@@ -5569,7 +5569,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-three",
-        "text": "Data, Derived and AI"
+        "text": "Separating Facts from Unconfirmed AI Explicit Knowledge"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-conclusion-class",
@@ -5831,19 +5831,19 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-classes-node-1",
-        "text": "Facts and the conclusions of generative AI are divided by origin into three classes: data, derived and AI"
+        "text": "Facts are divided by origin into two classes: data and derived"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-1",
-        "text": "The class states how a statement was obtained"
+        "text": "The class states how a fact was obtained"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-2",
-        "text": "Three classes of statements"
+        "text": "Fact classes and unconfirmed AI explicit knowledge"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-3",
-        "text": "The class is attached separately to each attribute, relationship and type rather than to the object as a whole, because for one book the title may be data, the supertype derived, and the colophon reading AI"
+        "text": "The class is attached separately to each attribute, relationship and type rather than to the object as a whole, because for one book the title may be data and the supertype derived"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-three-node-4",
@@ -5851,11 +5851,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-class-node-1",
-        "text": "RDF-based inference and the rule engine receive only data and derived facts as premises, so their conclusions are always derived"
+        "text": "RDF-based inference and the rule engine receive only facts as premises, so their conclusions are always derived"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-class-node-2",
-        "text": "To use an AI opinion as a business premise, a person confirms it and it becomes data through registration on the knowledge side"
+        "text": "To use unconfirmed AI explicit knowledge as a business premise, a person confirms it and it becomes a data fact through registration on the knowledge side"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conflict-node-1",
@@ -6183,7 +6183,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-example-node-3",
-        "text": "The AI opinion is detected as a conflict with the recorded year 1920"
+        "text": "The AI conclusion is detected as a conflict with the recorded year 1920"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-example-node-4",

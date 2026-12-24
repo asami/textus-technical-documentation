@@ -41,8 +41,9 @@ three figures.
   on objects. An RDF triple is another form, written term/predicate/term. The
   connecting part is called a predicate, not a fact as in term/fact. This
   replaces the earlier proposals of a subject, predicate and value and of a
-  subject in the CNCF `Fact`. Calling AI conclusions opinions, not facts, is
-  still a proposal.
+  subject in the CNCF `Fact`.
+- Conclusions of generative AI are not facts. They are called unconfirmed AI
+  explicit knowledge. Facts have two classes, data and derived.
 - The fact base keeps statements, and SIE assembles them into objects by
   subject. Each item keeps its class and grounds, and conclusions return as
   statements. The current CNCF `Fact` can carry a Record, but expressions in
@@ -53,8 +54,8 @@ three figures.
 
 ## Choices made while drafting, awaiting review
 
-- AI opinions are not rule premises. A person confirms them and they return as
-  data through knowledge-side registration.
+- Unconfirmed AI explicit knowledge is not a rule premise. A person confirms
+  it and it returns as data through knowledge-side registration.
 - The context-independent facts held by SIE are called the fact base, a
   provisional term. The generated fact base is a rebuildable derivative held by version in
   KnowledgeWorkingSet form, outside approved Knowledge storage. A DataStore is
@@ -67,7 +68,8 @@ three figures.
   provisional.
 - Letting generative AI call MCP in new applications requires a revision of the
   Textus AI Phase 7 policy.
-- An application registers an AI opinion as a Candidate through a public
+- An application registers unconfirmed AI explicit
+  knowledge as a Candidate through a public
   Workbench Operation. Registration, editing and approval are not published
   through MCP.
 - The Operation called fixes the purpose. Client input supplies only targets,
