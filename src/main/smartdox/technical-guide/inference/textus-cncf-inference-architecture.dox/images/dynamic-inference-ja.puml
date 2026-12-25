@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Hiragino Sans
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 150
+participant "生成AI" as ai
+participant "textus-fact-lens（新設予定）\n（CNCFで認証・認可）" as op
+participant "ルールエンジン\n（CNCF）" as rule
+== FactSceneの取得 ==
+ai -> op : 用語または識別子を指定
+op -> op : 文脈を組み立てる
+op -> op : FactSpaceから参照できるものを選び、\nFactSceneを切り出す
+op --> ai : 値、状態、区分、根拠、版
+== 動的な推論 ==
+ai -> op : 対象、RuleSet、条件を指定
+op -> op : 文脈と、許可された規則を確認
+op -> rule : 参照できる前提と条件を渡す
+rule -> rule : 規則を評価する
+rule --> op : 結論と根拠
+op --> ai : 結論、区分、根拠、条件、版
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Hiragino Sans
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 150
+participant "Generative AI" as ai
+participant "textus-fact-lens (to be created)\n(authenticated and authorized by CNCF)" as op
+participant "Rule engine\n(CNCF)" as rule
+== FactScene retrieval ==
+ai -> op : Specify a term or identifier
+op -> op : Assemble the context
+op -> op : Select readable facts in FactSpace\nand cut out the FactScene
+op --> ai : Value, state, class, grounds, version
+== Dynamic inference ==
+ai -> op : Specify targets, RuleSet and conditions
+op -> op : Check context and admitted rules
+op -> rule : Pass readable premises and conditions
+rule -> rule : Evaluate rules
+rule --> op : Conclusions and grounds
+op --> ai : Conclusion, class, grounds, conditions, version
+@enduml

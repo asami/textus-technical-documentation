@@ -1,0 +1,32 @@
+{
+  "schema": "cozy.document-project.v2",
+  "id": "textus-cncf-inference-architecture",
+  "workflow": {
+    "schema": "cozy.document-workflow.v2",
+    "id": "document-production"
+  },
+  "profile": "standard",
+  "language": "ja",
+  "workspace": {
+    "kind": "directory"
+  },
+  "contentCore": "content/core.yaml",
+  "activeOptionalWorkProducts": [],
+  "semanticScope": {
+    "id": "textus-cncf-inference-architecture",
+    "localeVariants": [
+      {
+        "project": "textus-cncf-inference-architecture",
+        "language": "ja",
+        "contentCore": "textus-cncf-inference-architecture",
+        "workProducts": []
+      },
+      {
+        "project": "textus-cncf-inference-architecture",
+        "language": "en",
+        "contentCore": "textus-cncf-inference-architecture",
+        "workProducts": []
+      }
+    ]
+  }
+}

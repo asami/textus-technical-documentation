@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Hiragino Sans
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 150
+top to bottom direction
+skinparam nodesep 60
+skinparam ranksep 55
+package "事前の段（textus-fact-lensがFactSpaceを構築）" as adv {
+component "IdeaSpaceのスナップショット（SIEが提供）\n用語・Entity・Information" as snap #F8F2E7
+component "SIEの検索\n型や関係の意味から導いた内容を加える" as rdf #EEF5FA
+component "ルールエンジン（CNCF）" as rule #EEF5FA
+snap -down-> rdf : 共通の基準を条件に検索
+rdf -down-> rule : 記録・導出
+}
+component "FactSpace（版付き、文脈に依らない）\nファクト：オブジェクト・トリプル" as fm #EEF4ED
+rule -down-> fm : ルールでファクトを拡張
+package "問いの段" as q {
+component "textus-fact-lens（新設予定）\n文脈と興味でFactSceneを切り出す" as cncf #F3EDF7
+component "動的な推論\nルールエンジン" as dyn #EEF5FA
+component "生成AI\n問いと用語を受け取る" as ai #F8F2E7
+cncf <-right-> dyn : 参照できる前提と結論
+cncf <-down-> ai : MCP\nFactScene
+}
+fm -down-> cncf : 利用者が参照できるファクト
+component "回答の照合と、人の確認" as check #F3EDF7
+ai -down-> check : 主張と根拠
+@enduml
