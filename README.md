@@ -103,6 +103,6 @@ HAガイドは同期・権限制御・切替えの詳細を担当し、Security�
 - [BoKからドメイン・モデルを設計する](src/main/smartdox/technical-guide/knowledge-modeling/textus-cncf-knowledge-modeling.dox/README.md)：BoK・業務知識、文芸モデル、CML、Cozyによる具体化を接続する。
 - [Entityを知識として扱う](src/main/smartdox/technical-guide/entity-knowledge/textus-cncf-entity-knowledge.dox/README.md)：Entity、Information、知識表現、検索・AI提供を、識別・出典・参照権限を保って接続する。
 
-- [推論アーキテクチャ](src/main/smartdox/technical-guide/inference/textus-cncf-inference-architecture.dox/README.md)：RDF系の推論、ルールエンジン、生成AIを、区分・根拠・参照権限を保つファクトモデルで接続する。2026-12-24にCore・日英本文・図を初稿として作成。確認HTML・PDFは未生成。
+- [推論アーキテクチャ](src/main/smartdox/technical-guide/inference/textus-cncf-inference-architecture.dox/README.md)：RDF系の推論、ルールエンジン、生成AIを、区分・根拠・参照権限を保つファクトで接続する。2026-12-24にCore・日英本文・図を初稿として作成。確認HTML・PDFは未生成。
 
 「BoKからドメイン・モデルを設計する」と「Entityを知識として扱う」は、2026-11-03にCore・日英本文・対応表を初稿として作成。全体像・DDD・CMLにも接続説明を追記した。この変更を含む確認HTML・PDFは未生成。既存PDFの配置状況は上記の過去の生成状態を示す。

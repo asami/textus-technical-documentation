@@ -10,10 +10,10 @@ skinparam dpi 150
 participant "生成AI" as ai
 participant "textus-fact-lens（新設予定）\n（CNCFで認証・認可）" as op
 participant "ルールエンジン\n（CNCF）" as rule
-== ファクトモデルの取得 ==
+== FactSceneの取得 ==
 ai -> op : 用語または識別子を指定
 op -> op : 文脈を組み立てる
-op -> op : FactSpaceから参照できるものを選び、\nファクトモデルを切り出す
+op -> op : FactSpaceから参照できるものを選び、\nFactSceneを切り出す
 op --> ai : 値、状態、区分、根拠、版
 == 動的な推論 ==
 ai -> op : 対象、RuleSet、条件を指定

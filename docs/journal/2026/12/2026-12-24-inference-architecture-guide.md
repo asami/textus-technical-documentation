@@ -16,8 +16,8 @@ three figures.
 - Place terms (BoK), Entities and Information under one abstract
   model, named Idea (it was called Knowledge in earlier drafts). The
   knowledge-side guide defines that part and this guide refers to it.
-- Generate the fact model in advance, retrieve it through MCP, and also infer
-  dynamically. Integrate the fact model with the security model.
+- Generate facts in advance, retrieve them through MCP, and also infer
+  dynamically. Integrate facts with the security model.
 - Keep the rule engine separate from the state machine and from middleware
   functions owned by CNCF.
 
@@ -30,7 +30,7 @@ three figures.
   as rules derive new facts from existing ones.
 - `textus-fact-lens`, a component yet to be created (the name is decided),
   builds FactSpace internally by applying criteria common to everyone, and cuts
-  out a fact model by the user's context and interests. The result is available
+  out a FactScene by the user's context and interests. The result is available
   through MCP. It publishes no update operations. Workbench does not publish MCP.
 - The guide opens with the core flow: Ideas are the input, facts are built from
   them, and the facts are the basis of generative AI's reasoning. Idea covers
@@ -52,9 +52,10 @@ three figures.
   Each item keeps its class and grounds, and conclusions return as statements.
   The current CNCF `Fact` can carry a Record, but expressions in the built-in
   evaluator cannot refer to its attributes.
-- The structure has three stages: IdeaSpace, FactSpace and the fact model. The
+- The structure has three stages: IdeaSpace, FactSpace and FactScene. The
   latter two are above IdeaSpace and not part of it. The name
-  fact model is awaiting confirmation.
+  FactScene is decided and replaces fact model: the scene seen when FactSpace is
+  viewed through textus-fact-lens in a given context.
 
 ## Choices made while drafting, awaiting review
 
@@ -64,7 +65,9 @@ three figures.
   form, outside approved Knowledge storage. A DataStore is added when several
   runtimes share it. Its version includes the reference time for validity
   periods, so questions about a past date use a separate version.
-- RDF-based inference is not a separate operation. SIE search returns results
+- The user decided that SIE holds the function that joins RDF information to
+  make new facts. Its form as search, not a separate operation, was proposed to
+  the user. SIE search returns results
   that take the meaning of types and relationships into account, distinguishes
   recorded items from derived ones and returns the premises of the latter.
   Common criteria are passed as search conditions, so nothing is derived from
@@ -89,7 +92,7 @@ three figures.
   through MCP.
 - The Operation called fixes the purpose. Client input supplies only targets,
   terms and conditions and cannot widen the readable scope.
-- A fact model is reused only when its context and FactSpace version are all the
+- A FactScene is reused only when its context and FactSpace version are all the
   same, with readability checked again.
 - Following the 2026-11-15 plan, Workbench owns the Candidate and Information
   lifecycle and CNCF owns persistence. Workbench covers operations on
@@ -97,10 +100,13 @@ three figures.
   Workbench implementation. The structure is closed within Textus; upper-level
   applications are external systems that use public Operations.
 - Each owner of a canonical source builds its part of Idea and passes it to
-  SIE: textus-bok for terms and CNCF for Information. The user approved this
+  SIE: textus-bok for terms and CNCF for Information and Entities. The user approved this
   Idea-centered architecture. It keeps the existing dependency from textus-bok
   to SIE. SIE connects the parts, makes correspondences across sources and
-  manages the whole. Who builds the Idea for Entities is open. IdeaSpace is not
+  manages the whole. CNCF also builds the Idea
+  for Entities, as the user decided. A common conversion from Entity class
+  definitions, limited to Entities and attributes declared by their owner, is a
+  proposal. IdeaSpace is not
   edited directly but rebuilt from its canonical sources; this rule is a
   proposal. The knowledge-side guide defines Idea and its normalization rules.
 - The standard rule model is the object form of the CML rule descriptions. The

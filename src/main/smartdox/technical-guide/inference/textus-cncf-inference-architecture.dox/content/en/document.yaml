@@ -56,7 +56,7 @@
           {
             "id": "textus-cncf-inference-architecture-summary-2",
             "kind": "paragraph",
-            "text": "Chapters 1 and 2 give the purpose and the overall structure, and Chapter 3 defines the classes of facts. Chapter 4 covers advance building of FactSpace, Chapter 5 covers building a fact model for the user's context and providing it through MCP, and Chapter 6 covers integration with the security model. Chapters 7 and 8 connect the engines and generative AI, and Chapter 9 works through a book example. The architecture described here is a design proposal; Chapter 10 maps it to existing mechanisms and the implementation still required.",
+            "text": "Chapters 1 and 2 give the purpose and the overall structure, and Chapter 3 defines the classes of facts. Chapter 4 covers advance building of FactSpace, Chapter 5 covers building a FactScene, the scene of facts that suits the user's context, and providing it through MCP, and Chapter 6 covers integration with the security model. Chapters 7 and 8 connect the engines and generative AI, and Chapter 9 works through a book example. The architecture described here is a design proposal; Chapter 10 maps it to existing mechanisms and the implementation still required.",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture"
@@ -243,7 +243,7 @@
                         "cells": [
                           "Generative AI",
                           "Which edition does the year in the colophon refer to?",
-                          "Fact model, term definitions and source material",
+                          "FactScene, term definitions and source material",
                           "Treated as unconfirmed AI explicit knowledge until a person confirms it"
                         ]
                       }
@@ -317,7 +317,7 @@
               },
               {
                 "id": "textus-cncf-inference-architecture-shared-section",
-                "heading": "Using the Fact Model as Common Ground",
+                "heading": "Using Facts as Common Ground",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-shared"
@@ -391,7 +391,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-shared-p1",
                     "kind": "paragraph",
-                    "text": "The architecture has three stages: IdeaSpace, FactSpace and the fact model. Idea is the common model that abstracts terms, Entities and Information. It represents what each of them refers to, regardless of whether its form is a term, an individual or a description. The name is used separately from its everyday sense of a thought or inspiration. IdeaSpace is the whole formed by connecting terms, Entities and Information as Ideas. FactSpace is the whole set of facts built by applying criteria common to everyone to IdeaSpace, including facts derived by inference. A fact model is a set of facts for processing, cut out of FactSpace to suit a user's context and interests. It is organized by object, and each attribute or association item has its value, class, grounds and version.",
+                    "text": "The architecture has three stages: IdeaSpace, FactSpace and FactScene. Idea is the common model that abstracts terms, Entities and Information. It represents what each of them refers to, regardless of whether its form is a term, an individual or a description. The name is used separately from its everyday sense of a thought or inspiration. IdeaSpace is the whole formed by connecting terms, Entities and Information as Ideas. FactSpace is the whole set of facts built by applying criteria common to everyone to IdeaSpace, including facts derived by inference. The component textus-fact-lens acts as a lens through which FactSpace is viewed in a given context, and the scene it yields is called a FactScene. A FactScene is a set of facts for processing, cut out of FactSpace to suit a user's context and interests. The same FactSpace yields different FactScenes in different contexts. It is organized by object, and each attribute or association item has its value, class, grounds and version.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-shared"
@@ -461,7 +461,7 @@
               {
                 "id": "textus-cncf-inference-architecture-overview-intro",
                 "kind": "paragraph",
-                "text": "The inference side takes Idea, as defined by the knowledge side, as its input. It is responsible for building FactSpace in advance, cutting out and providing fact models for each context, and checking the AI's answers. textus-semantic-integration-engine (SIE) receives the Idea built by each owner of a canonical source, builds IdeaSpace by establishing the correspondences in meaning between them, and provides search over it. SIE specializes in building and searching knowledge and does not use the rule engine. textus-fact-lens, a component yet to be created, builds FactSpace internally by applying common criteria and inference to IdeaSpace and cuts out a fact model to suit the context, including the user's permission and interests. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.",
+                "text": "The inference side takes Idea, as defined by the knowledge side, as its input. It is responsible for building FactSpace in advance, cutting out and providing FactScenes for each context, and checking the AI's answers. textus-semantic-integration-engine (SIE) receives the Idea built by each owner of a canonical source, builds IdeaSpace by establishing the correspondences in meaning between them, and provides search over it. SIE specializes in building and searching knowledge and does not use the rule engine. textus-fact-lens, a component yet to be created, builds FactSpace internally by applying common criteria and inference to IdeaSpace and cuts out a FactScene to suit the context, including the user's permission and interests. CNCF provides the rule engine function, Operation execution, authorization and MCP publication.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-overview"
@@ -515,7 +515,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p1",
                     "kind": "paragraph",
-                    "text": "The flow has two stages: work done in advance and work done after a question arrives. The following figure shows how a fact model for each context is cut out of a FactSpace that does not depend on context.",
+                    "text": "The flow has two stages: work done in advance and work done after a question arrives. The following figure shows how a FactScene for each context is cut out of a FactSpace that does not depend on context.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -542,7 +542,7 @@
                     "kind": "figure",
                     "asset": "images/inference-overview-en.png",
                     "caption": "Flow from Idea to the generative AI answer",
-                    "alt": "In the advance stage, SIE builds IdeaSpace by connecting the Idea received from the owners of the canonical sources. textus-fact-lens searches its snapshot by common criteria, receives recorded content and content derived by RDF-based inference, and builds FactSpace by adding the conclusions of the rule engine. In the question stage, textus-fact-lens cuts out a fact model within the readable scope to suit a context authenticated and authorized by CNCF. Generative AI receives it through MCP and requests dynamic inference when needed.",
+                    "alt": "In the advance stage, SIE builds IdeaSpace by connecting the Idea received from the owners of the canonical sources. textus-fact-lens searches its snapshot by common criteria, receives recorded content and content derived by RDF-based inference, and builds FactSpace by adding the conclusions of the rule engine. In the question stage, textus-fact-lens cuts out a FactScene within the readable scope to suit a context authenticated and authorized by CNCF. Generative AI receives it through MCP and requests dynamic inference when needed.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -564,7 +564,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p2",
                     "kind": "paragraph",
-                    "text": "In the advance stage, SIE builds IdeaSpace and passes an Idea snapshot that fixes its version. textus-fact-lens searches the snapshot with the criteria as conditions, adds conclusions from the rule engine using the results as premises, and keeps the result as a versioned FactSpace. In the question stage, it cuts a fact model out of FactSpace to suit the context and performs dynamic inference only when the advance conclusions are insufficient.",
+                    "text": "In the advance stage, SIE builds IdeaSpace and passes an Idea snapshot that fixes its version. textus-fact-lens searches the snapshot with the criteria as conditions, adds conclusions from the rule engine using the results as premises, and keeps the result as a versioned FactSpace. In the question stage, it cuts a FactScene out of FactSpace to suit the context and performs dynamic inference only when the advance conclusions are insufficient.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -608,7 +608,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-path-p3",
                     "kind": "paragraph",
-                    "text": "textus-fact-lens directs the building of FactSpace. This guide proposes that RDF-based inference not be a separate operation; instead, SIE search returns results that take the meaning of types and relationships into account and distinguishes recorded items from derived ones. Processing starts from CNCF Operations and Jobs, and textus-fact-lens records which search or rule produced each conclusion and from which version of the definitions. Conclusions go into FactSpace and are not mixed into IdeaSpace.",
+                    "text": "textus-fact-lens directs the building of FactSpace. RDF-based inference is not a separate operation; SIE search joins the information in IdeaSpace according to the meaning of types and relationships and returns results from which new facts are made. It distinguishes recorded items from derived ones. Processing starts from CNCF Operations and Jobs, and textus-fact-lens records which search or rule produced each conclusion and from which version of the definitions. Conclusions go into FactSpace and are not mixed into IdeaSpace.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-path"
@@ -752,7 +752,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-boundary-p2",
                     "kind": "paragraph",
-                    "text": "IdeaSpace is not edited directly; it is rebuilt after the canonical source is corrected. FactSpace and the fact model are stages above IdeaSpace, built from it and not part of it. All three are derivatives that can be rebuilt, so they need no approval of their own. What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation. Inference results never rewrite the canonical terms, Entities or Information directly.",
+                    "text": "IdeaSpace is not edited directly; it is rebuilt after the canonical source is corrected. FactSpace and FactScene are stages above IdeaSpace, built from it and not part of it. All three are derivatives that can be rebuilt, so they need no approval of their own. What the inference side returns is received by the knowledge side as a Candidate and becomes Information after confirmation. Inference results never rewrite the canonical terms, Entities or Information directly.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-boundary"
@@ -819,7 +819,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p1",
                     "kind": "paragraph",
-                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE builds IdeaSpace, textus-fact-lens holds FactSpace and provides a fact model to suit the context, and textus-knowledge-workbench (Workbench) handles operations on Information and its Candidates. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.",
+                    "text": "Generative AI sees a single entry point: the MCP endpoint published by CNCF. Behind it, SIE builds IdeaSpace, textus-fact-lens holds FactSpace and provides a FactScene to suit the context, and textus-knowledge-workbench (Workbench) handles operations on Information and its Candidates. The following figure shows where MCP, SPIs and Events connect the components, and where systems that use Textus from outside connect.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -843,7 +843,7 @@
                     "kind": "figure",
                     "asset": "images/component-contacts-en.png",
                     "caption": "Connections among the Textus components",
-                    "alt": "Generative AI through MCP and systems outside Textus through public Operations pass the CNCF entry points. Behind them, textus-fact-lens cuts a fact model out of FactSpace, and Workbench handles Candidate work. To build FactSpace, textus-fact-lens asks SIE to search an Idea snapshot and CNCF to evaluate rules. Content approved by a person in Workbench is stored as Information. textus-bok builds the Idea for terms and CNCF builds the Idea for Information, and each passes it to SIE. SIE connects them and updates IdeaSpace.",
+                    "alt": "Generative AI through MCP and systems outside Textus through public Operations pass the CNCF entry points. Behind them, textus-fact-lens cuts a FactScene out of FactSpace, and Workbench handles Candidate work. To build FactSpace, textus-fact-lens asks SIE to search an Idea snapshot and CNCF to evaluate rules. Content approved by a person in Workbench is stored as Information. textus-bok builds the Idea for terms and CNCF builds the Idea for Information and Entities, and each passes it to SIE. SIE connects them and updates IdeaSpace.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -917,9 +917,9 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-1",
                         "cells": [
                           "Generative AI to textus-fact-lens",
-                          "MCP: terms, targets and conditions in; fact model out",
+                          "MCP: terms, targets and conditions in; FactScene out",
                           "CNCF /mcp and Operation authorization",
-                          "Operations that retrieve the fact model",
+                          "Operations that retrieve the FactScene",
                           "Operation entry and each fact"
                         ]
                       },
@@ -927,9 +927,9 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-2",
                         "cells": [
                           "External systems to textus-fact-lens and Workbench",
-                          "Public Operations: use of the fact model, Candidate registration and editing, and human approval",
+                          "Public Operations: use of the FactScene, Candidate registration and editing, and human approval",
                           "Candidate operations in Workbench",
-                          "Operations that retrieve the fact model",
+                          "Operations that retrieve the FactScene",
                           "Operation entry, approver permission and each fact"
                         ]
                       },
@@ -947,9 +947,9 @@
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-4",
                         "cells": [
                           "CNCF to SIE",
-                          "SPI: a Job builds the Idea for Information and passes it with its version; updates of type definitions are also reported",
+                          "SPI: a Job builds the Idea for Information and Entities and passes it with its version; updates of type definitions are also reported",
                           "SPI selection and binding; conversion of Information into the Knowledge model",
-                          "IdeaSpace contract (update and status)",
+                          "IdeaSpace contract (update and status) and common conversion of Entities",
                           "Service permission"
                         ]
                       },
@@ -1006,10 +1006,10 @@
                       {
                         "id": "textus-cncf-inference-architecture-contacts-t1-row-10",
                         "cells": [
-                          "Information updates to a CNCF Job",
-                          "Event: changed object and version; it starts the Job that rebuilds the Idea for Information",
+                          "Information and Entity updates to a CNCF Job",
+                          "Event: changed object and version; it starts the Job that rebuilds the Idea for it",
                           "CNCF Events and Jobs",
-                          "Change Events from Workbench",
+                          "Change Events from Workbench for Information and from CNCF persistence for Entities",
                           "Service permission; user permission at retrieval"
                         ]
                       }
@@ -1035,7 +1035,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p2b",
                     "kind": "paragraph",
-                    "text": "Idea types are defined in a shared place on the basis of CNCF's Knowledge model types, so that they belong to no particular component. SIE makes the correspondences that cross canonical sources, such as whether a term and an Entity refer to the same object. Which component builds the Idea for Entities is still to be defined.",
+                    "text": "Idea types are defined in a shared place on the basis of CNCF's Knowledge model types, so that they belong to no particular component. SIE makes the correspondences that cross canonical sources, such as whether a term and an Entity refer to the same object. CNCF builds the Idea for Entities. This guide proposes that CNCF read attributes, associations and generalization from the Entity class definitions and convert them through a common mechanism instead of a separate conversion in each component that holds Entities. Only the Entities and attributes declared by the owning component are included.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -1652,7 +1652,7 @@
               {
                 "id": "textus-cncf-inference-architecture-generation-criteria",
                 "kind": "paragraph",
-                "text": "Only criteria common to everyone are applied to FactSpace: the IdeaSpace version used, the validity period, confirmation status, and the type definitions and rules applied. The user's permission, purpose and interests are applied when a fact model is cut out of FactSpace. One FactSpace can therefore be shared by users with different contexts. A question about a past date uses a separate version built with that date as its reference time.",
+                "text": "Only criteria common to everyone are applied to FactSpace: the IdeaSpace version used, the validity period, confirmation status, and the type definitions and rules applied. The user's permission, purpose and interests are applied when a FactScene is cut out of FactSpace. One FactSpace can therefore be shared by users with different contexts. A question about a past date uses a separate version built with that date as its reference time.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-generation"
@@ -1891,7 +1891,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hold-p3",
                     "kind": "paragraph",
-                    "text": "textus-fact-lens holds FactSpace, using CNCF's KnowledgeWorkingSet as its form. It keeps statements of attributes and relationships, which are assembled into objects when rules are evaluated or facts are provided. Its versions do not depend on users or uses; a fact model for each context is built separately, as the next chapter describes. Initially each version is kept in runtime memory and rebuilt from IdeaSpace after a restart. A DataStore for derivatives is added when several runtimes need to share the same version.",
+                    "text": "textus-fact-lens holds FactSpace, using CNCF's KnowledgeWorkingSet as its form. It keeps statements of attributes and relationships, which are assembled into objects when rules are evaluated or facts are provided. Its versions do not depend on users or uses; a FactScene for each context is built separately, as the next chapter describes. Initially each version is kept in runtime memory and rebuilt from IdeaSpace after a restart. A DataStore for derivatives is added when several runtimes need to share the same version.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hold"
@@ -2013,7 +2013,7 @@
           },
           {
             "id": "textus-cncf-inference-architecture-mcp-section",
-            "heading": "Building a Fact Model from Context and Providing It through MCP",
+            "heading": "Building a FactScene from Context and Providing It through MCP",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture-mcp"
@@ -2033,7 +2033,7 @@
               {
                 "id": "textus-cncf-inference-architecture-mcp-intro",
                 "kind": "paragraph",
-                "text": "textus-fact-lens cuts a fact model out of FactSpace to suit the application context and the user's interests, and provides it to generative AI through MCP and to applications through public Operations. When the advance conclusions are insufficient, it performs dynamic inference with permitted rules.",
+                "text": "textus-fact-lens cuts a FactScene out of FactSpace to suit the application context and the user's interests, and provides it to generative AI through MCP and to applications through public Operations. When the advance conclusions are insufficient, it performs dynamic inference with permitted rules.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-mcp"
@@ -2054,7 +2054,7 @@
             "sections": [
               {
                 "id": "textus-cncf-inference-architecture-context-section",
-                "heading": "Building a Fact Model from the Application Context",
+                "heading": "Building a FactScene from the Application Context",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-context"
@@ -2096,7 +2096,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-context-p1",
                     "kind": "paragraph",
-                    "text": "The scope and form of a fact model depend on who is working, for what purpose, on which target and as of when. textus-fact-lens assembles this context from the CNCF execution context and the Operation definition. The following table shows each element and what determines it.",
+                    "text": "The scope and form of a FactScene depend on who is working, for what purpose, on which target and as of when. textus-fact-lens assembles this context from the CNCF execution context and the Operation definition. The following table shows each element and what determines it.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-context"
@@ -2136,7 +2136,7 @@
                       },
                       {
                         "id": "col-3",
-                        "heading": "Effect on the fact model"
+                        "heading": "Effect on the FactScene"
                       },
                       {
                         "id": "col-4",
@@ -2264,7 +2264,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-context-p4",
                     "kind": "paragraph",
-                    "text": "The fact model for the same target changes with the context. The following table shows a hypothetical example in which Book B is handled in three contexts.",
+                    "text": "The FactScene for the same target changes with the context. The following table shows a hypothetical example in which Book B is handled in three contexts.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-context"
@@ -2286,7 +2286,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-context-t2",
                     "kind": "table",
-                    "caption": "Fact models of Book B in different contexts",
+                    "caption": "FactScenes of Book B in different contexts",
                     "columns": [
                       {
                         "id": "col-1",
@@ -2348,7 +2348,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-context-p5",
                     "kind": "paragraph",
-                    "text": "Each item of an object in the fact model separates its typed value from its state, which is value present, cannot be confirmed or conflicting. Processing therefore does not mistake a missing value for a negative one. Lists always state that they cover the readable scope.",
+                    "text": "Each item of an object in the FactScene separates its typed value from its state, which is value present, cannot be confirmed or conflicting. Processing therefore does not mistake a missing value for a negative one. Lists always state that they cover the readable scope.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-context"
@@ -2370,7 +2370,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-context-p6",
                     "kind": "paragraph",
-                    "text": "Cutting out a fact model adds no new conclusion and passes on class, grounds and versions as they are in FactSpace. When a new conclusion is needed, such as a judgment on a count, it is defined as a rule and derived by advance or dynamic inference. A fact model is reused only when the user, permission, purpose, target, interests, conditions, time and FactSpace version are all the same, and readability is checked again before it is returned.",
+                    "text": "Cutting out a FactScene adds no new conclusion and passes on class, grounds and versions as they are in FactSpace. When a new conclusion is needed, such as a judgment on a count, it is defined as a rule and derived by advance or dynamic inference. A FactScene is reused only when the user, permission, purpose, target, interests, conditions, time and FactSpace version are all the same, and readability is checked again before it is returned.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-context"
@@ -2606,7 +2606,7 @@
                     "kind": "figure",
                     "asset": "images/dynamic-inference-en.png",
                     "caption": "Sequence of retrieval and dynamic inference through MCP",
-                    "alt": "A textus-fact-lens Operation receives the AI's request after CNCF authorization. It selects from FactSpace only what the user can read and returns the resulting fact model. For dynamic inference, it passes only readable premises to the rule engine and returns the conclusions with class and grounds.",
+                    "alt": "A textus-fact-lens Operation receives the AI's request after CNCF authorization. It selects from FactSpace only what the user can read and returns the resulting FactScene. For dynamic inference, it passes only readable premises to the rule engine and returns the conclusions with class and grounds.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-dynamic"
@@ -2894,7 +2894,7 @@
           },
           {
             "id": "textus-cncf-inference-architecture-security-section",
-            "heading": "Integrating the Fact Model with the Security Model",
+            "heading": "Integrating Facts with the Security Model",
             "coreRefs": {
               "steps": [
                 "textus-cncf-inference-architecture-security"
@@ -2914,7 +2914,7 @@
               {
                 "id": "textus-cncf-inference-architecture-security-intro",
                 "kind": "paragraph",
-                "text": "Every fact in the fact model can be traced to its source object and premises. This connection lets the read permissions defined for business data apply to inferred conclusions and AI answers as well.",
+                "text": "Every fact in the FactScene can be traced to its source object and premises. This connection lets the read permissions defined for business data apply to inferred conclusions and AI answers as well.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-security"
@@ -2962,7 +2962,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-benefit-p1",
                     "kind": "paragraph",
-                    "text": "When documents or search results are passed directly to generative AI, it becomes difficult to separate the content by user permission afterwards. In the fact model, information is divided into facts, each corresponding to a source Entity or Information. CNCF can decide readability at this unit.",
+                    "text": "When documents or search results are passed directly to generative AI, it becomes difficult to separate the content by user permission afterwards. In the FactScene, information is divided into facts, each corresponding to a source Entity or Information. CNCF can decide readability at this unit.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-benefit"
@@ -3783,7 +3783,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-uses-p1",
                     "kind": "paragraph",
-                    "text": "The rule engine is used not only to build FactSpace but also for business decisions in Operations. In both cases the engine handles facts, and a fact model is one of their sources. This guide proposes sharing the one engine in CNCF and separating RuleSets by use. The following table shows the purpose and the destination of conclusions for each component that uses it.",
+                    "text": "The rule engine is used not only to build FactSpace but also for business decisions in Operations. In both cases the engine handles facts, and a FactScene is one of their sources. This guide proposes sharing the one engine in CNCF and separating RuleSets by use. The following table shows the purpose and the destination of conclusions for each component that uses it.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-uses"
@@ -4441,7 +4441,7 @@
               {
                 "id": "textus-cncf-inference-architecture-ai-intro",
                 "kind": "paragraph",
-                "text": "Generative AI receives a prompt containing the question and terms that appear in the fact model. It retrieves values, relationships and grounds through MCP, and CNCF compares the claims in its answer with the facts.",
+                "text": "Generative AI receives a prompt containing the question and terms that appear in the FactScene. It retrieves values, relationships and grounds through MCP, and CNCF compares the claims in its answer with the facts.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-ai"
@@ -4464,7 +4464,7 @@
             "sections": [
               {
                 "id": "textus-cncf-inference-architecture-prompt-section",
-                "heading": "Writing Prompts with Terms from the Fact Model",
+                "heading": "Writing Prompts with Terms from the FactScene",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-prompt"
@@ -4494,7 +4494,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-prompt-p1",
                     "kind": "paragraph",
-                    "text": "Prompt terms are chosen from a fact model built for the writer's context, including terms produced by advance inference. Each term is bound to an identifier and version as well as its wording. The following table shows kinds of terms and what they are bound to.",
+                    "text": "Prompt terms are chosen from a FactScene built for the writer's context, including terms produced by advance inference. Each term is bound to an identifier and version as well as its wording. The following table shows kinds of terms and what they are bound to.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-prompt"
@@ -4587,7 +4587,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-prompt-p2",
                     "kind": "paragraph",
-                    "text": "When a word has several meanings, the writer is shown the candidates and the chosen meaning's identifier is bound. A word absent from the fact model is marked as unregistered, with similar terms offered. If it is used in the business, it is referred to term registration on the knowledge side.",
+                    "text": "When a word has several meanings, the writer is shown the candidates and the chosen meaning's identifier is bound. A word absent from the FactScene is marked as unregistered, with similar terms offered. If it is used in the business, it is referred to term registration on the knowledge side.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-prompt"
@@ -5071,7 +5071,7 @@
               {
                 "id": "textus-cncf-inference-architecture-realization-intro",
                 "kind": "paragraph",
-                "text": "This design combines CNCF's knowledge model, rule engine, Operations, MCP publication and authorization. What must be added is the processing that connects them through the fact model.",
+                "text": "This design combines CNCF's knowledge model, rule engine, Operations, MCP publication and authorization. What must be added is the processing that connects them through the FactScene.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-realization"
@@ -5167,7 +5167,7 @@
                         "cells": [
                           "Building and managing Idea",
                           "CNCF Knowledge model types and InformationToKnowledgeProjection; replaceDataset, through which textus-bok passes terms to SIE",
-                          "Shared Idea types, conversion of terms and relationships in textus-bok, operations to pass Idea, correspondences and versioning of IdeaSpace in SIE, and a decision on which component builds the Idea for Entities"
+                          "Shared Idea types, conversion of terms and relationships in textus-bok, operations to pass Idea, correspondences and versioning of IdeaSpace in SIE, and conversion of Entities in CNCF with declaration of what is included"
                         ]
                       },
                       {
@@ -5346,7 +5346,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-phase7-p3",
                     "kind": "paragraph",
-                    "text": "Conditions for the revision include admission of Operations and RuleSets, use of the user's own permission, call limits and records of retrieved facts. Until then, CNCF can call the same Operations first and pass their results as input, allowing the fact model and permission functions to be implemented ahead of the revision.",
+                    "text": "Conditions for the revision include admission of Operations and RuleSets, use of the user's own permission, call limits and records of retrieved facts. Until then, CNCF can call the same Operations first and pass their results as input, allowing the FactScene and permission functions to be implemented ahead of the revision.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-phase7"
@@ -5394,7 +5394,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-steps-p1",
                     "kind": "paragraph",
-                    "text": "The first stage uses the book example to connect the Idea built by the owners of canonical sources into IdeaSpace in SIE, build FactSpace in textus-fact-lens and verify classes, grounds and versions. The next adds Operations that cut out a fact model to suit the context and verifies the readable facts and disclosure of derived facts for different users and purposes.",
+                    "text": "The first stage uses the book example to connect the Idea built by the owners of canonical sources into IdeaSpace in SIE, build FactSpace in textus-fact-lens and verify classes, grounds and versions. The next adds Operations that cut out a FactScene to suit the context and verifies the readable facts and disclosure of derived facts for different users and purposes.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-steps"
@@ -5466,7 +5466,7 @@
               {
                 "id": "textus-cncf-inference-architecture-conclusion-p1",
                 "kind": "paragraph",
-                "text": "The Textus inference architecture builds FactSpace in advance by applying common criteria to the IdeaSpace managed by SIE, extends the facts with rules, cuts out a fact model for processing to suit the user's permission, purpose and interests, and provides it to generative AI and applications. Keeping the data and derived classes, grounds and versions, and separating unconfirmed AI explicit knowledge from facts, distinguishes reproducible conclusions from those that need human confirmation.",
+                "text": "The Textus inference architecture builds FactSpace in advance by applying common criteria to the IdeaSpace managed by SIE, extends the facts with rules, cuts out a FactScene for processing to suit the user's permission, purpose and interests, and provides it to generative AI and applications. Keeping the data and derived classes, grounds and versions, and separating unconfirmed AI explicit knowledge from facts, distinguishes reproducible conclusions from those that need human confirmation.",
                 "coreRefs": {
                   "steps": [
                     "textus-cncf-inference-architecture-conclusion"
@@ -5778,7 +5778,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-shared",
-        "text": "Using the Fact Model as Common Ground"
+        "text": "Using Facts as Common Ground"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-overview",
@@ -5830,11 +5830,11 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-mcp",
-        "text": "Building a Fact Model from Context and Providing It through MCP"
+        "text": "Building a FactScene from Context and Providing It through MCP"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-context",
-        "text": "Building a Fact Model from the Application Context"
+        "text": "Building a FactScene from the Application Context"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-operations",
@@ -5854,7 +5854,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-security",
-        "text": "Integrating the Fact Model with the Security Model"
+        "text": "Integrating Facts with the Security Model"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-benefit",
@@ -5910,7 +5910,7 @@
       },
       {
         "stepRef": "textus-cncf-inference-architecture-prompt",
-        "text": "Writing Prompts with Terms from the Fact Model"
+        "text": "Writing Prompts with Terms from the FactScene"
       },
       {
         "stepRef": "textus-cncf-inference-architecture-required",
@@ -5992,7 +5992,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-3",
-        "text": "The architecture has three stages: IdeaSpace, FactSpace and the fact model"
+        "text": "The architecture has three stages: IdeaSpace, FactSpace and FactScene"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-shared-node-4",
@@ -6152,11 +6152,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-mcp-node-1",
-        "text": "textus-fact-lens cuts a fact model out of FactSpace to suit the application context and the user's interests, and provides it to generative AI through MCP and to applications through public Operations"
+        "text": "textus-fact-lens cuts a FactScene out of FactSpace to suit the application context and the user's interests, and provides it to generative AI through MCP and to applications through public Operations"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-1",
-        "text": "The scope and form of a fact model depend on who is working, for what purpose, on which target and as of when"
+        "text": "The scope and form of a FactScene depend on who is working, for what purpose, on which target and as of when"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-2",
@@ -6172,19 +6172,19 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-5",
-        "text": "The fact model for the same target changes with the context"
+        "text": "The FactScene for the same target changes with the context"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-6",
-        "text": "Fact models of Book B in different contexts"
+        "text": "FactScenes of Book B in different contexts"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-7",
-        "text": "Each item of an object in the fact model separates its typed value from its state, which is value present, cannot be confirmed or conflicting"
+        "text": "Each item of an object in the FactScene separates its typed value from its state, which is value present, cannot be confirmed or conflicting"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-context-node-8",
-        "text": "Cutting out a fact model adds no new conclusion and passes on class, grounds and versions as they are in FactSpace"
+        "text": "Cutting out a FactScene adds no new conclusion and passes on class, grounds and versions as they are in FactSpace"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-operations-node-1",
@@ -6236,7 +6236,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-security-node-1",
-        "text": "Every fact in the fact model can be traced to its source object and premises"
+        "text": "Every fact in the FactScene can be traced to its source object and premises"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-benefit-node-1",
@@ -6396,11 +6396,11 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-ai-node-2",
-        "text": "Generative AI receives a prompt containing the question and terms that appear in the fact model"
+        "text": "Generative AI receives a prompt containing the question and terms that appear in the FactScene"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-prompt-node-1",
-        "text": "Prompt terms are chosen from a fact model built for the writer's context, including terms produced by advance inference"
+        "text": "Prompt terms are chosen from a FactScene built for the writer's context, including terms produced by advance inference"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-prompt-node-2",
@@ -6484,7 +6484,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-1",
-        "text": "The Textus inference architecture builds FactSpace in advance by applying common criteria to the IdeaSpace managed by SIE, extends the facts with rules, cuts out a fact model for processing to suit the user's permission, purpose and interests, and provides it to generative AI and applications"
+        "text": "The Textus inference architecture builds FactSpace in advance by applying common criteria to the IdeaSpace managed by SIE, extends the facts with rules, cuts out a FactScene for processing to suit the user's permission, purpose and interests, and provides it to generative AI and applications"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-conclusion-node-2",

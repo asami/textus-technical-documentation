@@ -20,11 +20,11 @@ rdf -down-> rule : Recorded and\nderived
 component "FactSpace (versioned, context-independent)\nFacts: objects and triples" as fm #EEF4ED
 rule -down-> fm : Facts extended by rules
 package "Question stage" as q {
-component "textus-fact-lens (to be created)\nCuts out a fact model by context and interests" as cncf #F3EDF7
+component "textus-fact-lens (to be created)\nCuts out a FactScene by context and interests" as cncf #F3EDF7
 component "Dynamic inference\nRule engine" as dyn #EEF5FA
 component "Generative AI\nReceives question and terms" as ai #F8F2E7
 cncf <-right-> dyn : Readable premises and conclusions
-cncf <-down-> ai : MCP\nFact model
+cncf <-down-> ai : MCP\nFactScene
 }
 fm -down-> cncf : Facts the user can read
 component "Answer checking and human confirmation" as check #F3EDF7

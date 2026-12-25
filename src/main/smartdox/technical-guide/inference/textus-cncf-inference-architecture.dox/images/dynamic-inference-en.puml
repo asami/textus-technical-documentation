@@ -10,10 +10,10 @@ skinparam dpi 150
 participant "Generative AI" as ai
 participant "textus-fact-lens (to be created)\n(authenticated and authorized by CNCF)" as op
 participant "Rule engine\n(CNCF)" as rule
-== Fact model retrieval ==
+== FactScene retrieval ==
 ai -> op : Specify a term or identifier
 op -> op : Assemble the context
-op -> op : Select readable facts in FactSpace\nand cut out the fact model
+op -> op : Select readable facts in FactSpace\nand cut out the FactScene
 op --> ai : Value, state, class, grounds, version
 == Dynamic inference ==
 ai -> op : Specify targets, RuleSet and conditions

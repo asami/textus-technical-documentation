@@ -20,11 +20,11 @@ rdf -down-> rule : 記録・導出
 component "FactSpace（版付き、文脈に依らない）\nファクト：オブジェクト・トリプル" as fm #EEF4ED
 rule -down-> fm : ルールでファクトを拡張
 package "問いの段" as q {
-component "textus-fact-lens（新設予定）\n文脈と興味でファクトモデルを切り出す" as cncf #F3EDF7
+component "textus-fact-lens（新設予定）\n文脈と興味でFactSceneを切り出す" as cncf #F3EDF7
 component "動的な推論\nルールエンジン" as dyn #EEF5FA
 component "生成AI\n問いと用語を受け取る" as ai #F8F2E7
 cncf <-right-> dyn : 参照できる前提と結論
-cncf <-down-> ai : MCP\nファクトモデル
+cncf <-down-> ai : MCP\nFactScene
 }
 fm -down-> cncf : 利用者が参照できるファクト
 component "回答の照合と、人の確認" as check #F3EDF7

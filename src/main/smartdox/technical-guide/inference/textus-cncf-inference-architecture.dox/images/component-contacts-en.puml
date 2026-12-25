@@ -15,20 +15,20 @@ component "External systems\nUpper-level applications" as app #FFFFFF
 package "Textus" {
 component "CNCF entry points\nAdmission and authorization" as mcp #F3EDF7
 component "Workbench\nReview and approval of Information" as wb #EEF4ED
-component "textus-fact-lens (to be created)\nBuilds FactSpace and cuts out fact models" as fml #EEF5FA
+component "textus-fact-lens (to be created)\nBuilds FactSpace and cuts out FactScenes" as fml #EEF5FA
 component "SIE\nBuilds and searches IdeaSpace" as sie #EEF5FA
 component "CNCF\nEvents, Jobs, storage, rule evaluation" as cncf #F3EDF7
-component "Canonical source\nInformation" as hub #F8F2E7
+component "Canonical sources\nInformation, Entities" as hub #F8F2E7
 component "textus-bok\nCanonical terms" as bok #F8F2E7
 }
 ai -down-> mcp : MCP
 app -down-> mcp : Public Operations
 mcp -down-> wb : Candidate work
-mcp -down-> fml : Retrieve fact model
+mcp -down-> fml : Retrieve FactScene
 fml -down-> sie : SPI: search\nIdea snapshot
 wb -down-> hub : Store Information
 hub -down-> cncf : Change Event
 bok -left-> sie : Idea for terms
-cncf -up-> sie : SPI: Idea for Information
+cncf -up-> sie : SPI: Idea for Information\nand Entities
 fml -down-> cncf : SPI: evaluate rules
 @enduml
