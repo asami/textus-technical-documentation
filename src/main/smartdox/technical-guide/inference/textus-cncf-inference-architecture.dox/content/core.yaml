@@ -1773,36 +1773,58 @@
             "claims": [
               "textus-cncf-inference-architecture-rule-model-claim-1",
               "textus-cncf-inference-architecture-rule-model-claim-2",
-              "textus-cncf-inference-architecture-rule-model-claim-3"
+              "textus-cncf-inference-architecture-rule-model-claim-3",
+              "textus-cncf-inference-architecture-rule-model-claim-4",
+              "textus-cncf-inference-architecture-rule-model-claim-5"
             ],
             "structure": {
               "pattern": "dependency-map",
               "nodes": [
                 {
                   "id": "textus-cncf-inference-architecture-rule-model-node-1",
-                  "role": "dependent"
+                  "role": "dependency"
                 },
                 {
                   "id": "textus-cncf-inference-architecture-rule-model-node-2",
-                  "role": "dependency"
+                  "role": "dependent"
                 },
                 {
                   "id": "textus-cncf-inference-architecture-rule-model-node-3",
-                  "role": "dependency"
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-model-node-4",
+                  "role": "dependent"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-model-node-5",
+                  "role": "dependent"
                 }
               ],
               "relations": [
                 {
                   "id": "textus-cncf-inference-architecture-rule-model-relation-1",
                   "relationType": "depends-on",
-                  "from": "textus-cncf-inference-architecture-rule-model-node-1",
-                  "to": "textus-cncf-inference-architecture-rule-model-node-2"
+                  "from": "textus-cncf-inference-architecture-rule-model-node-2",
+                  "to": "textus-cncf-inference-architecture-rule-model-node-1"
                 },
                 {
                   "id": "textus-cncf-inference-architecture-rule-model-relation-2",
                   "relationType": "depends-on",
-                  "from": "textus-cncf-inference-architecture-rule-model-node-1",
-                  "to": "textus-cncf-inference-architecture-rule-model-node-3"
+                  "from": "textus-cncf-inference-architecture-rule-model-node-3",
+                  "to": "textus-cncf-inference-architecture-rule-model-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-model-relation-3",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-rule-model-node-4",
+                  "to": "textus-cncf-inference-architecture-rule-model-node-1"
+                },
+                {
+                  "id": "textus-cncf-inference-architecture-rule-model-relation-4",
+                  "relationType": "depends-on",
+                  "from": "textus-cncf-inference-architecture-rule-model-node-5",
+                  "to": "textus-cncf-inference-architecture-rule-model-node-1"
                 }
               ]
             },

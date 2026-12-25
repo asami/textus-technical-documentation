@@ -178,7 +178,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-roles-p1",
                     "kind": "paragraph",
-                    "text": "RDF系の推論は型や語彙の定義から関係を導き、ルールエンジンは条件と決定表から業務上の結論を導きます。生成AIは資料を読み取り、仮説と説明を作ります。次の表は、三つの受け持ちと、結論をどの確かさで扱うかを比べるものです。",
+                    "text": "RDF系の推論は型や語彙の定義から関係を導き、ルールエンジンは条件や表で書いた規則から業務上の結論を導きます。生成AIは資料を読み取り、仮説と説明を作ります。次の表は、三つの受け持ちと、結論をどの確かさで扱うかを比べるものです。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-roles"
@@ -4109,7 +4109,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-engine-p1",
                     "kind": "paragraph",
-                    "text": "ルールエンジンは、渡されたFactから、制約、計算、導出、決定表の結論を返します。処理の起動や状態の保存を行わないので、同じ入力とRuleSetから同じ結論を再現でき、エンジンを差し替えて結果を比べることもできます。守ることが望ましい条件に警告を返すGuidelineは設計段階で、CNCFの仕様と実装への追加はこれからです。種類ごとの定義と使い分けは、ガイド「ルールエンジンとドメイン・ルール」で扱います。",
+                    "text": "ルールエンジンは、渡されたFactから、制約、計算、導出の結論を返します。処理の起動や状態の保存を行わないので、同じ入力とRuleSetから同じ結論を再現でき、エンジンを差し替えて結果を比べることもできます。守ることが望ましい条件に警告を返すGuidelineは設計段階で、CNCFの仕様と実装への追加はこれからです。種類ごとの定義と使い分けは、ガイド「ルールエンジンとドメイン・ルール」で扱います。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-engine"
@@ -4305,16 +4305,22 @@
                   "claims": [
                     "textus-cncf-inference-architecture-rule-model-claim-1",
                     "textus-cncf-inference-architecture-rule-model-claim-2",
-                    "textus-cncf-inference-architecture-rule-model-claim-3"
+                    "textus-cncf-inference-architecture-rule-model-claim-3",
+                    "textus-cncf-inference-architecture-rule-model-claim-4",
+                    "textus-cncf-inference-architecture-rule-model-claim-5"
                   ],
                   "nodes": [
                     "textus-cncf-inference-architecture-rule-model-node-1",
                     "textus-cncf-inference-architecture-rule-model-node-2",
-                    "textus-cncf-inference-architecture-rule-model-node-3"
+                    "textus-cncf-inference-architecture-rule-model-node-3",
+                    "textus-cncf-inference-architecture-rule-model-node-4",
+                    "textus-cncf-inference-architecture-rule-model-node-5"
                   ],
                   "relations": [
                     "textus-cncf-inference-architecture-rule-model-relation-1",
-                    "textus-cncf-inference-architecture-rule-model-relation-2"
+                    "textus-cncf-inference-architecture-rule-model-relation-2",
+                    "textus-cncf-inference-architecture-rule-model-relation-3",
+                    "textus-cncf-inference-architecture-rule-model-relation-4"
                   ],
                   "flows": [
                     "textus-cncf-inference-architecture-rule-model-flow"
@@ -4324,7 +4330,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-rule-model-p1",
                     "kind": "paragraph",
-                    "text": "標準ルールモデル（ルールモデル）は、CMLに書いたルールの記述をオブジェクトにしたものです。目的、適用範囲、前提、判断、結果の型、値がない場合の扱いに加え、判断の中身となる式と既定の表を含み、特定のエンジンに依存しません。推論で使うために、評価の時期、受け付ける条件、結論だけを公開できるかも加えます。",
+                    "text": "標準ルールモデル（ルールモデル）は、CMLに書いたルールの記述をオブジェクトにしたもので、特定のエンジンに依存しません。一つのルールは、FunctionとMetadataの組です。Functionはファクトを受け取って結果を返し、Metadataはその結果をどう扱うかを定めます。次の表は、それぞれが持つ内容を示します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -4337,7 +4343,9 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-rule-model-relation-1",
-                        "textus-cncf-inference-architecture-rule-model-relation-2"
+                        "textus-cncf-inference-architecture-rule-model-relation-2",
+                        "textus-cncf-inference-architecture-rule-model-relation-3",
+                        "textus-cncf-inference-architecture-rule-model-relation-4"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-rule-model-flow"
@@ -4345,9 +4353,47 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-rule-model-p2",
-                    "kind": "paragraph",
-                    "text": "ルールモデルは、業務の領域を受け持つコンポーネントが管理し、版はコンポーネントの版に合わせます。CNCFのルールエンジンは、ルールモデルを読み込んで実行用のRuleSetとRuleProgramにし、評価に使った版を記録します。ルールモデルの正本は持ちません。",
+                    "id": "textus-cncf-inference-architecture-rule-model-t1",
+                    "kind": "table",
+                    "caption": "ルールを構成するFunctionとMetadata",
+                    "columns": [
+                      {
+                        "id": "col-1",
+                        "heading": "部分"
+                      },
+                      {
+                        "id": "col-2",
+                        "heading": "役割"
+                      },
+                      {
+                        "id": "col-3",
+                        "heading": "持つ内容"
+                      },
+                      {
+                        "id": "col-4",
+                        "heading": "調査の対象を決めるルールの例"
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "id": "textus-cncf-inference-architecture-rule-model-t1-row-1",
+                        "cells": [
+                          "Function",
+                          "ファクトから結果を計算する。副作用はない",
+                          "引数となるファクト（オブジェクトまたはトリプル）、結果の型、本体。本体は式、表、外部の実装のいずれか",
+                          "書籍と基準年を受け取り、刊行年が基準年より前かを真偽値で返す"
+                        ]
+                      },
+                      {
+                        "id": "textus-cncf-inference-architecture-rule-model-t1-row-2",
+                        "cells": [
+                          "Metadata",
+                          "結果の扱いを決める",
+                          "種類（制約、Guideline、計算、導出）、適用条件、有効期間、優先度、説明、根拠、違反時のメッセージ",
+                          "種類は導出。書籍に適用し、結果を「調査の対象」の項目とする"
+                        ]
+                      }
+                    ],
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -4367,9 +4413,9 @@
                     }
                   },
                   {
-                    "id": "textus-cncf-inference-architecture-rule-model-p3",
+                    "id": "textus-cncf-inference-architecture-rule-model-p1b",
                     "kind": "paragraph",
-                    "text": "三つの推論が共有するのは、対象の型と項目を表す語彙です。型の継承は知識側の型定義に、「1945年より前」のような目的ごとの基準はルールモデルに置きます。それぞれの改訂の理由と範囲が異なるため、版も別々に管理します。",
+                    "text": "計算の結果が変わるものはFunctionに、結果の使い方が変わるだけのものはMetadataに置きます。動的な推論で変えられる条件は、Functionの引数になります。適用条件はMetadataに置くので、ルールが当てはまらない場合と、判定の結果が偽の場合を区別できます。表はFunctionの本体の書き方の一つで、式や表を外部の定義に差し替えても、引数、結果の型、Metadataは変わりません。同じFunctionを複数のルールで使うこともできます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-rule-model"
@@ -4382,6 +4428,50 @@
                       ],
                       "relations": [
                         "textus-cncf-inference-architecture-rule-model-relation-2"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-rule-model-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-rule-model-p2",
+                    "kind": "paragraph",
+                    "text": "ルールモデルは、業務の領域を受け持つコンポーネントが管理し、版はコンポーネントの版に合わせます。CNCFのルールエンジンは、ルールモデルを読み込んで実行用のRuleSetとRuleProgramにし、評価に使った版を記録します。ルールモデルの正本は持ちません。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-rule-model"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-rule-model-claim-4"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-rule-model-node-4"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-rule-model-relation-3"
+                      ],
+                      "flows": [
+                        "textus-cncf-inference-architecture-rule-model-flow"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "textus-cncf-inference-architecture-rule-model-p3",
+                    "kind": "paragraph",
+                    "text": "三つの推論が共有するのは、対象の型と項目を表す語彙です。型の継承は知識側の型定義に、「1945年より前」のような目的ごとの基準はルールモデルに置きます。それぞれの改訂の理由と範囲が異なるため、版も別々に管理します。",
+                    "coreRefs": {
+                      "steps": [
+                        "textus-cncf-inference-architecture-rule-model"
+                      ],
+                      "claims": [
+                        "textus-cncf-inference-architecture-rule-model-claim-5"
+                      ],
+                      "nodes": [
+                        "textus-cncf-inference-architecture-rule-model-node-5"
+                      ],
+                      "relations": [
+                        "textus-cncf-inference-architecture-rule-model-relation-4"
                       ],
                       "flows": [
                         "textus-cncf-inference-architecture-rule-model-flow"
@@ -5968,7 +6058,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-1",
-        "text": "RDF系の推論は型や語彙の定義から関係を導き、ルールエンジンは条件と決定表から業務上の結論を導きます"
+        "text": "RDF系の推論は型や語彙の定義から関係を導き、ルールエンジンは条件や表で書いた規則から業務上の結論を導きます"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-roles-node-2",
@@ -6364,7 +6454,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-engine-node-1",
-        "text": "ルールエンジンは、渡されたFactから、制約、計算、導出、決定表の結論を返します"
+        "text": "ルールエンジンは、渡されたFactから、制約、計算、導出の結論を返します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-engine-node-2",
@@ -6380,14 +6470,22 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-1",
-        "text": "標準ルールモデル（ルールモデル）は、CMLに書いたルールの記述をオブジェクトにしたものです"
+        "text": "標準ルールモデル（ルールモデル）は、CMLに書いたルールの記述をオブジェクトにしたもので、特定のエンジンに依存しません"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-2",
-        "text": "ルールモデルは、業務の領域を受け持つコンポーネントが管理し、版はコンポーネントの版に合わせます"
+        "text": "ルールを構成するFunctionとMetadata"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-rule-model-node-3",
+        "text": "計算の結果が変わるものはFunctionに、結果の使い方が変わるだけのものはMetadataに置きます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-rule-model-node-4",
+        "text": "ルールモデルは、業務の領域を受け持つコンポーネントが管理し、版はコンポーネントの版に合わせます"
+      },
+      {
+        "nodeRef": "textus-cncf-inference-architecture-rule-model-node-5",
         "text": "三つの推論が共有するのは、対象の型と項目を表す語彙です"
       },
       {

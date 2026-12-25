@@ -112,7 +112,10 @@ three figures.
   edited directly but rebuilt from its canonical sources; this rule is a
   proposal. The knowledge-side guide defines Idea and its normalization rules.
 - The standard rule model is the object form of the CML rule descriptions. The
-  guide reads this as including expressions and default tables. Components
+  user decided that a rule is a Function plus Metadata. The Function computes a
+  result from facts, and its body is an expression, a table or an external
+  implementation. The Metadata holds the kind, applicability and other treatment
+  of the result, so a decision table is no longer a kind of rule. Components
   manage it; the CNCF rule engine loads and executes it and records the version
   used. Where external expressions and tables are governed is open.
 - Search runs before rule evaluation. Rule evaluation repeats only when a
