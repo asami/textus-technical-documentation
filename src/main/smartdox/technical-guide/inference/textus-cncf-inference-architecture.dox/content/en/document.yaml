@@ -1035,7 +1035,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p2b",
                     "kind": "paragraph",
-                    "text": "Idea types are defined in a shared place on the basis of CNCF's Knowledge model types, so that they belong to no particular component. SIE makes the correspondences that cross canonical sources, such as whether a term and an Entity refer to the same object. CNCF builds the Idea for Entities. This guide proposes that CNCF read attributes, associations and generalization from the Entity class definitions and convert them through a common mechanism instead of a separate conversion in each component that holds Entities. Only the Entities and attributes declared by the owning component are included.",
+                    "text": "Idea types are defined in a shared place on the basis of CNCF's Knowledge model types, so that they belong to no particular component. SIE makes the correspondences that cross canonical sources, such as whether a term and an Entity refer to the same object. CNCF builds the Idea for Entities. Only the Entities and attributes declared by the component that holds them are included, which prevents internal business data from being passed on unintentionally. This guide proposes that CNCF read attributes, associations and generalization from the Entity class definitions and convert them through a common mechanism instead of a separate conversion in each component that holds Entities.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -3417,7 +3417,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hidden-p3",
                     "kind": "paragraph",
-                    "text": "Rules do not turn this response into a conclusion that something does not apply. Each rule states how a missing value is handled and never uses a missing premise as a negative fact, which prevents wrong conclusions caused by differences in permission.",
+                    "text": "When a premise has no value and a rule cannot decide, its conclusion is “unknown,” which is distinguished from “does not apply.” A missing premise is never used as a negative fact, which prevents wrong conclusions caused by differences in permission.",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hidden"
@@ -6288,7 +6288,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-hidden-node-3",
-        "text": "Rules do not turn this response into a conclusion that something does not apply"
+        "text": "When a premise has no value and a rule cannot decide, its conclusion is “unknown,” which is distinguished from “does not apply.” A missing premise is never used as a negative fact, which prevents wrong conclusions caused by differences in permission"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-ai-scope-node-1",

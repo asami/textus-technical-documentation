@@ -1035,7 +1035,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-contacts-p2b",
                     "kind": "paragraph",
-                    "text": "Ideaの型は、特定の部品に属さないよう、CNCFのKnowledgeモデルの型を土台に共通の場所で定めます。SIEは、受け取ったIdeaの間で、用語とEntityが同じ対象を指すかといった、正本をまたぐ対応付けを行います。EntityのIdeaはCNCFが作ります。Entityを持つ部品ごとに変換を用意するのではなく、CNCFがEntityのクラス定義から属性、関連、汎化を読み取り、共通の仕組みで変換することを提案します。対象とするEntityと属性は、持ち主の部品が宣言したものに限ります。",
+                    "text": "Ideaの型は、特定の部品に属さないよう、CNCFのKnowledgeモデルの型を土台に共通の場所で定めます。SIEは、受け取ったIdeaの間で、用語とEntityが同じ対象を指すかといった、正本をまたぐ対応付けを行います。EntityのIdeaはCNCFが作ります。対象は、Entityを持つコンポーネントが宣言したEntityと属性に限り、業務の内部データが意図せず渡ることを防ぎます。変換は、コンポーネントごとに用意するのではなく、CNCFがEntityのクラス定義から属性、関連、汎化を読み取り、共通の仕組みで行うことを提案します。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-contacts"
@@ -3417,7 +3417,7 @@
                   {
                     "id": "textus-cncf-inference-architecture-hidden-p3",
                     "kind": "paragraph",
-                    "text": "規則は、この応答を「該当しない」という結論に置き換えません。値がないときの扱いを規則に明示し、欠けた前提を否定の事実として使わないことで、権限の違いによる誤った結論を防ぎます。",
+                    "text": "前提に値がなく判断できない規則は、結論を「不明」とし、「該当しない」と区別します。欠けた前提を否定の事実として使わないことで、権限の違いによる誤った結論を防ぎます。",
                     "coreRefs": {
                       "steps": [
                         "textus-cncf-inference-architecture-hidden"
@@ -6288,7 +6288,7 @@
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-hidden-node-3",
-        "text": "規則は、この応答を「該当しない」という結論に置き換えません"
+        "text": "前提に値がなく判断できない規則は、結論を「不明」とし、「該当しない」と区別します"
       },
       {
         "nodeRef": "textus-cncf-inference-architecture-ai-scope-node-1",

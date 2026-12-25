@@ -46,6 +46,8 @@ three figures.
   connecting part is called a predicate, not a fact as in term/fact. This
   replaces the earlier proposals of a subject, predicate and value and of a
   subject in the CNCF `Fact`.
+- A rule that cannot decide because a premise has no value concludes unknown,
+  which is distinguished from does not apply.
 - Conclusions of generative AI are not facts. They are called unconfirmed AI
   explicit knowledge. Facts have two classes, data and derived.
 - FactSpace keeps statements, and they are assembled into objects by subject.
@@ -104,9 +106,9 @@ three figures.
   Idea-centered architecture. It keeps the existing dependency from textus-bok
   to SIE. SIE connects the parts, makes correspondences across sources and
   manages the whole. CNCF also builds the Idea
-  for Entities, as the user decided. A common conversion from Entity class
-  definitions, limited to Entities and attributes declared by their owner, is a
-  proposal. IdeaSpace is not
+  for Entities, limited to Entities and attributes declared by the component
+  that holds them, as the user decided. A common conversion from Entity class
+  definitions is a proposal. IdeaSpace is not
   edited directly but rebuilt from its canonical sources; this rule is a
   proposal. The knowledge-side guide defines Idea and its normalization rules.
 - The standard rule model is the object form of the CML rule descriptions. The
