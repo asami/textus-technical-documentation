@@ -8,7 +8,7 @@ skinparam componentStyle rectangle
 skinparam roundcorner 8
 skinparam dpi 150
 participant "Generative AI" as ai
-participant "textus-fact-lens (to be created)\n(authenticated and authorized by CNCF)" as op
+participant "textus-fact-lens (not implemented)\n(authenticated and authorized by CNCF)" as op
 participant "Rule engine\n(CNCF)" as rule
 == FactScene retrieval ==
 ai -> op : Specify a term or identifier

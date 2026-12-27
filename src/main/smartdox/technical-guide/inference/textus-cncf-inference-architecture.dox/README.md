@@ -1,6 +1,6 @@
 # Textus/CNCF 推論アーキテクチャ 技術ガイド
 
-RDF系の推論、ルールエンジン、生成AIをファクトで結ぶ構成を説明します。ファクトの区分、FactSpaceの事前構築、FactSceneのMCPによる提供と動的な推論、セキュリティモデルとの連携、CNCFとの分担を扱います。本書の構成は設計案で、既存の機構と必要な実装の対応を第10章に示しています。
+知識をInformation、Idea、ファクトの三段階で扱い、textus-knowledge-workbenchで確認したInformationから、textus-fact-lensが提供するファクトまでを結ぶ構成を説明します。RDF系の推論とルールエンジンでファクトを導き、生成AIに渡します。ファクトの区分、FactSpaceの事前構築、FactSceneのMCPによる提供と動的な推論、セキュリティモデルとの連携、CNCFとの分担を扱います。本書の構成は設計案で、既存の機構と必要な実装の対応を第10章に示しています。
 
 - [Core](content/core.yaml)
 - [日本語本文](content/ja/document.yaml)

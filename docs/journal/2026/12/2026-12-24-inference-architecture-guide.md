@@ -28,7 +28,7 @@ three figures.
 - Rules extend the facts. The guide presents this as the central point:
   IdeaSpace holds only what comes from canonical sources, and FactSpace grows
   as rules derive new facts from existing ones.
-- `textus-fact-lens`, a component yet to be created (the name is decided),
+- `textus-fact-lens`, a component not yet implemented (its repository exists),
   builds FactSpace internally by applying criteria common to everyone, and cuts
   out a FactScene by the user's context and interests. The result is available
   through MCP. It publishes no update operations. Workbench does not publish MCP.
@@ -54,8 +54,11 @@ three figures.
   Each item keeps its class and grounds, and conclusions return as statements.
   The current CNCF `Fact` can carry a Record, but expressions in the built-in
   evaluator cannot refer to its attributes.
-- The structure has three stages: IdeaSpace, FactSpace and FactScene. The
-  latter two are above IdeaSpace and not part of it. The name
+- The structure has three stages: Information, Idea and Fact.
+  `textus-knowledge-workbench`, where people confirm Information, and
+  `textus-fact-lens`, where applications and generative AI receive facts, stand
+  at the two ends. A conclusion confirmed by a person returns as Information.
+  FactSpace and FactScene belong to the Fact stage, above IdeaSpace. The name
   FactScene is decided and replaces fact model: the scene seen when FactSpace is
   viewed through textus-fact-lens in a given context.
 
@@ -116,7 +119,8 @@ three figures.
   result from facts, and its body is an expression, a table or an external
   implementation. The Metadata holds the kind, applicability and other treatment
   of the result, so a decision table is no longer a kind of rule. Components
-  manage it; the CNCF rule engine loads and executes it and records the version
+  manage it; the CNCF rule engine loads it, evaluates it directly without RuleProgram or
+  InferenceEngine, and records the version
   used. Where external expressions and tables are governed is open.
 - Search runs before rule evaluation. Rule evaluation repeats only when a
   RuleSet declares it, and a FactSpace that reaches the limit is not published.

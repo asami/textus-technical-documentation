@@ -11,7 +11,7 @@ top to bottom direction
 skinparam nodesep 70
 skinparam ranksep 60
 component "SIE\nIdeaSpace" as ideas #F8F2E7
-component "textus-fact-lens（新設予定）\n基準の指定・順序の制御・統合" as lens #EEF4ED
+component "textus-fact-lens（未実装）\n基準の指定・順序の制御・統合" as lens #EEF4ED
 component "SIEの検索\n型の階層・関係の性質から導く" as rdf #EEF5FA
 component "CNCFのルールエンジン\n業務の条件" as rule #EEF5FA
 component "FactSpace\nデータと導出" as fs #F8F2E7

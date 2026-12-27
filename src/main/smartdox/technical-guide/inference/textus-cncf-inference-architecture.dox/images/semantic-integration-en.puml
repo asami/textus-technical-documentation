@@ -11,7 +11,7 @@ top to bottom direction
 skinparam nodesep 70
 skinparam ranksep 60
 component "SIE\nIdeaSpace" as ideas #F8F2E7
-component "textus-fact-lens (to be created)\nCriteria, ordering, integration" as lens #EEF4ED
+component "textus-fact-lens (not implemented)\nCriteria, ordering, integration" as lens #EEF4ED
 component "SIE search\nDerives from types and relationships" as rdf #EEF5FA
 component "CNCF rule engine\nBusiness conditions" as rule #EEF5FA
 component "FactSpace\nData and derived" as fs #F8F2E7
